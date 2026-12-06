@@ -1,0 +1,3 @@
+android/keys/
+*.pem
+__pycache__/
