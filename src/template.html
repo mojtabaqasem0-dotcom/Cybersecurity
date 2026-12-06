@@ -73,15 +73,15 @@ body.focus .tabs,body.focus .top{display:none}body.focus{padding-bottom:0}
 .udeco{position:absolute;inset-inline-end:-18px;bottom:-26px;color:#fff;opacity:.13;pointer-events:none;transform:rotate(-12deg)}
 .upct{display:grid;justify-items:center;position:relative;z-index:1}.upct b{font-size:22px}
 .ulock .uhead{filter:saturate(.25);opacity:.8}
-.nodes{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:44px;justify-items:center}
+.nodes{list-style:none;margin:64px 0 0;padding:0;display:grid;gap:44px;justify-items:center}
 .nodes li{display:grid;justify-items:center;gap:6px;transform:translateX(calc(var(--x) * 70px))}
-.node{width:80px;height:74px;border-radius:50%;display:grid;place-items:center;position:relative;text-decoration:none;background:var(--u);color:#fff;box-shadow:0 7px 0 var(--u-d);transition:transform .08s,box-shadow .08s}
+.node{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;position:relative;text-decoration:none;background:var(--u);color:#fff;box-shadow:0 7px 0 var(--u-d);transition:transform .08s,box-shadow .08s}
 .node:active{transform:translateY(7px);box-shadow:0 0 0 var(--u-d)}
 .node.done{background:var(--gold);box-shadow:0 7px 0 #c99400;color:#7a5600}
 .node.locked{background:var(--track);box-shadow:0 7px 0 var(--line);color:var(--mut)}
-.node.exam{border-radius:22px;width:84px}
-.node.cur{outline:6px solid color-mix(in srgb,var(--u) 30%,transparent);outline-offset:5px}
-.node .go{position:absolute;top:-38px;background:var(--sf);color:var(--u);border:2px solid var(--line);font-weight:700;font-size:14px;padding:3px 12px;border-radius:12px;white-space:nowrap}
+.node.exam{border-radius:26px}
+.node.cur{box-shadow:0 7px 0 var(--u-d),0 0 0 8px color-mix(in srgb,var(--u) 22%,transparent)}
+.node .go{position:absolute;top:-46px;left:50%;transform:translateX(-50%);background:var(--sf);color:var(--u);border:2px solid var(--line);font-weight:700;font-size:14px;padding:3px 12px;border-radius:12px;white-space:nowrap}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .nl{font-size:13.5px;font-weight:600;max-width:150px;text-align:center;line-height:1.35}
 /* بطاقات عامة */

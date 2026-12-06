@@ -125,9 +125,9 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
  let h=`<section class="band lesson u-${l.id}">${back('#level-'+l.id,l.title)}
  <div class="lhero"><span class="udeco">${ti(TOPIC[id],170,1.2)}</span><span class="uic big">${ti(TOPIC[id],40,2.2)}</span><small>الحلقة ${idx+1} من ${l.lessons.length} · ${l.title}</small><h1>${s.title}</h1><p>${s.site}</p>
  <div class="lstats">${s.res.length?`<span>${ti('play',18,2)} ${rd}/${s.res.length} مصادر</span>`:''}${s.tools?`<span>${ti('toolbox',18,2)} ${s.tools.length} أدوات</span>`:''}<span>${ti('trophy',18,2)} ${q!=null?'أفضل نتيجة '+q+'%':'لم تختبر بعد'}</span></div>
- <a class="btn wht" href="#quiz-${id}">${lessonDone(s)?'أعد الاختبار':'اختبر نفسك'} (${s.quiz.length} أسئلة)</a></div>
+</div>
  ${s.note?`<p class="note">${ti('info',20,2)} ${s.note}</p>`:''}
- <div class="card sumc"><div><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة</h2><p>${s.summary}</p></div></div>`;
+`;
  if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`,false);
@@ -136,7 +136,8 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
  if(s.cheat)h+=sec('cheat','terminal','أوامر يجب أن تعرفها',s.cheat.length,`<table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table>`,false);
  if(s.code)h+=sec('code','code','مثال عملي','',`<pre dir="ltr"><code>${esc(s.code)}</code></pre>`,false);
  if(s.tips)h+=sec('tips','list','نصائح عملية',s.tips.length,`<ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`,false);
- h+=`<div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} نقاط لكل إجابة صحيحة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
+ h+=`<div class="card sumc" id="sum"><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة</h2><p>${s.summary}</p><p class="hint">راجع الخلاصة ثم اختبر نفسك في الأسفل.</p></div>
+ <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} نقاط لكل إجابة صحيحة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
  <div class="pager">${nx?`<a class="btn" href="#lesson-${nx.id}" data-lock="${lessonOpen(nx)?'':'1'}">التالي: ${nx.title} ←</a>`:`<a class="btn" href="#exam-${l.id}">الاختبار الشامل ←</a>`}</div></section>`;
  return h}
 
