@@ -1,10 +1,10 @@
 {
 // ================= البيانات =================
-let ti=0;
+let tix=0;
 const L_TOOLS={id:'tools',title:'مكتبة الأدوات',tag:'مرجع عملي',free:1,
 subtitle:'مكتبة شاملة لأهم أدوات الأمن السيبراني واختبار الاختراق مع شرح الأوامر الأساسية.',
 advice:'لا تحفظ الأوامر، بل افهم متى تستخدم كل أداة. جرّب كل أمر في مختبرك فقط وضد أجهزة تملكها.',
-lessons:TOOL_CATS.map(c=>{const tl=TOOLS.slice(ti,ti+c.n);ti+=c.n;return {id:'tool-'+c.id,title:c.title,site:c.site,summary:c.summary,tools:tl,quiz:c.quiz,res:[]}}),
+lessons:TOOL_CATS.map(c=>{const tl=TOOLS.slice(tix,tix+c.n);tix+=c.n;return {id:'tool-'+c.id,title:c.title,site:c.site,summary:c.summary,tools:tl,quiz:c.quiz,res:[]}}),
 exam:TOOLS_EXAM};
 L_PRACTICE.free=1;
 const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_TOOLS,L_PRACTICE];
@@ -29,7 +29,7 @@ const rank=x=>x>=3000?['أسطورة السايبر',6]:x>=1500?['خبير',5]:x
 
 // ================= الأصوات =================
 let AC;function beep(type){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,0],[880,.09]],bad:[[220,0],[180,.12]],win:[[523,0],[659,.1],[784,.2],[1047,.3]],tap:[[500,0]]}[type];
- seq.forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.2)})}catch(e){}}
+ seq.forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.09,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.2)})}catch(e){}}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
 // ================= الاحتفال =================
@@ -107,32 +107,36 @@ function home(){const [nh,nt]=nextStep();const s=streak();const o=overall();
  <section class="band map">${LEVELS.map(l=>unitMap(l)).join('')}</section>${footer()}`}
 function unitMap(l){const st=levelStats(l);const open=levelOpen(l);
  const nodes=l.lessons.map((s,i)=>{const d=lessonDone(s),op=lessonOpen(s);const cur=op&&!d&&(i===0||lessonDone(l.lessons[i-1]))&&!l.free;
-  return `<li style="--x:${[0,1,0,-1][i%4]}"><a class="node ${d?'done':op?'open':'locked'} ${cur?'cur':''}" href="#lesson-${s.id}" data-lock="${op?'':'1'}" aria-label="${s.title}">${d?ICON.check:op?(l.id==='tools'?ICON.book:ICON.star):ICON.lock}${cur?'<span class="go">ابدأ</span>':''}</a><span class="nl">${s.title}</span></li>`}).join('');
- const ex=`<li style="--x:0"><a class="node exam ${st.ex?'done':examOpen(l)?'open':'locked'}" href="#exam-${l.id}" data-lock="${examOpen(l)?'':'1'}" aria-label="الاختبار الشامل">${ICON.trophy}</a><span class="nl">الاختبار الشامل ${P.exam[l.id]!=null?'· '+P.exam[l.id]+'%':''}</span></li>`;
- return `<div class="unit u-${l.id} ${open?'':'ulock'}"><a class="uhead" href="#level-${l.id}"><div><small>${l.tag}</small><h2>${l.title}</h2><p>${l.subtitle}</p></div><div class="upct"><b>${st.pct}%</b>${open?'تفاصيل':ICON.lock}</div></a><ol class="nodes">${nodes}${ex}</ol></div>`}
+  return `<li style="--x:${[0,1,0,-1][i%4]}"><a class="node ${d?'done':op?'open':'locked'} ${cur?'cur':''}" href="#lesson-${s.id}" data-lock="${op?'':'1'}" aria-label="${s.title}">${d?ti('check',34,3.2):op?ti(TOPIC[s.id],34,2.2):ti('padlock',28,2)}${cur?'<span class="go">ابدأ</span>':''}</a><span class="nl">${s.title}</span></li>`}).join('');
+ const ex=`<li style="--x:0"><a class="node exam ${st.ex?'done':examOpen(l)?'open':'locked'}" href="#exam-${l.id}" data-lock="${examOpen(l)?'':'1'}" aria-label="الاختبار الشامل">${ti('trophy',36,2.2)}</a><span class="nl">الاختبار الشامل ${P.exam[l.id]!=null?'· '+P.exam[l.id]+'%':''}</span></li>`;
+ return `<div class="unit u-${l.id} ${open?'':'ulock'}"><a class="uhead" href="#level-${l.id}"><span class="uic">${ti(UNITICON[l.id],30,2.2)}</span><div class="ut"><small>${l.tag} · ${l.lessons.length} حلقات</small><h2>${l.title}</h2><div class="ubar"><i style="width:${st.pct}%"></i></div></div><div class="upct"><b>${st.pct}%</b>${open?'':ti('padlock',18,2)}</div><span class="udeco">${ti(UNITICON[l.id],120,1.4)}</span></a><ol class="nodes">${nodes}${ex}</ol></div>`}
 function footer(){return `<footer class="band foot"><div><h3>تنبيه قانوني</h3><p>كل المحتوى والتقنيات والأدوات هنا لأغراض <b>تعليمية وبحثية فقط</b>. لا تستخدمها ضد أنظمة لا تملكها أو ليس لديك <b>إذن كتابي صريح</b> باختبارها. الوصول غير المصرح به جريمة يعاقب عليها القانون.</p></div><div><h3>المصدر والحقوق</h3><p>المحتوى والروابط من <a href="https://qursanacademy.github.io/academy/" target="_blank" rel="noopener">أكاديمية القراصنة العرب</a> لصاحبها Azzam Sec، وجميع الدورات ملك أصحابها. الملخصات والاختبارات والتمارين إضافة تعليمية.</p></div></footer>`}
 
 // ================= صفحة المستوى =================
 function level(id){const l=LEVELS.find(x=>x.id===id);if(!l)return home();const s=levelStats(l);
- return `<section class="band">${back('#home','الخريطة')}<div class="lvhead u-${l.id}"><div><small>${l.tag}</small><h1>${l.title}</h1><p>${l.subtitle}</p>${bar(s.pct)}<small>${s.done} من ${l.lessons.length} حلقات · ${s.pct}%</small></div></div>
+ return `<section class="band">${back('#home','الخريطة')}<div class="lvhead u-${l.id}"><span class="udeco">${ti(UNITICON[l.id],150,1.3)}</span><span class="uic big">${ti(UNITICON[l.id],38,2.2)}</span><small>${l.tag}</small><h1>${l.title}</h1><p>${l.subtitle}</p>${bar(s.pct)}<small>${s.done} من ${l.lessons.length} حلقات منجزة · ${s.pct}%</small></div>
  <div class="tipbox">${mascot('think',64)}<p><b>نصيحة درع:</b> ${l.advice}</p></div>
- <ol class="lessons">${l.lessons.map((x,i)=>{const d=lessonDone(x),op=lessonOpen(x);const q=P.quiz[x.id];return `<li><a href="#lesson-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ICON.check:op?i+1:ICON.lock}</span><div><h3>${x.title}</h3><p>${x.site}</p><div class="meta">${x.res.length?`<span>المصادر ${resDone(x)}/${x.res.length}</span>`:''}${x.tools?`<span>${x.tools.length} أدوات</span>`:''}<span>الاختبار ${q!=null?q+'%':'—'}</span></div></div></a></li>`}).join('')}</ol>
- <div class="examcard ${s.ex?'done':''}">${ICON.trophy}<div><h2>الاختبار الشامل</h2><p>${l.exam.length} سؤالاً من كل الحلقات، و5 قلوب. النجاح من ${PASS}% ويفتح المستوى التالي. ${P.exam[l.id]!=null?`أفضل نتيجة: <b>${P.exam[l.id]}%</b>`:''}</p></div><a class="btn pri" href="#exam-${l.id}" data-lock="${examOpen(l)?'':'1'}">${P.exam[l.id]!=null?'أعد الاختبار':'ابدأ'}</a></div></section>${footer()}`}
+ <ol class="lessons">${l.lessons.map((x,i)=>{const d=lessonDone(x),op=lessonOpen(x);const q=P.quiz[x.id];return `<li><a href="#lesson-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti(TOPIC[x.id],24,2.2):ti('padlock',20,2)}</span><div><h3>${x.title}</h3><p>${x.site}</p><div class="meta">${x.res.length?`<span>المصادر ${resDone(x)}/${x.res.length}</span>`:''}${x.tools?`<span>${x.tools.length} أدوات</span>`:''}<span>الاختبار ${q!=null?q+'%':'—'}</span></div></div></a></li>`}).join('')}</ol>
+ <div class="examcard ${s.ex?'done':''}">${ti('trophy',30,2)}<div><h2>الاختبار الشامل</h2><p>${l.exam.length} سؤالاً من كل الحلقات، و5 قلوب. النجاح من ${PASS}% ويفتح المستوى التالي. ${P.exam[l.id]!=null?`أفضل نتيجة: <b>${P.exam[l.id]}%</b>`:''}</p></div><a class="btn pri" href="#exam-${l.id}" data-lock="${examOpen(l)?'':'1'}">${P.exam[l.id]!=null?'أعد الاختبار':'ابدأ'}</a></div></section>`}
 
 // ================= صفحة الحلقة =================
-function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('أكمل الحلقة السابقة أولاً');return level(s.level.id)}P.last=id;save();const l=s.level;const idx=l.lessons.indexOf(s);const nx=l.lessons[idx+1];
- let h=`<section class="band lesson">${back('#level-'+l.id,l.title)}<small class="ltag">الحلقة ${idx+1} من ${l.lessons.length}</small><h1>${s.title}</h1><p class="lead">${s.site}</p>${s.note?`<p class="note">${s.note}</p>`:''}
- <nav class="toc scroll"><a data-go="sum">الملخص</a>${s.res.length?'<a data-go="res">المصادر</a>':''}${s.tools?'<a data-go="tools">الأدوات</a>':''}${s.concepts?'<a data-go="con">المفاهيم</a>':''}${s.tips?'<a data-go="tips">نصائح</a>':''}<a data-go="quiz">الاختبار</a></nav>
- <article id="sum" class="tipbox big">${mascot('happy',72)}<div><h2>الخلاصة ببساطة</h2><p>${s.summary}</p></div></article>`;
- if(s.res.length)h+=`<h2 id="res">المصادر والفيديوهات <small>(${resDone(s)}/${s.res.length}) · +${XP.res} نقاط لكل مصدر</small></h2><ul class="res">${s.res.map(r=>`<li class="${P.res[r.u]?'done':''}"><div><span class="tag">${r.k}</span><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${/youtube/.test(r.u)?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${/youtube/.test(r.u)?'▶ مشاهدة':'↗ فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label></div></div></li>`).join('')}</ul>`;
- if(s.extra)h+=`<article class="card prose">${s.extra}</article>`;
- if(s.distros)h+=`<h2>أشهر توزيعات لينكس</h2><div class="grid">${s.distros.map(d=>`<div class="mini"><span class="tag">${d[1]}</span><h3>${d[0]}</h3><p>${d[2]}</p><a href="${d[3]}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`;
- if(s.tools)h+=`<h2 id="tools">الأدوات وأوامرها</h2><div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`;
- if(s.cheat)h+=`<h2>أوامر يجب أن تعرفها</h2><div class="card"><table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table></div>`;
- if(s.code)h+=`<h2>مثال عملي</h2><pre dir="ltr"><code>${esc(s.code)}</code></pre>`;
- if(s.concepts)h+=`<h2 id="con">المفاهيم الأساسية</h2><dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`;
- if(s.tips)h+=`<h2 id="tips">نصائح عملية</h2><ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`;
- h+=`<div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ICON.star}<div><h2>اختبر نفسك</h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} لكل إجابة صحيحة.${P.quiz[id]!=null?` أفضل نتيجة: <b>${P.quiz[id]}%</b>`:''}</p></div><a class="btn pri" href="#quiz-${id}">${P.quiz[id]!=null?'أعد':'ابدأ'}</a></div>
+const sec=(id,icon,title,count,body,open)=>`<details class="sec" id="${id}" ${open?'open':''}><summary><span class="si">${ti(icon,22,2.2)}</span><b>${title}</b>${count?`<em>${count}</em>`:''}<span class="chev"></span></summary><div class="sb">${body}</div></details>`;
+function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('أكمل الحلقة السابقة أولاً');return level(s.level.id)}P.last=id;save();const l=s.level;const idx=l.lessons.indexOf(s);const nx=l.lessons[idx+1];const rd=resDone(s);const q=P.quiz[id];
+ let h=`<section class="band lesson u-${l.id}">${back('#level-'+l.id,l.title)}
+ <div class="lhero"><span class="udeco">${ti(TOPIC[id],170,1.2)}</span><span class="uic big">${ti(TOPIC[id],40,2.2)}</span><small>الحلقة ${idx+1} من ${l.lessons.length} · ${l.title}</small><h1>${s.title}</h1><p>${s.site}</p>
+ <div class="lstats">${s.res.length?`<span>${ti('play',18,2)} ${rd}/${s.res.length} مصادر</span>`:''}${s.tools?`<span>${ti('toolbox',18,2)} ${s.tools.length} أدوات</span>`:''}<span>${ti('trophy',18,2)} ${q!=null?'أفضل نتيجة '+q+'%':'لم تختبر بعد'}</span></div>
+ <a class="btn wht" href="#quiz-${id}">${lessonDone(s)?'أعد الاختبار':'اختبر نفسك'} (${s.quiz.length} أسئلة)</a></div>
+ ${s.note?`<p class="note">${ti('info',20,2)} ${s.note}</p>`:''}
+ <div class="card sumc"><div><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة</h2><p>${s.summary}</p></div></div>`;
+ if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
+ if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,true);
+ if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`,false);
+ if(s.extra)h+=sec('extra','book','شرح إضافي','',`<div class="prose">${s.extra}</div>`,false);
+ if(s.distros)h+=sec('distros','layers','أشهر توزيعات لينكس',s.distros.length,`<div class="grid">${s.distros.map(d=>`<div class="mini"><span class="tag">${d[1]}</span><h3>${d[0]}</h3><p>${d[2]}</p><a href="${d[3]}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,false);
+ if(s.cheat)h+=sec('cheat','terminal','أوامر يجب أن تعرفها',s.cheat.length,`<table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table>`,false);
+ if(s.code)h+=sec('code','code','مثال عملي','',`<pre dir="ltr"><code>${esc(s.code)}</code></pre>`,false);
+ if(s.tips)h+=sec('tips','list','نصائح عملية',s.tips.length,`<ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`,false);
+ h+=`<div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} نقاط لكل إجابة صحيحة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
  <div class="pager">${nx?`<a class="btn" href="#lesson-${nx.id}" data-lock="${lessonOpen(nx)?'':'1'}">التالي: ${nx.title} ←</a>`:`<a class="btn" href="#exam-${l.id}">الاختبار الشامل ←</a>`}</div></section>`;
  return h}
 
@@ -156,7 +160,7 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
  if(Q.kind==='exam'){const was=(P.exam[Q.id]||0)>=PASS;P.exam[Q.id]=Math.max(P.exam[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.exam}
  if(pass&&p===100)bonus+=XP.perfect;
  P.hist.unshift({t:Q.title,p:out?0:p,d:dkey()});P.hist=P.hist.slice(0,30);save();if(bonus)addXP(bonus);checkBadges();
- if(pass){beep('win');confetti();vib([30,40,30])}else beep('bad');
+ if(pass){beep('win');if(Q.kind==='exam'||p===100)confetti();vib(40)}else beep('bad');
  let next='';if(pass&&Q.kind==='quiz'){const s=LESSONS[Q.id];const l=s.level;const nx=l.lessons[l.lessons.indexOf(s)+1];next=nx?`<a class="btn pri big" href="#lesson-${nx.id}">الحلقة التالية</a>`:`<a class="btn pri big" href="#exam-${l.id}">الاختبار الشامل</a>`}
  else if(pass&&Q.kind==='exam'){const i=LEVELS.findIndex(x=>x.id===Q.id);const nl=LEVELS[i+1];next=nl?`<a class="btn pri big" href="#level-${nl.id}">افتح: ${nl.title}</a>`:`<a class="btn pri big" href="#home">الخريطة</a>`}
  else if(Q.kind==='wrong')next=`<a class="btn pri big" href="#review">رجوع للمراجعة</a>`;
@@ -212,8 +216,8 @@ window.addEventListener('hashchange',route);
 
 app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]');if(!t)return;
  if(t.dataset.lock==='1'){e.preventDefault();beep('bad');vib(60);toast('مقفل: أكمل الخطوة السابقة أو انجح في الاختبار الشامل للمستوى السابق');t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);return}
- if(t.dataset.onb){const v=t.dataset.onb;beep('tap');if(v==='goal')location.hash='#onb-goal';else if(v==='level')location.hash='#onb-level';else if(v==='new'){P.onboard=1;P.placed='beginner';save();checkBadges();location.hash='#level-beginner'}else if(v==='test')location.hash='#place';return}
- if(t.dataset.goal){P.goal=+t.dataset.goal;save();app.innerHTML=welcome('goal');beep('tap');return}
+ if(t.dataset.onb){const v=t.dataset.onb;if(v==='goal')location.hash='#onb-goal';else if(v==='level')location.hash='#onb-level';else if(v==='new'){P.onboard=1;P.placed='beginner';save();checkBadges();location.hash='#level-beginner'}else if(v==='test')location.hash='#place';return}
+ if(t.dataset.goal){P.goal=+t.dataset.goal;save();app.innerHTML=welcome('goal');return}
  if(t.dataset.go){e.preventDefault();document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;Q.ans=i;const x=Q.qs[Q.i];Q.marks[Q.i]=x.opts[i].ok;
   if(x.opts[i].ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(Q.kind!=='place'){let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(Q.kind!=='place')delete P.wrong[x.key];beep('ok')}
@@ -223,16 +227,16 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-retry')){e.preventDefault();route();return}
  if(t.dataset.cp){navigator.clipboard?.writeText(t.dataset.cp).then(()=>toast('تم النسخ'),()=>toast('انسخ الأمر يدوياً'));return}
  if(t.dataset.lv){fc.lv=t.dataset.lv;buildDeck();app.innerHTML=review();return}
- if(t.hasAttribute('data-flip')){fc.flip=!fc.flip;beep('tap');app.innerHTML=review();return}
+ if(t.hasAttribute('data-flip')){fc.flip=!fc.flip;app.innerHTML=review();return}
  if(t.dataset.fc){fc.i=(fc.i+ +t.dataset.fc+fc.deck.length)%fc.deck.length;fc.flip=false;app.innerHTML=review();return}
  if(t.hasAttribute('data-shuf')){buildDeck();app.innerHTML=review();return}
  if(t.dataset.setgoal){P.goal=+t.dataset.setgoal;save();app.innerHTML=profile();paintTop();return}
- if(t.dataset.snd){P.sound=+t.dataset.snd;save();app.innerHTML=profile();beep('tap');return}
+ if(t.dataset.snd){P.sound=+t.dataset.snd;save();app.innerHTML=profile();return}
  if(t.hasAttribute('data-copybk')){const v=$('#bk').value;navigator.clipboard?.writeText(v).then(()=>toast('تم نسخ الرمز'),()=>{$('#bk').select();toast('حدد الرمز وانسخه يدوياً')});return}
  if(t.hasAttribute('data-imp')){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!o||typeof o!=='object')throw 0;localStorage.setItem(KEY,JSON.stringify(o));load();toast('تم استيراد تقدمك');location.hash='#home';route()}catch(_){toast('الرمز غير صحيح')}return}
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
-app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){if(!P.res[c.dataset.res]){P.res[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}}else{delete P.res[c.dataset.res]}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res small');if(s&&sm)sm.textContent=`(${resDone(s)}/${s.res.length}) · +${XP.res} نقاط لكل مصدر`}});
+app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){if(!P.res[c.dataset.res]){P.res[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}}else{delete P.res[c.dataset.res]}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 route();
 }
