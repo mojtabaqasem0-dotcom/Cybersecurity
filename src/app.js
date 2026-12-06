@@ -194,7 +194,7 @@ function settings(){return `<h2>الإعدادات</h2><div class="card"><h3>ا�
  <h3>اختبار تحديد المستوى</h3><p>أعد الاختبار إذا تطور مستواك.</p><a class="btn" href="#place">ابدأ الاختبار</a></div>
  <div class="card"><h3>انقل تقدمك إلى جهاز آخر</h3><p>انسخ الرمز والصقه في التطبيق على جهازك الآخر.</p><textarea id="bk" rows="3" dir="ltr" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(P))))}</textarea><div class="row"><button class="btn pri" data-copybk>نسخ الرمز</button></div>
  <textarea id="imp" rows="3" dir="ltr" placeholder="الصق رمز التقدم هنا"></textarea><div class="row"><button class="btn" data-imp>استيراد</button></div></div>
- <div class="card"><h3>تثبيت التطبيق</h3><ul class="tips"><li><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> ثبّت ملف APK، أو من Chrome: القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان.</li></ul></div>
+ <div class="card"><h3>تثبيت التطبيق</h3><ul class="tips"><li><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> ثبّت ملف APK، أو من Chrome: القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».</li></ul>${location.protocol==='file:'?'':'<a class="btn pri" href="Dir3-Cyber.apk" target="_blank" rel="noopener">تحميل تطبيق الأندرويد APK</a>'}<ul class="tips" hidden><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان.</li></ul></div>
  <div class="card"><h3>مسح التقدم</h3><button class="btn red" data-reset>مسح كل التقدم</button></div>`}
 
 // ================= التوجيه =================
