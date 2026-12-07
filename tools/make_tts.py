@@ -1,19 +1,16 @@
-"""يولّد ملف MP3 لكل جملة شرح في tools/tts.json باستخدام Piper (مفتوح المصدر).
-- العربية بصوت عربي بعد تشكيل آلي (tashkeel) مع قاموس تصحيح للكلمات الشائعة.
-- المصطلحات الإنجليزية بصوت إنجليزي عالي الجودة مع قاموس نطق: الاختصارات تُقرأ حرفاً حرفاً.
-- سرعة الإلقاء أعلى من الافتراضي، وتُقصّ فترات الصمت الزائدة بين المقاطع."""
-import json, os, re, subprocess, wave, io
+"""يولّد ملف MP3 لكل جملة شرح وكل مصطلح إنكليزي في tools/tts.json.
+- الصوت الأساسي: أصوات Microsoft Edge العصبية المجانية (حزمة edge-tts):
+  العربية بصوت رجل (ar-SA-HamedNeural)، والمصطلحات الإنكليزية بصوت رجل إنكليزي (en-US-AndrewNeural).
+- احتياط عند الفشل: Piper بصوتي رجل (ar_JO-kareem و en_US-ryan).
+- صوت رجل واحد فقط في كل التطبيق."""
+import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
-try:
-    from piper_tts import PiperVoice, SynthesisConfig
-except ImportError:
-    from piper import PiperVoice, SynthesisConfig
-GEN='4'  # غيّره لإعادة توليد كل الملفات
-AR_SPEED=0.62; EN_SPEED=0.85
+GEN='5'  # غيّره لإعادة توليد كل الملفات
+AR_V='ar-SA-HamedNeural'; EN_V='en-US-AndrewNeural'; AR_RATE='+4%'; EN_RATE='+0%'
+SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'docs','tts');os.makedirs(OUT,exist_ok=True)
 M=os.path.join(ROOT,'.models')
-HINTS=json.load(open(os.path.join(ROOT,'tools','ar_hints.json'),encoding='utf-8'))
 LAT=re.compile(r'[A-Za-z][A-Za-z0-9+#./\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9+#./\-]*)*')
 LET={c:n for c,n in zip('abcdefghijklmnopqrstuvwxyz',['ay','bee','see','dee','ee','eff','jee','aych','eye','jay','kay','el','em','en','oh','pee','cue','are','ess','tee','you','vee','double you','ex','why','zee'])}
 WORDS={k.lower():v for k,v in {
@@ -61,55 +58,86 @@ def say_tok(tok):
     if m:return say_tok(m.group(1))+' '+m.group(2)
     if '-' in t:return ' '.join(say_tok(p) for p in t.split('-') if p)
     if re.search(r'[a-z][A-Z]',t):return ' '.join(say_tok(p) for p in re.sub(r'([a-z])([A-Z])',r'\1 \2',t).split())
-    if t.isupper() and len(t)<=6:return letters(t)                      # CPU, SSH, DNS
+    if t.isupper():return t                                            # الصوت العصبي يلفظ الاختصارات صحيحاً
     if len(t)<=4 and not re.search('[aeiouy]',k):return letters(t)     # ls, cd, pwd, rm
     return t
 def say_en(s):return re.sub(r'\s+',' ',' '.join(say_tok(w) for w in s.split())).strip()
-def hint_ar(s):
-    def f(m):
-        pre,core=m.group(1),m.group(2)
-        return pre+HINTS.get(core,core)
-    return re.sub(r'(?<![ء-ي])([وفبلك]?)([ء-ي]+)',lambda m:(HINTS[m.group(0)] if m.group(0) in HINTS else f(m)),s)
-AR=PiperVoice.load(os.path.join(M,'ar.onnx'));EN=PiperVoice.load(os.path.join(M,'en.onnx'))
-CFG={id(AR):SynthesisConfig(length_scale=AR_SPEED,noise_scale=0.8,noise_w_scale=0.95),id(EN):SynthesisConfig(length_scale=EN_SPEED,noise_scale=0.7,noise_w_scale=0.9)}
-RATE=AR.config.sample_rate
-def synth(v,text):
-    buf=io.BytesIO()
-    with wave.open(buf,'wb') as w:v.synthesize_wav(text,w,syn_config=CFG[id(v)])
+
+import edge_tts
+def pcm(mp3bytes):
+    r=subprocess.run(['ffmpeg','-loglevel','error','-i','pipe:0','-f','s16le','-ac','1','-ar',str(SR),'pipe:1'],input=mp3bytes,capture_output=True,check=True)
+    a=np.frombuffer(r.stdout,dtype=np.int16).astype(np.float32)
+    nz=np.where(np.abs(a)>300)[0]
+    return a[max(0,nz[0]-int(.02*SR)):nz[-1]+int(.06*SR)] if len(nz) else a[:0]
+async def edge(text,voice,rate):
+    for t in range(5):
+        try:
+            b=b''
+            async for ch in edge_tts.Communicate(text,voice,rate=rate).stream():
+                if ch['type']=='audio':b+=ch['data']
+            if b:return pcm(b)
+        except Exception as e:
+            err=e
+        await asyncio.sleep(1.5*(t+1))
+    raise RuntimeError('edge failed: %r'%(text[:40],))
+PIPER={}
+def piper(lang,text):
+    try:
+        from piper import PiperVoice, SynthesisConfig
+    except ImportError:
+        from piper_tts import PiperVoice, SynthesisConfig
+    if lang not in PIPER:PIPER[lang]=PiperVoice.load(os.path.join(M,lang+'.onnx'))
+    v=PIPER[lang];buf=io.BytesIO()
+    with wave.open(buf,'wb') as w:v.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=.7 if lang=='ar' else .9))
     buf.seek(0)
     with wave.open(buf,'rb') as r:sr=r.getframerate();a=np.frombuffer(r.readframes(r.getnframes()),dtype=np.int16).astype(np.float32)
-    if sr!=RATE and len(a):a=np.interp(np.linspace(0,len(a)-1,int(len(a)*RATE/sr)),np.arange(len(a)),a)
-    nz=np.where(np.abs(a)>400)[0]
-    if len(nz):a=a[max(0,nz[0]-int(.02*RATE)):nz[-1]+int(.04*RATE)]
-    return a
-items=json.load(open(os.path.join(ROOT,'tools','tts.json'),encoding='utf-8'))
-vf=os.path.join(OUT,'GEN')
-if not os.path.exists(vf) or open(vf).read().strip()!=GEN:
-    for f in os.listdir(OUT):
-        if f.endswith('.mp3'):os.remove(os.path.join(OUT,f))
-done=0;gap=np.zeros(int(.07*RATE),dtype=np.float32)
-for k,text in items.items():
-    dst=os.path.join(OUT,k+'.mp3')
-    if os.path.exists(dst):continue
+    return np.interp(np.linspace(0,len(a)-1,int(len(a)*SR/sr)),np.arange(len(a)),a) if len(a) else a
+def split(text):
     parts=[];pos=0
     for m in LAT.finditer(text):
         if m.start()>pos:parts.append(('ar',text[pos:m.start()]))
         parts.append(('en',m.group(0)));pos=m.end()
     if pos<len(text):parts.append(('ar',text[pos:]))
-    chunks=[]
+    out=[]
     for lang,t in parts:
-        t=t.strip(' ،,:')
-        if not re.search(r'\w',t):continue
-        a=synth(EN,say_en(t)) if lang=='en' else synth(AR,hint_ar(t))
-        if len(a):
-            if chunks:chunks.append(gap)
-            chunks.append(a)
-    if not chunks:continue
+        t=t.strip(' ،,:()')
+        if re.search(r'\w',t):out.append((lang,say_en(t) if lang=='en' else t))
+    return out
+GAP=np.zeros(int(.08*SR),dtype=np.float32)
+def save(dst,chunks):
     a=np.clip(np.concatenate(chunks),-32768,32767).astype(np.int16)
-    tmp=dst[:-4]+'.wav'
-    with wave.open(tmp,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE);w.writeframes(a.tobytes())
-    subprocess.run(['ffmpeg','-loglevel','error','-y','-i',tmp,'-ac','1','-b:a','48k',dst],check=True);os.remove(tmp);done+=1
-    if done%100==0:print(done,flush=True)
-open(vf,'w').write(GEN)
-keep=set(items);[os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] not in keep]
-print('generated',done,'total',len(os.listdir(OUT)))
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','1','-i','pipe:0','-b:a','48k',dst],input=a.tobytes(),check=True)
+stats={'edge':0,'piper':0}
+async def one(k,text,sem):
+    dst=os.path.join(OUT,k+'.mp3')
+    if os.path.exists(dst):return
+    segs=split(text)
+    if not segs:return
+    async with sem:
+        chunks=[]
+        try:
+            for lang,t in segs:
+                a=await edge(t,EN_V if lang=='en' else AR_V,EN_RATE if lang=='en' else AR_RATE)
+                if len(a):chunks+=([GAP] if chunks else [])+[a]
+            stats['edge']+=1
+        except Exception as e:
+            print('fallback',k,e,flush=True);chunks=[]
+            for lang,t in segs:
+                a=piper(lang,t)
+                if len(a):chunks+=([GAP] if chunks else [])+[a]
+            stats['piper']+=1
+        if chunks:save(dst,chunks)
+        n=stats['edge']+stats['piper']
+        if n%200==0:print(n,stats,flush=True)
+async def main():
+    items=json.load(open(os.path.join(ROOT,'tools','tts.json'),encoding='utf-8'))
+    vf=os.path.join(OUT,'GEN')
+    if not os.path.exists(vf) or open(vf).read().strip()!=GEN:
+        for f in os.listdir(OUT):
+            if f.endswith('.mp3'):os.remove(os.path.join(OUT,f))
+    sem=asyncio.Semaphore(int(os.environ.get('TTS_PAR','8')))
+    await asyncio.gather(*(one(k,t,sem) for k,t in items.items()))
+    open(vf,'w').write(GEN)
+    keep=set(items);[os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] not in keep]
+    print('done',stats,'total',len([f for f in os.listdir(OUT) if f.endswith('.mp3')]))
+if __name__=="__main__":asyncio.run(main())
