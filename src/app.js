@@ -7,19 +7,19 @@ advice:'لا تحفظ الأوامر، بل افهم متى تستخدم كل أ
 lessons:TOOL_CATS.map(c=>{const tl=TOOLS.slice(tix,tix+c.n);tix+=c.n;return {id:'tool-'+c.id,title:c.title,site:c.site,summary:c.summary,tools:tl,quiz:c.quiz,res:[]}}),
 exam:TOOLS_EXAM};
 L_PRACTICE.free=1;
-const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_TOOLS,L_PRACTICE];
-const CORE=[L_BEGINNER,L_INTER,L_BLUE];
+const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_ADV,L_TOOLS,L_PRACTICE];
+const CORE=[L_BEGINNER,L_INTER,L_BLUE,L_ADV];
 const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]=s}));
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const QN=10,EN=20;const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i}))];
 const PASS=70;
-const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
+const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5};
 
 // ================= التخزين =================
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -68,6 +68,10 @@ const BADGES=[
 ['inter','مخترق أخلاقي','انجح في الاختبار الشامل للمتوسط',()=>(P.exam.intermediate||0)>=PASS],
 ['blue','المدافع','انجح في اختبار Blue Team',()=>(P.exam.blue||0)>=PASS],
 ['tools','صندوق العدة','انجح في اختبار مكتبة الأدوات',()=>(P.exam.tools||0)>=PASS],
+['adv','المحترف','انجح في اختبار المستوى المتقدم',()=>(P.exam.advanced||0)>=PASS],
+['lab3','يد الهاكر','أنهِ 3 مختبرات طرفية',()=>Object.keys(P.labs).length>=3],
+['labs','سيد الطرفية','أنهِ كل المختبرات',()=>LABS.every(x=>P.labs[x.id])],
+['phish','عين الصقر','اكشف كل رسائل التصيد بشكل صحيح',()=>PHISH.every((_,i)=>P.xpQ['ph:'+i])],
 ['all','أسطورة الأكاديمية','انجح في كل الاختبارات الشاملة',()=>LEVELS.every(l=>(P.exam[l.id]||0)>=PASS)]];
 let newBadges=[];
 function checkBadges(){BADGES.forEach(b=>{if(!P.badges[b[0]]&&b[3]()){P.badges[b[0]]=dkey();newBadges.push(b)}});save()}
@@ -140,6 +144,7 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
  if(s.cheat)h+=sec('cheat','terminal','أوامر يجب أن تعرفها',s.cheat.length,`<table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table>`,false);
  if(s.code)h+=sec('code','code','مثال عملي','',`<pre dir="ltr"><code>${esc(s.code)}</code></pre>`,false);
  if(s.tips)h+=sec('tips','list','نصائح عملية',s.tips.length,`<ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`,false);
+ if(s.labs)h+=s.labs.map(x=>`<a class="examcard labcard ${P.labs[x.id]?'done':''}" href="#lab-${x.id}">${ti('terminal',30,2)}<div><h2>مختبر: ${x.title}</h2><p>${x.steps.length} مهام تكتب فيها الأوامر بنفسك في طرفية محاكاة.${P.labs[x.id]?' أنهيته ✓':` +${XP.lab} نقطة.`}</p></div><span class="btn pri">${P.labs[x.id]?'أعد':'ابدأ'}</span></a>`).join('');
  h+=`<div class="card sumc" id="sum"><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة</h2><p>${s.summary}</p><p class="hint">راجع الخلاصة ثم اختبر نفسك في الأسفل.</p></div>
  <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${Math.min(QN,pool(s).length)} أسئلة تُختار عشوائياً من بنك فيه ${pool(s).length} سؤالاً، فكل محاولة مختلفة. 3 قلوب، و+${XP.right} نقاط لكل إجابة صحيحة جديدة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
  <div class="pager">${nx?`<a class="btn" href="#lesson-${nx.id}" data-lock="${lessonOpen(nx)?'':'1'}">التالي: ${nx.title} ←</a>`:`<a class="btn" href="#exam-${l.id}">الاختبار الشامل ←</a>`}</div></section>`;
@@ -223,6 +228,72 @@ function settings(){return `<h2>الإعدادات</h2><div class="card"><h3>ا�
  <div class="card"><h3>مسح التقدم</h3><button class="btn red" data-reset>مسح كل التقدم</button></div>`}
 
 // ================= التوجيه =================
+
+// ================= ساحة التدريب: مختبرات، ألعاب، قاموس =================
+const LABBY={};LABS.forEach(x=>{LABBY[x.id]=x;(LESSONS[x.lesson].labs=LESSONS[x.lesson].labs||[]).push(x)});
+const labOpen=x=>lessonOpen(LESSONS[x.lesson]);
+function play(){const lv=LEVELS.filter(l=>l.lessons.some(s=>s.labs));const ph=PHISH.filter((_,i)=>P.xpQ['ph:'+i]).length;
+ return `<section class="band"><h1>ساحة التدريب</h1><p class="lead">تعلّم بيدك: اكتب أوامر حقيقية في طرفية محاكاة، واختبر عينك على التصيد، وافهم قوة كلمات المرور.</p>
+ <div class="games">
+ <a class="game g1" href="#phish">${ti('mail',34,2)}<b>اكشف التصيد</b><small>${ph}/${PHISH.length} رسالة</small></a>
+ <a class="game g2" href="#pass">${ti('key',34,2)}<b>مختبر كلمات المرور</b><small>كم تصمد كلمتك؟</small></a>
+ <a class="game g3" href="#gloss">${ti('book',34,2)}<b>قاموس المصطلحات</b><small>${glossAll().length} مصطلحاً</small></a></div>
+ <h2 class="subh">مختبرات الطرفية</h2><p class="hint">كل مختبر قصة قصيرة تحلّها بكتابة الأوامر. يُفتح مع حلقته.</p>
+ <ol class="lessons">${LABS.map(x=>{const op=labOpen(x),d=P.labs[x.id];return `<li><a href="#lab-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti('terminal',24,2.2):ti('padlock',20,2)}</span><div><h3>${x.title}</h3><p>${x.story}</p><div class="meta"><span>${x.steps.length} مهام</span><span>${LESSONS[x.lesson].title}</span>${d?'':`<span>+${XP.lab} نقطة</span>`}</div></div></a></li>`}).join('')}</ol></section>`}
+
+// ----- الطرفية -----
+let LB=null;
+const cmdNorm=v=>v.trim().replace(/\s+/g,' ');
+const KNOWN=['ls','cd','pwd','cat','grep','tail','head','echo','nmap','curl','ping','ip','sudo','chmod','john','hashcat','aws','msfconsole','search','use','set','run','exploit','gobuster','ffuf','nslookup','dig','sha256sum','md5sum','base64','whoami','id','uname','find','wc','less','more','nano','vim','ifconfig','route','host','searchsploit','disable-user','net','bash','sh','python3','ssh','ftp','nc','wget','man','history','exit'];
+function labStart(id){const x=LABBY[id];if(!x)return play();if(!labOpen(x)){toast('أنهِ الحلقات السابقة لفتح هذا المختبر');return play()}
+ LB={x,i:0,lines:[{t:'sys',s:x.story},{t:'sys',s:'اكتب الأوامر بنفسك. للمساعدة اكتب hint، ولعرض المهمة اكتب help.'}],tries:0,cwd:'~',prompt:null,done:false};return labView()}
+function labView(){const x=LB.x,st=x.steps[LB.i];const pr=LB.prompt||`${x.host}:${LB.cwd}$`;
+ return `<section class="lab"><div class="qbar"><a class="x" href="#play" aria-label="خروج">✕</a>${bar(Math.round(LB.i/x.steps.length*100),'q')}<span class="qn">${Math.min(LB.i+1,x.steps.length)}/${x.steps.length}</span></div>
+ <h1 class="labt">${x.title}</h1>
+ ${LB.done?'':`<div class="task">${ti('target',22,2.2)}<div><small>المهمة ${LB.i+1}</small><p>${st.goal}</p></div></div>`}
+ <div class="term" dir="ltr" id="term">${LB.lines.map(l=>l.t==='cmd'?`<div class="tl"><span class="pr">${esc(l.p)}</span> ${esc(l.s)}</div>`:l.t==='out'?`<pre class="to">${esc(l.s)}</pre>`:l.t==='err'?`<div class="te" dir="auto">${esc(l.s)}</div>`:l.t==='why'?`<div class="tw" dir="rtl">💡 ${esc(l.s)}</div>`:`<div class="ts" dir="rtl">${esc(l.s)}${l.c?` <code dir="ltr">${esc(l.c)}</code>`:''}</div>`).join('')}
+ ${LB.done?'':`<form class="tin" data-term><span class="pr">${esc(pr)}</span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="اكتب الأمر"></form>`}</div>
+ ${LB.done?`<div class="examcard done">${ti('trophy',30,2)}<div><h2>أنهيت المختبر!</h2><p>${LB.gain?`+${LB.gain} نقطة. `:''}طبّقت ${x.steps.length} أوامر حقيقية بنفسك.</p></div><a class="btn pri" href="#play">مختبر آخر</a><button class="btn" data-labre>أعد</button></div>`:`<div class="row center"><button class="btn" data-lhint>تلميح</button></div>`}</section>`}
+function labRun(raw){const x=LB.x,st=x.steps[LB.i];const v=cmdNorm(raw);if(!v)return;const pr=LB.prompt||`${x.host}:${LB.cwd}$`;LB.lines.push({t:'cmd',p:pr,s:raw.trim()});
+ const lv=v.toLowerCase();if(lv==='clear'){LB.lines=[];}
+ else if(lv==='help'){LB.lines.push({t:'sys',s:'المهمة: '+st.goal})}
+ else if(lv==='hint'){LB.lines.push({t:'sys',s:'جرّب:',c:st.hint})}
+ else if(st.ok.some(r=>new RegExp(r,'i').test(v))){if(st.out)LB.lines.push({t:'out',s:st.out});if(st.why)LB.lines.push({t:'why',s:st.why});if(st.cwd)LB.cwd=st.cwd;if(st.prompt)LB.prompt=st.prompt;LB.i++;LB.tries=0;beep('ok');
+  if(LB.i>=x.steps.length){LB.done=true;LB.gain=0;if(!P.labs[x.id]){P.labs[x.id]=1;LB.gain=XP.lab;addXP(XP.lab)}save();checkBadges();beep('win');confetti()}}
+ else{LB.tries++;const w=lv.split(' ')[0];LB.lines.push({t:'err',s:KNOWN.includes(w)?'الأمر صحيح الكتابة لكنه لا يحقق المهمة الحالية.':`${w}: command not found`});if(LB.tries>=2)LB.lines.push({t:'sys',s:'تلميح:',c:st.hint});beep('bad')}
+ app.innerHTML=labView();const t=$('#term');if(t)t.scrollTop=t.scrollHeight;$('#tin')?.focus()}
+
+// ----- اكشف التصيد -----
+let PH=null;
+function phishStart(){PH={o:shuffle(PHISH.map((_,i)=>i)),i:0,ans:null,right:0,gain:0};return phishView()}
+function phishView(){if(PH.i>=PH.o.length){const p=Math.round(PH.right/PH.o.length*100);return `<section class="onb">${mascot(p>=70?'happy':'sad',110)}<h1>${PH.right} من ${PH.o.length}</h1><p class="lead">${p>=90?'عين صقر! يصعب خداعك.':p>=70?'جيد جداً، انتبه أكثر للنطاقات المتشابهة.':'لا بأس، راجع العلامات الحمراء وحاول مرة أخرى.'}${PH.gain?` +${PH.gain} نقطة.`:''}</p><div class="row center"><button class="btn pri" data-phre>العب مرة أخرى</button><a class="btn" href="#play">الساحة</a></div></section>`}
+ const k=PH.o[PH.i],m=PHISH[k],a=PH.ans,ok=a!=null&&a===m.p;
+ return `<section class="quiz"><div class="qbar"><a class="x" href="#play" aria-label="خروج">✕</a>${bar(Math.round((PH.i+(a!=null?1:0))/PH.o.length*100),'q')}<span class="qn">${PH.i+1}/${PH.o.length}</span></div>
+ <div class="qbody"><small class="qt">اكشف التصيد</small><h2>هل هذه الرسالة آمنة أم تصيد؟</h2>
+ <div class="msg ${m.k}"><div class="mh">${ti(m.k==='sms'?'phone':'mail',20,2)}<b dir="ltr">${esc(m.f)}</b></div>${m.s?`<div class="ms">${esc(m.s)}</div>`:''}<p>${esc(m.b)}</p></div>
+ <div class="opts tf"><button class="opt ${a!=null?(m.p===false?'ok':a===false?'bad':'dim'):''}" data-ph="0" ${a!=null?'disabled':''}>✅ آمنة</button><button class="opt ${a!=null?(m.p?'ok':a===true?'bad':'dim'):''}" data-ph="1" ${a!=null?'disabled':''}>🎣 تصيد</button></div></div>
+ ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?'أحسنت!':'انتبه!'} ${m.p?'هذه رسالة تصيد.':'هذه رسالة سليمة.'}</b><ul class="flags">${m.w.map(w=>`<li>${w}</li>`).join('')}</ul></div><button class="btn ${ok?'pri':'red'}" data-phnext>متابعة</button></div>`:''}</section>`}
+
+// ----- مختبر كلمات المرور (كل شيء محلي، لا يُرسل شيء) -----
+function pwStats(pw){const L=pw.length;let pool=0;const has={l:/[a-z]/.test(pw),u:/[A-Z]/.test(pw),d:/\d/.test(pw),s:/[^A-Za-z0-9]/.test(pw),ar:/[\u0600-\u06FF]/.test(pw)};
+ if(has.l)pool+=26;if(has.u)pool+=26;if(has.d)pool+=10;if(has.s)pool+=33;if(has.ar)pool+=36;
+ const low=pw.toLowerCase();const common=COMMONPW.includes(low)||COMMONPW.some(c=>c.length>=5&&low.includes(c));const seq=/(0123|1234|2345|3456|4567|5678|6789|abcd|qwer|asdf|zxcv)/i.test(pw);const rep=/(.)\1{2,}/.test(pw);const year=/(19|20)\d\d/.test(pw);
+ let bits=L*Math.log2(Math.max(pool,1));if(common)bits=Math.min(bits,12);if(seq)bits-=10;if(rep)bits-=8;if(year)bits-=6;bits=Math.max(0,bits);
+ const secs=Math.pow(2,bits)/2/1e10;return {L,has,common,seq,rep,year,bits:Math.round(bits),secs}}
+function dur(s){if(s<1)return 'أقل من ثانية';const u=[[31536e6,'ألف سنة'],[31536e3,'سنة'],[2592e3,'شهر'],[86400,'يوم'],[3600,'ساعة'],[60,'دقيقة'],[1,'ثانية']];if(s>31536e9)return 'أكثر من مليون سنة';for(const [n,w] of u)if(s>=n)return Math.round(s/n).toLocaleString('ar')+' '+w}
+function passLab(){return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>مختبر كلمات المرور</h1><p class="lead">اكتب كلمة مرور تجريبية لترى كم تصمد أمام جهاز يجرّب 10 مليارات احتمال في الثانية. لا تكتب كلمة مرورك الحقيقية، مع أن كل الحساب يتم على جهازك ولا يُرسل شيء.</p>
+ <form class="qin" onsubmit="return false"><input id="pw" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="جرّب: ali2005 ثم: tamr-nahr-qamar-sayf"></form><div id="pwout">${pwOut('')}</div>
+ <div class="card"><h2>${ti('bulb',22,2.2)} كيف يكسر المهاجم كلمات المرور؟</h2><ul class="tips"><li><b>القاموس:</b> يجرب ملايين الكلمات المسربة مثل rockyou.txt أولاً، فكلمة شائعة تسقط فوراً مهما بدت معقدة.</li><li><b>القواعد:</b> يضيف أرقاماً وسنوات ورموزاً لكلمات القاموس (ali → Ali2005!).</li><li><b>القوة الغاشمة:</b> يجرب كل الاحتمالات، وهنا الطول هو الأهم.</li><li><b>الحل:</b> عبارة مرور طويلة من كلمات عشوائية + مدير كلمات مرور + تحقق بخطوتين.</li></ul></div></section>`}
+function pwOut(pw){if(!pw)return '<p class="hint">ابدأ الكتابة...</p>';const r=pwStats(pw);const lvl=r.bits<28?0:r.bits<45?1:r.bits<65?2:3;const names=['ضعيفة جداً','ضعيفة','جيدة','قوية جداً'],cls=['r','o','y','g'];
+ const chk=(ok,t)=>`<li class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</li>`;
+ return `<div class="pwm ${cls[lvl]}"><div class="pwbar"><i style="width:${Math.min(100,r.bits/80*100)}%"></i></div><b>${names[lvl]}</b><p>وقت الكسر التقريبي: <strong>${dur(r.secs)}</strong> · ${r.bits} بت</p></div>
+ <ul class="pwc">${chk(r.L>=12,'12 حرفاً أو أكثر ('+r.L+')')}${chk(r.has.l&&r.has.u,'أحرف كبيرة وصغيرة')}${chk(r.has.d,'أرقام')}${chk(r.has.s,'رموز')}${chk(!r.common,'ليست من الكلمات المسربة الشائعة')}${chk(!r.seq,'بدون تسلسلات مثل 1234 أو qwer')}${chk(!r.year,'بدون سنة ميلاد')}${chk(!r.rep,'بدون تكرار مثل aaa')}</ul>`}
+
+// ----- القاموس -----
+function glossAll(){const m=new Map();LEVELS.forEach(l=>l.lessons.forEach(s=>(s.concepts||[]).forEach(c=>{if(!m.has(c[0]))m.set(c[0],[c[0],c[1],s.title])})));GLOSS.forEach(g=>{if(!m.has(g[0]))m.set(g[0],[g[0],g[1],'عام'])});return [...m.values()]}
+function gloss(){const all=glossAll();return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>قاموس المصطلحات</h1><p class="lead">${all.length} مصطلحاً من كل الحلقات. ابحث بالعربي أو الإنجليزي.</p><input id="gq" class="search" placeholder="ابحث: تشفير، SIEM، ثغرة..." autocomplete="off"><dl class="concepts" id="gl">${glossList(all,'')}</dl></section>`}
+function glossList(all,q){q=q.trim().toLowerCase();const f=all.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));return f.length?f.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd><small class="hint">${g[2]}</small></div>`).join(''):'<p class="hint">لا نتائج. جرّب كلمة أخرى.</p>'}
+
 function route(){const h=location.hash.slice(1)||'home';let html;
  if(!P.onboard&&!['place','goal','level-start'].includes(h)&&!h.startsWith('onb'))html=welcome();
  else if(h==='onb-goal')html=welcome('goal');else if(h==='onb-level')html=welcome('level');
@@ -234,10 +305,15 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='wrong')html=startQuiz('wrong');
  else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
+ else if(h==='play')html=play();
+ else if(h.startsWith('lab-'))html=labStart(h);
+ else if(h==='phish')html=phishStart();
+ else if(h==='pass')html=passLab();
+ else if(h==='gloss')html=gloss();
  else if(h==='me')html=profile();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
- document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':'home')));paintTop()}
+ app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
+ document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss)/.test(h)?'play':'home')));paintTop()}
 window.addEventListener('hashchange',route);
 
 app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]');if(!t)return;
@@ -249,6 +325,11 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
+ if(t.hasAttribute('data-lhint')&&LB){labRun('hint');return}
+ if(t.hasAttribute('data-labre')&&LB){app.innerHTML=labStart(LB.x.id);return}
+ if(t.dataset.ph!=null&&PH&&PH.ans==null){const m=PHISH[PH.o[PH.i]];PH.ans=t.dataset.ph==='1';const ok=PH.ans===m.p;if(ok){PH.right++;const k='ph:'+PH.o[PH.i];if(!P.xpQ[k]){P.xpQ[k]=1;PH.gain+=XP.phish;addXP(XP.phish)}beep('ok')}else{beep('bad');vib(80)}save();checkBadges();app.innerHTML=phishView();return}
+ if(t.hasAttribute('data-phnext')&&PH){PH.i++;PH.ans=null;app.innerHTML=phishView();window.scrollTo(0,0);return}
+ if(t.hasAttribute('data-phre')){app.innerHTML=phishStart();return}
  if(t.hasAttribute('data-srs')){location.hash='#srs';return}
  if(t.hasAttribute('data-next')){Q.i++;Q.ans=null;const end=Q.i>=Q.qs.length||(Q.max&&Q.hearts<=0);app.innerHTML=end?finish():quizView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-retry')){e.preventDefault();route();return}
@@ -264,8 +345,8 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}try{NB&&NB.set('')}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
 app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
-app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
-app.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
+app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-term')){e.preventDefault();if(LB&&!LB.done)labRun($('#tin').value);return}if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glossList(glossAll(),t.value);return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
 if(P.ver&&P.ver!==APPVER)setTimeout(()=>toast('تم تحديث التطبيق إلى الإصدار '+APPVER),600);if(P.ver!==APPVER){P.ver=APPVER;save()}

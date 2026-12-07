@@ -65,7 +65,8 @@ body.focus .tabs,body.focus .top{display:none}body.focus{padding-bottom:0}
 .bar.gold i{background:var(--gold)}.bar.q{flex:1;height:16px}
 /* خريطة المسار */
 .unit{margin:8px 0 34px}
-.u-beginner{--u:#17b890;--u-d:#0f8f6f}.u-intermediate{--u:#4c8dff;--u-d:#2f63c7}.u-blue{--u:#7a5cff;--u-d:#5434d6}.u-tools{--u:#f0a020;--u-d:#c27b00}.u-practice{--u:#e94f9b;--u-d:#b52d71}
+.u-beginner{--u:#17b890;--u-d:#0f8f6f}.u-intermediate{--u:#4c8dff;--u-d:#2f63c7}.u-blue{--u:#7a5cff;--u-d:#5434d6}.u-advanced{--u:#0e9fb8;--u-d:#08778b}
+.u-tools{--u:#f0a020;--u-d:#c27b00}.u-practice{--u:#e94f9b;--u-d:#b52d71}
 .uhead{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;background:var(--u);color:#fff;border-radius:22px;padding:16px 18px;text-decoration:none;box-shadow:0 6px 0 var(--u-d)}
 .uhead small{color:#fff;opacity:.88;font-size:13px}.uhead h2{margin:0 0 6px;font-size:22px}.ut{flex:1;position:relative;z-index:1}
 .ubar{height:8px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;max-width:260px}.ubar i{display:block;height:100%;background:#fff;border-radius:99px}
@@ -158,6 +159,30 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .chip:active{transform:translateY(2px);box-shadow:none}
 .exs{display:grid;gap:12px}.exm{background:var(--bg);border-radius:14px;padding:12px 14px;border-inline-start:6px solid var(--u)}
 .exm h3{margin:0 0 4px;font-size:16px}.exm p{margin:4px 0;color:var(--ink)}.exm .lesson-l{color:var(--mut);font-size:14.5px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.game{display:grid;gap:4px;justify-items:start;padding:16px;border-radius:20px;text-decoration:none;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.game b{font-size:17px}.game small{opacity:.9}.game:active{transform:translateY(4px);box-shadow:none}
+.g1{background:linear-gradient(135deg,#ff7a59,#e94f6b)}.g2{background:linear-gradient(135deg,#7a5cff,#4c8dff)}.g3{background:linear-gradient(135deg,#17b890,#0e9fb8)}
+.labt{font-size:22px;margin:6px 0 10px}
+.task{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--pri) 12%,var(--sf));border:2px solid var(--pri);border-radius:16px;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
+.task small{color:var(--mut);font-weight:700}.task p{margin:2px 0 0;font-weight:600}
+.term{background:#0b1416;color:#d7f7ec;border-radius:16px;padding:12px;font:13.5px/1.6 "JetBrains Mono",monospace;max-height:52vh;overflow:auto;text-align:left;box-shadow:inset 0 0 0 2px #17302f}
+.term .pr{color:#3ee6b0;font-weight:700}.term .tl{white-space:pre-wrap;word-break:break-all}
+.term .to{background:none;padding:0 0 6px;margin:0;color:#d7f7ec;white-space:pre-wrap;word-break:break-all;border-radius:0}
+.term .te{color:#ff8fa3;text-align:start}.term .ts code{color:#3ee6b0;background:#13282a;padding:1px 6px;border-radius:6px;unicode-bidi:isolate}.term .ts{color:#9fc2bb;font-family:"Readex Pro",sans-serif;text-align:right;margin:2px 0 8px}
+.term .tw{color:#ffd86b;font-family:"Readex Pro",sans-serif;text-align:right;margin:0 0 8px}
+.tin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tin input{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#3ee6b0;padding:4px 0}
+.labcard{text-decoration:none;border-style:solid}
+.msg{background:var(--sf);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px;color:var(--ink)}
+.msg .mh{display:flex;gap:8px;align-items:center;color:var(--mut);margin-bottom:6px}.msg .ms{font-weight:700;margin-bottom:4px}.msg p{margin:0;line-height:1.7}
+.msg.sms{border-radius:18px 18px 18px 4px;background:color-mix(in srgb,var(--pri) 8%,var(--sf))}
+.flags{margin:6px 0 0;padding-inline-start:18px}.flags li{margin:2px 0}
+.pwm{border-radius:16px;padding:14px;margin:12px 0;background:var(--sf);border:2px solid var(--line)}
+.pwm .pwbar{height:12px;border-radius:9px;background:var(--track);overflow:hidden;margin-bottom:8px}.pwm .pwbar i{display:block;height:100%;border-radius:9px;transition:width .2s}
+.pwm.r .pwbar i{background:#ff4d6d}.pwm.o .pwbar i{background:#ff9a3d}.pwm.y .pwbar i{background:#f0c020}.pwm.g .pwbar i{background:#17b890}
+.pwm b{font-size:18px}.pwm p{margin:4px 0 0}
+.pwc{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}.pwc li{padding:8px 12px;border-radius:12px;background:var(--sf)}.pwc li.ok{color:#0f8f6f}.pwc li.no{color:#d72f50}
+.search{width:100%;font:500 16px "Readex Pro",sans-serif;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);margin:8px 0 14px}
 .subh{font-size:19px;margin:24px 0 4px}
 
 .opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 16.5px/1.5 "Readex Pro",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .08s}
@@ -203,7 +228,7 @@ textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-he
 <body translate="no" class="notranslate">
 <header class="top"><div class="in"><a class="brand" href="#home"><img src="icon-192.png" alt=""><span>درع</span></a><span class="pill" id="tStreak" title="سلسلة الأيام"></span><span class="pill" id="tXP" title="نقاط الخبرة"></span><span class="gring" id="tGoal"></span></div></header>
 <main id="app"><section class="onb"><h1>درع: تعلم الأمن السيبراني</h1><p class="lead">جارٍ التحميل…</p></section></main>
-<nav class="tabs"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>التعلم</a><a href="#review" data-k="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="16" rx="3" fill="currentColor"/></svg>المراجعة</a><a href="#me" data-k="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8Z" fill="currentColor"/></svg>إنجازاتي</a></nav>
+<nav class="tabs"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>التعلم</a><a href="#review" data-k="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="16" rx="3" fill="currentColor"/></svg>المراجعة</a><a href="#play" data-k="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" opacity=".45"/><path d="m6 9 3 3-3 3M11 15h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>التدريب</a><a href="#me" data-k="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8Z" fill="currentColor"/></svg>إنجازاتي</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /*__DATA__*/
