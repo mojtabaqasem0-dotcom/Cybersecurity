@@ -36,9 +36,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean canSpeak() { return ttsOk; }
         @JavascriptInterface public void speak(String text, float rate) {
             if (tts == null || !ttsOk || text == null) return;
+            tts.setLanguage(Locale.US);
             tts.setSpeechRate(rate <= 0 ? 0.9f : rate);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, null);
         }
+        @JavascriptInterface public boolean canSpeakAr() {
+            if (tts == null || !ttsOk) return false;
+            int r = tts.isLanguageAvailable(new Locale("ar"));
+            return r >= TextToSpeech.LANG_AVAILABLE;
+        }
+        @JavascriptInterface public void speakAr(String text, float rate, String id) {
+            if (tts == null || !ttsOk || text == null) return;
+            tts.setLanguage(new Locale("ar"));
+            tts.setSpeechRate(rate <= 0 ? 1f : rate);
+            java.util.HashMap<String, String> m = new java.util.HashMap<String, String>();
+            m.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, id == null ? "x" : id);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, m);
+        }
+        @JavascriptInterface public void stopSpeak() { if (tts != null) tts.stop(); }
         @JavascriptInterface public void goLive() {
             prefs.edit().putBoolean("migrated", true).apply();
             web.post(new Runnable() { public void run() { web.loadUrl(LIVE); } });
@@ -59,6 +74,16 @@ public class MainActivity extends Activity {
                 if (st == TextToSpeech.SUCCESS) {
                     int r = tts.setLanguage(Locale.US);
                     ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+                    tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                        public void onStart(String id) {}
+                        public void onError(String id) { done(id); }
+                        public void onDone(String id) { done(id); }
+                        void done(final String id) {
+                            web.post(new Runnable() { public void run() {
+                                web.loadUrl("javascript:window.__ttsDone&&window.__ttsDone('" + id.replaceAll("[^A-Za-z0-9_-]", "") + "')");
+                            } });
+                        }
+                    });
                 }
             }
         });

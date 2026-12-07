@@ -165,7 +165,7 @@ function modsBlock(s){const n=s.mods.filter(modDone).length;
  <p class="hint">كل وحدة تقابل جزءاً من فيديوهات الحلقة وتزيد عليها: اقرأ صفحاتها (بالصور والرسوم) ثم انجح في اختبارها لتفتح الوحدة التالية. اضغط على أي مصطلح إنجليزي لتسمع نطقه.</p>
  <ol class="modl">${s.mods.map(m=>{const op=modOpen(m),d=modDone(m),r=P.mread[m.key],sc=P.mod[m.key];
  return `<li class="mod ${d?'done':op?'':'locked'}"><span class="mn">${d?ti('check',20,3):op?m.n+1:ti('padlock',16,2)}</span><div class="mb"><h3>${m.t}</h3><p>${m.sub||''}</p>${m.vids&&m.vids.length?`<div class="mv">${ti('play',14,2)} يقابلها في الفيديو: ${m.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a>`).join('، ')}</div>`:''}
- <div class="row"><a class="btn sm ${r?'':'pri'}" href="#mr-${m.key}" data-lock="${op?'':'1'}">${ti('book',16,2)} ${r?'راجع':'اقرأ'} · ${m.pages.length} صفحات</a><a class="btn sm ${r&&!d?'pri':''}" href="#mq-${m.key}" data-lock="${op?'':'1'}">${ti('trophy',16,2)} اختبار الوحدة${sc!=null?' · '+sc+'%':''}</a></div></div></li>`}).join('')}</ol></div>`}
+ <div class="row"><a class="btn sm ${r?'':'pri'}" href="#mr-${m.key}" data-lock="${op?'':'1'}">${ti('book',16,2)} ${r?'راجع':'اقرأ'} · ${m.pages.length} صفحات</a><a class="btn sm ${r&&!d?'pri':''}" href="#mq-${m.key}" data-lock="${op?'':'1'}">${ti('trophy',16,2)} اختبار الوحدة${sc!=null?' · '+sc+'%':''}</a>${op?tvModBtn(m.key):''}</div></div></li>`}).join('')}</ol></div>`}
 
 // ================= محرك الاختبارات =================
 let Q=null;
@@ -271,7 +271,7 @@ function modRead(key){const m=MODMAP[key];if(!m)return home();if(!modOpen(m)){to
 function readView(){const pg=RD.pages,n=pg.length,p=pg[RD.i],s=LESSONS[RD.id];const a=RD.ans[RD.i];const m=RD.mod&&MODMAP[RD.mod];
  const chk=p.q?`<div class="qcheck"><b>${ti('bulb',20,2.2)} تحقق سريع</b><p>${p.q[0]}</p><div class="opts">${p.q[1].map((o,i)=>`<button class="opt ${a!=null?(i===p.q[2]?'ok':a===i?'bad':'dim'):''}" data-rq="${i}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="hint">${a===p.q[2]?'صحيح! ':'ليست هذه. '}${p.q[3]}</p>`:''}</div>`:'';
  return `<section class="reader u-${s.level.id}"><div class="qbar"><a class="x" href="#lesson-${RD.id}" aria-label="خروج">✕</a>${bar(Math.round((RD.i+1)/n*100),'q')}<span class="qn">${RD.i+1}/${n}</span></div>
- <small class="qt">${m?`${s.title} · الوحدة ${m.n+1}: ${m.t}`:s.title}</small>${RD.i===0?'<p class="sayhint">🔊 اضغط على أي مصطلح إنجليزي لتسمع نطقه، واضغط مرة ثانية لنطق أبطأ.</p>':''}<h1>${p.h}</h1><div class="prose rd">${p.b}</div>${chk}
+ <small class="qt">${m?`${s.title} · الوحدة ${m.n+1}: ${m.t}`:s.title}</small>${RD.i===0?'<p class="sayhint">🔊 اضغط على أي مصطلح إنجليزي لتسمع نطقه، واضغط مرة ثانية لنطق أبطأ.</p>':''}<h1>${p.h}</h1>${RD.mod?tvBtn(RD.mod,RD.i):''}<div class="prose rd">${p.b}</div>${chk}
  <div class="rnav">${RD.i>0?'<button class="btn" data-rp="-1">→ السابق</button>':'<span></span>'}${RD.i<n-1?`<button class="btn pri" data-rp="1" ${p.q&&a==null?'disabled title="أجب عن سؤال التحقق أولاً"':''}>التالي ←</button>`:`<button class="btn pri" data-rdone ${p.q&&a==null?'disabled':''}>أنهيت الدرس</button>`}</div></section>`}
 
 // ----- الطرفية -----

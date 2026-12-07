@@ -311,6 +311,53 @@ h1 .say::after,h2 .say::after,h3 .say::after,.nl .say::after{display:none}
 .shx{background:#0b1416;color:#d7f7ec;direction:ltr;text-align:left;border-radius:14px;padding:12px 14px;white-space:pre-wrap;font:13px/1.65 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}.shx .pp{color:#3ee6b0;font-weight:700}.shx b{color:#fff}
 .warnbox{background:light-dark(#fff4e6,#3a2a17);color:var(--ink);border-inline-start:5px solid #ff8a3d;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.7}
 .tipbx{background:light-dark(#e8f6ff,#16304a);color:var(--ink);border-inline-start:5px solid #4c8dff;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.7}
+
+.tvbtn{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 18px;padding:12px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#0f3d3a,#13615a);color:#fff;font:inherit;text-align:right;cursor:pointer;box-shadow:0 6px 0 #0a2b29}
+.tvbtn:active{transform:translateY(3px);box-shadow:0 3px 0 #0a2b29}
+.tvbtn .tvpl{flex:none;width:46px;height:46px;border-radius:50%;background:#ffd166;color:#0f3d3a;display:grid;place-items:center;font-size:20px;padding-right:3px}
+.tvbtn b{display:block;font-size:17px}.tvbtn small{display:block;opacity:.85;font-size:13px;margin-top:2px}
+.btn.tvb{background:#13615a;color:#fff;border-color:#13615a}
+html.tvon{overflow:hidden}
+.tv{position:fixed;inset:0;z-index:9999;background:#06201e;color:#fff;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.tvtop{display:flex;align-items:center;gap:10px}
+.tvtop button,.tvctl button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
+.tvseg{flex:1;display:flex;gap:4px;direction:rtl}.tvseg i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.tvseg i.done b{width:100%}.tvseg b{display:block;height:100%;width:0;background:#ffd166}
+.tvseg i.on b{animation:tvfill linear forwards}
+@keyframes tvfill{from{width:0}to{width:100%}}
+.tvstage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:10px 0}
+.tvsc{width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;gap:12px;animation:tvin .5s ease-out}
+.tvsc h3{margin:0;text-align:center;font-size:22px;color:#ffd166}
+@keyframes tvin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.tvimg{position:relative;flex:1;min-height:180px;border-radius:22px;overflow:hidden;background:#0c2f2c}
+.tvimg .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.55);transform:scale(1.2)}
+.tvimg .fg{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;animation:tvkb var(--d,8s) ease-in-out forwards;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.tvsc{--d:8s}
+@keyframes tvkb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.tvimg.noimg::after{content:'🖼️';position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+.tvlab{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);padding:5px 12px;border-radius:12px;font-size:14px}
+.tvsvg{flex:1;background:#eef5f3;color:#10302f;border-radius:22px;padding:10px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.tvsvg svg{width:100%;height:auto;max-height:100%}
+.tvemo,.tvana{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.tvemo{flex-direction:column}.tvemo i{font-style:normal;font-size:min(30vw,140px);animation:tvpop .7s cubic-bezier(.3,1.6,.5,1)}
+.tvemo b{font-size:22px;background:rgba(255,255,255,.1);padding:6px 16px;border-radius:14px}
+.tvana div{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:22px;padding:18px 16px;min-width:120px;animation:tvpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.tvana div:last-child{animation-delay:.7s;background:rgba(255,209,102,.16)}
+.tvana i{font-style:normal;font-size:64px}.tvana b{font-size:17px}.tvana em{font-style:normal;font-size:34px;color:#ffd166;animation:tvpop .5s .45s both}
+@keyframes tvpop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.tvlist{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tvlist li{background:rgba(255,255,255,.09);border-right:5px solid #ffd166;border-radius:14px;padding:12px 14px;font-size:18px;opacity:0;animation:tvin .5s ease-out forwards}
+.tvsub{min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center}
+.tvsub p{margin:0;max-width:640px;font-size:19px;line-height:1.75}
+.tvsub span{opacity:.25;animation:tvword .3s forwards}
+@keyframes tvword{to{opacity:1}}
+.tvctl{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:6px}
+.tvctl .big{width:62px;height:62px;font-size:26px;background:#ffd166;color:#0f3d3a}
+.tvctl .sp{border-radius:14px;width:auto;padding:0 12px;font-size:15px}
+.tvnote{text-align:center;font-size:13px;opacity:.8;min-height:18px;margin-top:4px}
+.tvcard{text-align:center;animation:tvin .6s}.tvcard small{display:block;opacity:.7}.tvcard span{display:inline-block;margin:10px 0;background:#ffd166;color:#0f3d3a;padding:4px 14px;border-radius:12px;font-weight:700}
+.tvcard h2{font-size:30px;margin:6px 0 0}.tvcard .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.tv *{animation-duration:.01ms!important}}
 </style>
 </head>
 <body translate="no" class="notranslate">
