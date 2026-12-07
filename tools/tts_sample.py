@@ -13,6 +13,6 @@ async def make(name,text,lively):
     mk.save(os.path.join(mk.ROOT,'samples',name+'.mp3'),ch);print('ok',name,flush=True)
 async def main():
     os.makedirs(os.path.join(mk.ROOT,'samples'),exist_ok=True)
-    await make('before-1',BEFORE,False);await make('after-1',AFTER,True)
-    await make('before-2',BEFORE2,False);await make('after-2',AFTER2,True)
+    await make('hamed-lively-1',AFTER,True);await make('hamed-lively-2',AFTER2,True)
+    await make('hamed-style-only-1',AFTER,False)
 asyncio.run(main())
