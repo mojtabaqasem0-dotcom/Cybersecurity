@@ -7,11 +7,11 @@ advice:'لا تحفظ الأوامر، بل افهم متى تستخدم كل أ
 lessons:TOOL_CATS.map(c=>{const tl=TOOLS.slice(tix,tix+c.n);tix+=c.n;return {id:'tool-'+c.id,title:c.title,site:c.site,summary:c.summary,tools:tl,quiz:c.quiz,res:[]}}),
 exam:TOOLS_EXAM};
 L_PRACTICE.free=1;
-const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_ADV,L_TOOLS,L_PRACTICE];
+const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_ADV,L_TOOLS,L_PRACTICE];window.LEVELS=LEVELS;
 const CORE=[L_BEGINNER,L_INTER,L_BLUE,L_ADV];
 const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]=s}));
 // أسئلة مصطلحات مولدة تلقائياً لكل حلقة (معنى المصطلح ↔ المصطلح)
-{const allC=[];LEVELS.forEach(l=>l.lessons.forEach(s=>(s.concepts||[]).forEach(c=>allC.push(c))));GLOSS.forEach(g=>allC.push(g));
+{const allC=[];LEVELS.forEach(l=>l.lessons.forEach(s=>(s.concepts||[]).forEach(c=>allC.push(c))));
  const pick=(arr,n,ex,seed)=>{const o=[];let k=seed;for(let t=0;o.length<n&&t<arr.length*3;t++){k=(k*9301+49297)%233280;const c=arr[k%arr.length];if(c[0]!==ex[0]&&c[1]!==ex[1]&&!o.includes(c))o.push(c)}return o};
  LEVELS.forEach(l=>l.lessons.forEach(s=>{const cs=s.concepts||[];s.gq=[];cs.forEach((c,i)=>{const same=cs.length>=4?cs:allC;const d=pick(same,3,c,i*7+s.id.length);if(d.length<3)return;const pos=(i*5)%4;
   const o1=d.map(x=>x[1]);o1.splice(pos,0,c[1]);s.gq.push([`ما معنى «${c[0]}»؟`,o1,pos,`${c[0]}: ${c[1]}`]);
@@ -179,6 +179,7 @@ function startQuiz(kind,id){let qs,title,backH,hearts=3;
  if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}if(!quizOpen(s)){toast('انجح في كل وحدات الحلقة أولاً');return lesson(id)}qs=shuffle(pool(s)).slice(0,QN);title=s.title;backH='#lesson-'+id}
  else if(kind==='mq'){const m=MODMAP[id];if(!m)return home();if(!modOpen(m)){toast('أكمل الوحدة السابقة أولاً');return lesson(m.lesson.id)}qs=shuffle(modQs(m)).slice(0,MQN);title=m.t;backH='#lesson-'+m.lesson.id}
  else if(kind==='exam'){const l=LEVELS.find(x=>x.id===id);if(!l)return home();if(!examOpen(l)){toast('هذا المستوى مقفل');return home()}const ex=shuffle(l.exam.map((q,i)=>({q,key:'e:'+id+':'+i}))).slice(0,8);qs=[...ex,...shuffle(l.lessons.flatMap(pool)).slice(0,EN-ex.length)];title='الاختبار الشامل: '+l.title;backH='#level-'+id;hearts=5}
+ else if(kind==='gq'){const cats=Object.keys(glCats());const c=cats[+id];if(!c)return glossPage();qs=shuffle(glQs(+id)).slice(0,10);title='اختبار القاموس: '+c;backH='#gloss'}
  else if(kind==='place'){qs=placementQs();title='اختبار تحديد المستوى';backH='#home';hearts=0}
  else if(kind==='srs'){const t=today();qs=Object.keys(P.srs).filter(k=>P.srs[k][1]<=t).sort((a,b)=>P.srs[a][1]-P.srs[b][1]).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,12);title='المراجعة الذكية';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد مراجعة مستحقة اليوم</h1><p class="lead">الأسئلة التي تجيب عليها تعود إليك هنا على فترات متباعدة (يوم، يومين، 4 أيام، أسبوع...) حتى تثبت في ذاكرتك.</p><a class="btn pri" href="#review">رجوع</a></section>`}
  else{qs=Object.keys(P.wrong).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,15);title='مراجعة أخطائي';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد أخطاء محفوظة</h1><p class="lead">كل سؤال تخطئ فيه سيظهر هنا لتراجعه.</p><a class="btn pri" href="#review">رجوع</a></section>`}
@@ -193,7 +194,7 @@ const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5
 const cleanIn=v=>v.trim().replace(/\s+/g,' ').replace(/^\$\s*/,'').toLowerCase();
 const rightText=x=>x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
 const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات'};
-function qByKey(k){const [t,id,i]=k.split(':');if(t==='m')return MODMAP[id]?.bank[i];if(t==='n')return MODMAP[id]?.pages[i]?.q;if(t==='g')return LESSONS[id]?.gq?.[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
+function qByKey(k){const [t,id,i]=k.split(':');if(t==='m')return MODMAP[id]?.bank[i];if(t==='n')return MODMAP[id]?.pages[i]?.q;if(t==='g')return LESSONS[id]?.gq?.[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i];if(t==='G')return glQ(id,i)}
 function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&a.ok;
  let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق</button>':''}</form>`;
  else if(x.t==='ord')body=`<ol class="ordpick">${x.pick.map(j=>`<li class="${a!=null?(x.items[x.pick.indexOf(j)]===x.pool[j].s?'ok':'bad'):''}">${x.pool[j].s}</li>`).join('')||'<li class="ph">اضغط على العناصر بالترتيب الصحيح</li>'}</ol>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.pick.includes(j)?'':`<button class="chip" data-ord="${j}">${p.s}</button>`).join('')}</div><div class="row center">${x.pick.length?'<button class="btn" data-ordclr>مسح</button>':''}${x.pick.length===x.items.length?'<button class="btn pri" data-ordok>تحقق</button>':''}</div>`:''}`;
@@ -229,11 +230,11 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
 
 // ================= المراجعة =================
 let fc={lv:'all',i:0,flip:false,deck:[]};
-function buildDeck(){fc.deck=shuffle(LEVELS.filter(l=>fc.lv==='all'||l.id===fc.lv).flatMap(l=>l.lessons.flatMap(s=>(s.concepts||[]).map(c=>({t:c[0],d:c[1],s:s.title})))));fc.i=0;fc.flip=false}
+function buildDeck(){if(fc.lv==='gl'){fc.deck=shuffle(glxAll().map(e=>({t:e.t,d:(e.ar?e.ar+': ':'')+e.d,s:e.cat})));fc.i=0;fc.flip=false;return}fc.deck=shuffle(LEVELS.filter(l=>fc.lv==='all'||l.id===fc.lv).flatMap(l=>l.lessons.flatMap(s=>(s.concepts||[]).map(c=>({t:c[0],d:c[1],s:s.title})))));fc.i=0;fc.flip=false}
 function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=Object.keys(P.wrong).length;const td=today();const due=Object.keys(P.srs).filter(k=>P.srs[k][1]<=td&&qByKey(k)).length;const learned=Object.values(P.srs).filter(v=>v[0]>=3).length;
  return `<section class="band"><h1>المراجعة</h1><div class="examcard srs">${ti('bulb',30,2)}<div><h2>المراجعة الذكية</h2><p>${due?`${due} سؤالاً حان وقت مراجعتها اليوم.`:'لا شيء مستحق الآن. ارجع غداً.'} كل سؤال تجيبه يعود إليك بعد يوم ثم يومين ثم 4 أيام ثم أسبوع... وإذا أخطأت يعود غداً. ثبّتَّ حتى الآن ${learned} سؤالاً في ذاكرتك.${P.bonus['srs:'+dkey()]?'':' +15 نقطة عند إكمال مراجعة اليوم.'}</p></div>${due?'<a class="btn pri" href="#srs">راجع الآن</a>':''}</div>
  <h2 class="subh">بطاقات المصطلحات</h2><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.</p>
- <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل</button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}</button>`).join('')}</div>
+ <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل</button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}</button>`).join('')}<button data-lv="gl" class="${fc.lv==='gl'?'on':''}">القاموس الشامل</button></div>
  <div class="flash ${fc.flip?'flip':''}" data-flip tabindex="0" role="button" aria-label="اقلب البطاقة"><small>${c.s} · ${fc.i+1}/${fc.deck.length}</small>${fc.flip?`<h2>${c.t}</h2><p>${c.d}</p>`:`<h2 class="big">${c.t}</h2><p class="hint">اضغط لرؤية الشرح</p>`}</div>
  <div class="row center"><button class="btn" data-fc="-1">${ti('arrowR',18)} السابقة</button><button class="btn" data-shuf>خلط</button><button class="btn pri" data-fc="1">التالية ${ti('arrowL',18)}</button></div>
  <div class="examcard">${ICON.heart}<div><h2>أسئلة أخطأت فيها</h2><p>${wn?`${wn} سؤالاً محفوظاً. أجب عليها صح لتُحذف.`:'لا توجد أخطاء محفوظة حالياً.'}</p></div>${wn?'<a class="btn pri" href="#wrong">تدرّب</a>':''}</div></section>`}
@@ -271,7 +272,7 @@ function play(){const lv=LEVELS.filter(l=>l.lessons.some(s=>s.labs));const ph=PH
  <a class="game g1" href="#phish">${ti('mail',34,2)}<b>اكشف التصيد</b><small>${ph}/${PHISH.length} رسالة</small></a>
  <a class="game g2" href="#pass">${ti('key',34,2)}<b>مختبر كلمات المرور</b><small>كم تصمد كلمتك؟</small></a>
  <a class="game g4" href="#ctf">${ti('flag',34,2)}<b>تحديات CTF</b><small>${CTF.filter(c=>P.ctf[c.id]).length}/${CTF.length} محلول</small></a>
- <a class="game g3" href="#gloss">${ti('book',34,2)}<b>قاموس المصطلحات</b><small>${glossAll().length} مصطلحاً</small></a></div>
+ <a class="game g3" href="#gloss">${ti('book',34,2)}<b>قاموس المصطلحات</b><small>${glxAll().length} مصطلحاً</small></a></div>
  <h2 class="subh">مختبرات الطرفية</h2><p class="hint">كل مختبر قصة قصيرة تحلّها بكتابة الأوامر. يُفتح مع حلقته.</p>
  <ol class="lessons">${LABS.map(x=>{const op=labOpen(x),d=P.labs[x.id];return `<li><a href="#lab-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti('terminal',24,2.2):ti('padlock',20,2)}</span><div><h3>${x.title}</h3><p>${x.story}</p><div class="meta"><span>${x.steps.length} مهام</span><span>${LESSONS[x.lesson].title}</span>${d?'':`<span>+${XP.lab} نقطة</span>`}</div></div></a></li>`}).join('')}</ol></section>`}
 
@@ -428,11 +429,13 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='phish')html=phishHome();
  else if(h.startsWith('phish-'))html=phishStart(h.slice(6));
  else if(h==='pass')html=passLab();
- else if(h==='gloss')html=gloss();
+ else if(h==='gloss')html=glossPage();
+ else if(h.startsWith('t-'))html=termPage(h.slice(2));
+ else if(h.startsWith('gq-'))html=startQuiz('gq',h.slice(3));
  else if(h==='me')html=profile();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);if(h.startsWith('cert-'))(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCert);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-|mr-|mq-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
- document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss|ctf)/.test(h)?'play':'home')));paintTop()}
+ app.innerHTML=html;window.scrollTo(0,0);if(h.startsWith('cert-'))(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCert);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-|mr-|mq-|gq-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
+ document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss|ctf|t-)/.test(h)?'play':'home')));paintTop()}
 window.addEventListener('hashchange',route);
 
 // ----- نطق المصطلحات -----
@@ -486,7 +489,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
 });
 app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
 app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-flagf')){e.preventDefault();if(!CT)return;const v=$('#flag').value.trim().toLowerCase().replace(/\s+/g,'');if(!v)return;if(CT.c.flag.some(f=>f.toLowerCase()===v)){if(!P.ctf[CT.c.id]){P.ctf[CT.c.id]=1;addXP(CT.c.pts);toast('+'+CT.c.pts+' نقطة! علم صحيح')}save();checkBadges();beep('win');confetti();CT.msg=null}else{CT.msg='ليس العلم الصحيح. جرّب مرة أخرى أو اطلب تلميحاً.';beep('bad');vib(80)}app.innerHTML=ctfView();return}if(e.target.hasAttribute('data-term')){e.preventDefault();if(LB&&!LB.done)labRun($('#tin').value);return}if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
-app.addEventListener('input',e=>{const t=e.target;if(t.id==='cname'){P.name=t.value.trim();save();drawCert();return}if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glossList(glossAll(),t.value);return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='cname'){P.name=t.value.trim();save();drawCert();return}if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glGrid(glFilter(t.value,sessionStorage.getItem('glcat')||''));return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 // نقاط التفتيش: مزامنة مع التقدم المحفوظ، ونقاط مرة واحدة لكل جزء
 {P.cp=P.cp2=P.cp2||{};const o=cpAll();let ch=0;for(const k in P.cp)if(!o[k]){o[k]=1;ch=1}if(ch)localStorage.setItem('cpok2',JSON.stringify(o));for(const k in o)P.cp[k]=1}
