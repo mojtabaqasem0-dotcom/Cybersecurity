@@ -16,7 +16,7 @@ ANIM.iprange=`<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}
 <g class="hl0 on1 hl1"><rect x="196" y="40" width="70" height="30" rx="6" fill="#2b3b3a" stroke="#ffd166" stroke-width="2"/>${AG.t(231,60,'الراوتر','#ffd166','lb2')}<path d="M180 150L231 70" stroke="#7fa19d" stroke-width="3"/></g>
 <g class="on1 hl1"><circle cx="310" cy="120" r="40" fill="#2f80ed"/><path d="M270 120h80M310 80v80M282 96q28 10 56 0M282 144q28-10 56 0" stroke="#cfe3ff" stroke-width="2" fill="none"/><path d="M266 55L290 92" stroke="#7fa19d" stroke-width="3"/>${AG.t(310,186,'الإنترنت يرى','#fff','lb2')}${AG.t(310,204,'العنوان العام فقط','#ffd166','lb2')}</g>
 </svg>`;
-ANIM.ports=`<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}
+ANIM.aptports=`<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}
 <g class="hl0"><rect x="60" y="20" width="160" height="200" rx="6" fill="#4a5958"/><rect x="60" y="20" width="160" height="26" fill="#2f80ed"/><text x="140" y="38" text-anchor="middle" direction="ltr" style="fill:#fff;font:700 12px monospace">IP 93.184.216.34</text></g>
 ${[['22','SSH'],['80','HTTP'],['443','HTTPS'],['53','DNS']].map((r,i)=>`<g class="on1 hl1"><rect x="${74+(i%2)*74}" y="${58+Math.floor(i/2)*80}" width="60" height="66" rx="4" fill="#33403f"/><rect x="${92+(i%2)*74}" y="${84+Math.floor(i/2)*80}" width="24" height="40" fill="#8a6b4a"/><text x="${104+(i%2)*74}" y="${76+Math.floor(i/2)*80}" text-anchor="middle" style="fill:#ffd166;font:800 13px monospace">${r[0]}</text></g>`).join('')}
 <g class="hl0">${AG.t(290,90,'العمارة = العنوان','#fff','lb2')}</g><g class="on1">${AG.t(290,130,'الشقة = المنفذ','#ffd166','lb2')}${AG.t(290,160,'كل خدمة في شقة','#9fb3b1','lb2')}</g>
@@ -94,7 +94,7 @@ const Z=(k,i,j,v,x)=>{const H=SHOWS[k];if(H&&H[i]&&H[i].sc[j]){H[i].sc[j].v=v;if
 const N='cyber-basics~aplus-net',E='cyber-basics~aplus-sec';
 Z(N,0,0,{an:'ipaddr'},'كل جهاز في الشبكة له عنوان، مثل عنوان بيتك، حتى تصله الرسائل.');
 Z(N,0,1,{an:'iprange'},'عناوين مثل مئة واثنين وتسعين ستة عشر ثمانية تُستخدم داخل البيت فقط. أما الإنترنت فيرى عنواناً عاماً واحداً لبيتك.');
-Z(N,1,0,{an:'ports'},'إذا كان عنوان آي بي هو عنوان العمارة، فالمنفذ هو رقم الشقة. وكل خدمة تسكن في شقة.');
+Z(N,1,0,{an:'aptports'},'إذا كان عنوان آي بي هو عنوان العمارة، فالمنفذ هو رقم الشقة. وكل خدمة تسكن في شقة.');
 Z(N,1,1,{an:'portlist'},'احفظ: اثنان وعشرون للدخول الآمن. وثمانون للويب العادي. وأربعمئة وثلاثة وأربعون للويب المشفر. وثلاثة وخمسون لأسماء المواقع.');
 Z(N,2,1,{an:'netdev'},'السويتش يوصل الأجهزة داخل البيت. والراوتر يوصل البيت بالعالم. ونقطة الوصول تضيف الواي فاي.');
 Z(N,3,0,{an:'share'},'يمكنك مشاركة مجلد ليفتحه زملاؤك من أجهزتهم.');
