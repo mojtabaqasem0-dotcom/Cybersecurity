@@ -7,6 +7,7 @@ import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
 GEN='5'  # غيّره لإعادة توليد كل الملفات
 AR_V='ar-SA-HamedNeural'; EN_V='en-US-AndrewNeural'; AR_RATE='+4%'; EN_RATE='+0%'
+LIVELY=os.environ.get('TTS_LIVELY','0')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'docs','tts');os.makedirs(OUT,exist_ok=True)
@@ -69,11 +70,18 @@ def pcm(mp3bytes):
     a=np.frombuffer(r.stdout,dtype=np.int16).astype(np.float32)
     nz=np.where(np.abs(a)>300)[0]
     return a[max(0,nz[0]-int(.02*SR)):nz[-1]+int(.06*SR)] if len(nz) else a[:0]
-async def edge(text,voice,rate):
+def prosody(sent,idx):
+    """نبرة الجملة: السؤال أعلى، والتعجب والتنبيه أقوى، والجمل العادية تتناوب قليلاً حتى لا يبدو الكلام آلياً."""
+    if not LIVELY:return dict(rate=AR_RATE,pitch='+0Hz',volume='+0%')
+    s=sent.strip()
+    if s.endswith(('؟','?')):return dict(rate='+2%',pitch='+14Hz',volume='+5%')
+    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل)',s):return dict(rate='+0%',pitch='+9Hz',volume='+10%')
+    return dict(rate=['+6%','+2%','+8%'][idx%3],pitch=['+3Hz','-2Hz','+6Hz'][idx%3],volume='+0%')
+async def edge(text,voice,rate,pitch='+0Hz',volume='+0%'):
     for t in range(5):
         try:
             b=b''
-            async for ch in edge_tts.Communicate(text,voice,rate=rate).stream():
+            async for ch in edge_tts.Communicate(text,voice,rate=rate,pitch=pitch,volume=volume).stream():
                 if ch['type']=='audio':b+=ch['data']
             if b:return pcm(b)
         except Exception as e:
@@ -93,6 +101,11 @@ def piper(lang,text):
     with wave.open(buf,'rb') as r:sr=r.getframerate();a=np.frombuffer(r.readframes(r.getnframes()),dtype=np.int16).astype(np.float32)
     return np.interp(np.linspace(0,len(a)-1,int(len(a)*SR/sr)),np.arange(len(a)),a) if len(a) else a
 def split(text):
+    out=[]
+    for si,sent in enumerate([x for x in re.split(r'(?<=[.!؟?])\s+',text) if x.strip()]):
+        for lang,t in split1(sent):out.append((lang,t,prosody(sent,si)))
+    return out
+def split1(text):
     parts=[];pos=0
     for m in LAT.finditer(text):
         if m.start()>pos:parts.append(('ar',text[pos:m.start()]))
@@ -116,13 +129,13 @@ async def one(k,text,sem):
     async with sem:
         chunks=[]
         try:
-            for lang,t in segs:
-                a=await edge(t,EN_V if lang=='en' else AR_V,EN_RATE if lang=='en' else AR_RATE)
+            for lang,t,pr in segs:
+                a=await (edge(t,EN_V,EN_RATE) if lang=='en' else edge(t,AR_V,pr['rate'],pr['pitch'],pr['volume']))
                 if len(a):chunks+=([GAP] if chunks else [])+[a]
             stats['edge']+=1
         except Exception as e:
             print('fallback',k,e,flush=True);chunks=[]
-            for lang,t in segs:
+            for lang,t,pr in segs:
                 a=piper(lang,t)
                 if len(a):chunks+=([GAP] if chunks else [])+[a]
             stats['piper']+=1
