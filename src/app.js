@@ -18,7 +18,7 @@ const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]
   const o2=d.map(x=>x[0]);const p2=(i*3+1)%4;o2.splice(p2,0,c[0]);s.gq.push([`أي مصطلح يعني: «${c[1]}»؟`,o2,p2,`${c[0]}: ${c[1]}`])})}))}
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const MODMAP={};if(typeof MODS!=='undefined')for(const id in MODS){const s=LESSONS[id];if(s){s.mods=MODS[id];s.mods.forEach((m,i)=>{m.key=id+'~'+m.id;m.n=i;m.lesson=s;m.bank=m.bank||[];MODMAP[m.key]=m})}}
-const QN=10,EN=20,MQN=8;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean)];const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs)];
+const QN=10,EN=20,MQN=8;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})).filter(x=>{try{return bankOk(m.key,x.q)}catch(e){return true}}),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean)];const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs)];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
@@ -489,8 +489,8 @@ app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-flagf')){e.prev
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='cname'){P.name=t.value.trim();save();drawCert();return}if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glossList(glossAll(),t.value);return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 // نقاط التفتيش: مزامنة مع التقدم المحفوظ، ونقاط مرة واحدة لكل جزء
-{P.cp=P.cp||{};const o=cpAll();let ch=0;for(const k in P.cp)if(!o[k]){o[k]=1;ch=1}if(ch)localStorage.setItem('cpok',JSON.stringify(o));for(const k in o)P.cp[k]=1}
-document.addEventListener('cppass',e=>{const k=e.detail;if(!P.cp[k]){P.cp[k]=1;addXP(XP.right);toast('+'+XP.right+' نقطة! انفتح الجزء التالي')}save()});
+{P.cp=P.cp2=P.cp2||{};const o=cpAll();let ch=0;for(const k in P.cp)if(!o[k]){o[k]=1;ch=1}if(ch)localStorage.setItem('cpok2',JSON.stringify(o));for(const k in o)P.cp[k]=1}
+document.addEventListener('cppass',e=>{const k=e.detail;if(!P.cp2[k]){P.cp2[k]=1;addXP(XP.right);toast('+'+XP.right+' نقطة! انفتح الجزء التالي')}save()});
 document.addEventListener('cpchange',()=>{if(RD&&/^#(mr|read)-/.test(location.hash)&&!document.getElementById('tv')){const y=scrollY;app.innerHTML=readView();scrollTo(0,y)}});
 document.addEventListener('tvclosed',()=>{if(RD&&/^#(mr|read)-/.test(location.hash)){const y=scrollY;app.innerHTML=readView();scrollTo(0,y)}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}

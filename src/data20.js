@@ -84,10 +84,10 @@ function tvSegBar(n,N,ms){const b=document.querySelector('#tv .tvseg i.on b');if
 function tvNote(){const m=tvMode(),n=document.querySelector('#tv .tvnote');if(!n)return;
  n.innerHTML=TV.muted?'الصوت مكتوم. اضغط زر الصوت في الأعلى لتشغيله':m==='oldapk'?'نسخة التطبيق المثبتة عندك قديمة ولا تنطق العربية. <a href="https://mojtabaqasem0-dotcom.github.io/Cybersecurity/Dir3-Cyber.apk">نزّل النسخة الجديدة</a> وثبّتها فوقها (تقدّمك محفوظ)':m==='text'?'لا يوجد صوت عربي في جهازك، فالشرح يعمل بالنص. لتفعيل الصوت ثبّت اللغة العربية في إعدادات «تحويل النص إلى كلام»':'';
  document.querySelector('#tv [data-tvm]').innerHTML=ti(TV.muted?'mute':'vol',22)}
-function tvIntro(){const ch=SHOWS[TV.k][TV.i],m=tvMod(TV.k)||{t:TVT[TV.k]||''};tvStopVoice();TV.s=-1;TV.p=0;tvCtl();tvNote();
+function tvIntro(){const ch=SHOWS[TV.k][TV.i],m=tvMod(TV.k)||{t:TVT[TV.k]||''};tvStopVoice();document.getElementById('tv').classList.remove('ended');TV.s=-1;TV.p=0;tvCtl();tvNote();
  tvSfx('intro');document.querySelector('#tv .tvstage').innerHTML=`<div class="tvcard"><small>${m?m.t:''}</small><span>الجزء ${TV.i+1} · ${ch.sc.length} مشاهد</span><h2>${ch.t}</h2></div>`;document.querySelector('#tv .tvsub').innerHTML='';tvSegs();
  if(TV.playing)TV.tm=setTimeout(()=>tvGo(0),1900)}
-function tvGo(j){const ch=SHOWS[TV.k][TV.i];tvStopVoice();if(j>=ch.sc.length)return tvEnd();if(j<0)j=0;if(!document.querySelector('#tv .tvctl [data-tvp]'))tvCtl();TV.s=j;TV.p=0;TV.hi=0;TV.lastHi=-1;TV.side=0;const c=ch.sc[j];TV.ss=tvSents(c.x);
+function tvGo(j){const ch=SHOWS[TV.k][TV.i];tvStopVoice();if(j>=ch.sc.length)return tvEnd();if(j<0)j=0;if(!document.querySelector('#tv .tvctl [data-tvp]'))tvCtl();document.getElementById('tv').classList.remove('ended');TV.s=j;TV.p=0;TV.hi=0;TV.lastHi=-1;TV.side=0;const c=ch.sc[j];TV.ss=tvSents(c.x);
  document.querySelector('#tv .tvstage').innerHTML=`<div class="tvsc">${c.t?`<h3>${c.t}</h3>`:''}${tvVisual(c.v,c)}</div>`;
  document.querySelector('#tv .tvsub').innerHTML=`<p>${TV.ss.map((s,n)=>`<span class="ts" data-n="${n}">${s}</span>`).join(' ')}</p>`;
  tvSegs();tvSfx('scene');tvStep()}
@@ -99,12 +99,12 @@ function tvStep(){if(!TV)return;const n=TV.p,N=TV.ss.length;if(n>=N){tvSegBar(N-
  tvSpeak(TV.ss[n],()=>{TV.p++;tvStep()})}
 function tvRun(){document.querySelectorAll('#tv .tvstage *,#tv .tvsub i').forEach(e=>e.style.animationPlayState='')}
 function tvHold(){tvStopVoice();document.querySelectorAll('#tv .tvstage *,#tv .tvsub i').forEach(e=>e.style.animationPlayState='paused');const b=document.querySelector('#tv .tvseg i.on b');if(b){const w=getComputedStyle(b).width;b.style.transition='none';b.style.width=w}}
-function tvEnd(){tvStopVoice();const ch=SHOWS[TV.k][TV.i];TV.s=ch.sc.length;
+function tvEnd(){tvStopVoice();const ch=SHOWS[TV.k][TV.i];TV.s=ch.sc.length;document.getElementById('tv').classList.add('ended');
  document.querySelector('#tv .tvsub').innerHTML='';document.querySelector('#tv .tvseg').innerHTML=ch.sc.map(()=>'<i class="done"><b></b></i>').join('');
  tvSfx('end');document.querySelector('#tv .tvstage').innerHTML=`<div class="tvcard end"><span>${ti('okc',18)} انتهى الجزء ${TV.i+1}</span><h2>${ch.t}</h2>${cpHTML(TV.k,TV.i,1)}</div>`;tvEndCtl()}
 function tvNext(){const keys=Object.keys(SHOWS[TV.k]).map(Number).sort((a,b)=>a-b);return keys.find(x=>x>TV.i)}
 function tvEndCtl(){const c=document.querySelector('#tv .tvctl');if(!c||!TV||TV.s<SHOWS[TV.k][TV.i].sc.length)return;const nx=tvNext(),ok=cpPassed(TV.k,TV.i);c.className='tvctl end';
- c.innerHTML=`<button class="tvact" data-tvagain>${ti('replay',20)}<span>أعد</span></button>${nx!=null?`<button class="tvact pri" data-tvnext="${nx}" ${ok?'':'disabled'}>${ti(ok?'arrowL':'lock',20)}<span>${ok?'الجزء التالي':'التالي مقفل'}</span></button>`:''}<button class="tvact${nx==null?' pri':''}" data-tvx>${ti('book',20)}<span>اقرأ الصفحة</span></button>`}
+ c.innerHTML=`<button class="tvact sm" data-tvagain aria-label="أعد المشاهدة">${ti('replay',20)}<span>أعد</span></button>${nx!=null?`<button class="tvact pri" data-tvnext="${nx}" ${ok?'':'disabled'}>${ti(ok?'arrowL':'lock',20)}<span>${ok?'الجزء التالي':'الجزء التالي مقفل'}</span></button>`:''}<button class="tvact sm${nx==null?' pri':''}" data-tvx>${ti('book',20)}<span>اقرأ الصفحة</span></button>`}
 function tvClose(){if(!TV)return;tvStopVoice();TV=null;document.getElementById('tv')?.remove();document.documentElement.classList.remove('tvon');try{document.dispatchEvent(new Event('tvclosed'))}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tv],[data-tvx],[data-tvp],[data-tvn],[data-tvr],[data-tvm],[data-tvagain],[data-tvnext]');if(!t)return;
  if(t.dataset.tv!=null){e.preventDefault();e.stopPropagation();const [k,i]=t.dataset.tv.split('|');try{speechSynthesis.getVoices()}catch(x){}return tvOpen(k,+i)}
@@ -124,18 +124,43 @@ function tvMod(k){const [l,id]=k.split('~');return (MODS[l]||[]).find(x=>x.id===
 
 // ===== نقطة تفتيش بعد كل جزء: سؤال الصفحة + أسئلة مصطلحات؛ لا انتقال قبل النجاح =====
 const cpKey=(k,i)=>k+'|'+i;
-function cpAll(){try{return JSON.parse(localStorage.getItem('cpok')||'{}')}catch(e){return {}}}
+function cpAll(){try{return JSON.parse(localStorage.getItem('cpok2')||'{}')}catch(e){return {}}}
 function cpPassed(k,i){return !!cpAll()[cpKey(k,i)]}
-function cpSet(k,i){const o=cpAll();o[cpKey(k,i)]=1;localStorage.setItem('cpok',JSON.stringify(o));try{document.dispatchEvent(new CustomEvent('cppass',{detail:cpKey(k,i)}))}catch(e){}}
+function cpSet(k,i){const o=cpAll();o[cpKey(k,i)]=1;localStorage.setItem('cpok2',JSON.stringify(o));try{document.dispatchEvent(new CustomEvent('cppass',{detail:cpKey(k,i)}))}catch(e){}}
 function cpRnd(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;return ()=>{s=(s*1103515245+12345)>>>0;return s/4294967296}}
 function cpMix(q,r){const o=q[1].map((x,j)=>[x,j]);for(let j=o.length-1;j>0;j--){const z=Math.floor(r()*(j+1));[o[j],o[z]]=[o[z],o[j]]}return [q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2]),q[3]||'']}
+// نص الجزء: كلام الفيديو + نص الصفحة
+function cpPartTxt(k,i){const ch=SHOWS[k]&&SHOWS[k][i];if(!ch)return '';if(ch._txt)return ch._txt;let t=ch.t+'. '+ch.sc.map(s=>s.x+' '+(s.v&&s.v.k?s.v.k.join('. '):'')+' '+(s.v&&s.v.a?s.v.a[1]+' '+s.v.a[3]:'')+' '+(s.v&&s.v.l||'')).join(' ');if(ch.pg){const d=document.createElement('div');d.innerHTML=ch.pg.b||'';t+=' '+tvTx(d)}return ch._txt=tvFix(t)}
+// كل ما شُرح حتى هذا الجزء (هذا الجزء والأجزاء السابقة من الوحدة نفسها)
+function cpUpTo(k,i){let t='';for(let j=0;j<=i;j++)t+=' '+cpPartTxt(k,j);return t}
+// هل شُرح المصطلح فعلاً؟ يظهر في النص، ومعظم كلمات تعريفه موجودة في الشرح
+function cpExplained(c,txt){const nm=c[0].replace(/\s*\(.*?\)\s*/g,'').trim();if(!tvTermsIn(txt).includes(c))return false;const dw=[...new Set(tvWords(c[1]))].filter(w=>w.length>=4);if(!dw.length)return false;const T=new Set(tvWords(txt));const hit=dw.filter(w=>T.has(w)).length;return hit>=Math.min(3,dw.length)&&hit/dw.length>=.5}
+// كلمات إنجليزية في السؤال والإجابة الصحيحة يجب أن تكون قد ظهرت في الشرح
+function cpLatinOk(str,txt){const L=(str.match(/[A-Za-z][A-Za-z0-9+#\-]{2,}/g)||[]);const low=txt.toLowerCase();return L.every(w=>low.includes(w.toLowerCase()))}
+function cpCover(a,txt){const w=[...new Set(tvWords(a))].filter(x=>x.length>=4);if(!w.length)return 1;const T=new Set(tvWords(txt));return w.filter(x=>T.has(x)).length/w.length}
+// أسئلة اختبار الوحدة: لا سؤال عن مصطلح إنجليزي لم يظهر في شرح الوحدات حتى هذه الوحدة
+const CPLT={};function bankOk(key,q){if(!Array.isArray(q)||!Array.isArray(q[1]))return true;const [l,id]=key.split('~');if(CPLT[key]==null){let t='';for(const m of (MODS[l]||[])){const kk=l+'~'+m.id;tvEnsure(kk,m.pages);m.pages.forEach((_,i)=>t+=' '+cpPartTxt(kk,i));if(m.id===id)break}CPLT[key]=t}return cpLatinOk(q[0]+' '+q[1][q[2]],CPLT[key])}
 function cpQs(k,i){const ch=SHOWS[k]&&SHOWS[k][i];if(!ch)return [];const r=cpRnd(k+'#'+i+'#'+Date.now()%7),out=[];
- if(ch.q&&Array.isArray(ch.q[1]))out.push(cpMix(ch.q,r));
- let txt=ch.t+' '+ch.sc.map(s=>s.x+' '+(s.v&&s.v.k?s.v.k.join(' '):'')+' '+(s.v&&s.v.a?s.v.a[1]+' '+s.v.a[3]:'')).join(' ');if(ch.pg){const d=document.createElement('div');d.innerHTML=ch.pg.b||'';txt+=' '+tvTx(d)}
- const D=tvDict(),terms=tvTermsIn(txt);for(let j=terms.length-1;j>0;j--){const z=Math.floor(r()*(j+1));[terms[j],terms[z]]=[terms[z],terms[j]]}
- terms.slice(0,2).forEach((c,n)=>{const others=D.filter(x=>x!==c&&x[1]!==c[1]);const ds=[];while(ds.length<3&&others.length){ds.push(others.splice(Math.floor(r()*others.length),1)[0])}if(ds.length<3)return;
+ const ok=q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>=2&&typeof q[2]==='number';
+ const txt=cpPartTxt(k,i),seen=cpUpTo(k,i);
+ if(ok(ch.q)&&cpLatinOk(ch.q[0]+' '+ch.q[1][ch.q[2]],seen))out.push(cpMix(ch.q,r));
+ // مصطلحات شُرحت في هذا الجزء، والبدائل من مصطلحات شُرحت في هذا الجزء أو قبله فقط
+ const mine=tvTermsIn(txt).filter(c=>cpExplained(c,txt));const known=tvTermsIn(seen).filter(c=>cpExplained(c,seen));
+ for(let j=mine.length-1;j>0;j--){const z=Math.floor(r()*(j+1));[mine[j],mine[z]]=[mine[z],mine[j]]}
+ mine.slice(0,2).forEach((c,n)=>{const ds=known.filter(x=>x!==c&&x[1]!==c[1]).sort(()=>r()-.5).slice(0,3);if(ds.length<2)return;
   if(n%2===0)out.push(cpMix([`ما معنى «${c[0]}»؟`,[c[1],...ds.map(x=>x[1])],0,`${c[0]}: ${c[1]}`],r));else out.push(cpMix([`أي مصطلح يعني: «${c[1]}»؟`,[c[0],...ds.map(x=>x[0])],0,`${c[0]}: ${c[1]}`],r))});
- if(out.length<2){const m=tvMod(k);const b=(m&&m.bank||[]).filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&typeof q[2]==='number');if(b.length)out.push(cpMix(b[Math.floor(r()*b.length)],r))}
+ // أسئلة الوحدة والدرس التي تخص هذا الجزء تحديداً، وكل مصطلحاتها مشروحة
+ if(out.length<3){const m=tvMod(k);const lid=k.startsWith('read~')?k.slice(5):k.split('~')[0];let ls=null;try{LEVELS.forEach(l=>l.lessons.forEach(x=>{if(x.id===lid)ls=x}))}catch(e){}
+  const pool=[...(m&&m.bank||[]),...(ls?[...(ls.quiz||[]),...(ls.bank||[])]:[])].filter(ok).filter(q=>!out.some(o=>o[0]===q[0]));
+  pool.filter(q=>cpLatinOk(q[0]+' '+q[1][q[2]],seen)&&cpCover(q[1][q[2]],seen)>=.6&&cpCover(q[0],seen)>=.5).map(q=>[tvOverlap(q[0]+' '+q[1][q[2]],txt),tvOverlap(q[1][q[2]],txt),q]).filter(x=>x[0]>=3&&x[1]>=1).sort((a,b)=>b[0]-a[0]).slice(0,3-out.length).forEach(x=>out.push(cpMix(x[2],r)))}
+ // أكمل الجملة: من كلام هذا الجزء نفسه، والبدائل نهايات جمل من أجزاء الوحدة نفسها
+ if(out.length<2){const sent=ch.sc.flatMap(s=>tvSents(s.x)).filter(x=>x.split(' ').length>=7&&(x.match(/،/g)||[]).length<2&&!/:/.test(x));const other=[];for(const ii in SHOWS[k]){if(+ii===+i)continue;SHOWS[k][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{if(x.split(' ').length>=7)other.push(x)}))}
+  if(other.length<6)for(const kk in SHOWS){if(kk===k||kk.split('~')[0]!==k.split('~')[0])continue;for(const ii in SHOWS[kk])SHOWS[kk][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{if(x.split(' ').length>=7)other.push(x)}))}
+  const half=x=>{const w=x.replace(/[.!؟?]$/,'').split(' '),c=Math.ceil(w.length/2);return [w.slice(0,c).join(' '),w.slice(c).join(' ')]};
+  sent.sort(()=>r()-.5);for(const x of sent){if(out.length>=2)break;const [h1,h2]=half(x);const ds=[];let g=0;while(ds.length<3&&other.length&&g++<60){const o=half(other[Math.floor(r()*other.length)])[1];if(o&&o!==h2&&!ds.includes(o)&&tvOverlap(o,h2)<2)ds.push(o)}if(ds.length<2)continue;out.push(cpMix([`أكمل ما قيل في هذا الجزء: «${h1} …»`,[h2,...ds],0,`الجملة كاملة: ${x}`],r))}}
+ // آخر حل: «أي عبارة قيلت في هذا الجزء؟» والبدائل جمل من دروس أخرى لم تُقل هنا
+ if(out.length<2){const mine=[...ch.sc.flatMap(s=>tvSents(s.x)),...ch.sc.flatMap(s=>s.v&&s.v.k||[])].map(tvFix).filter(x=>{const w=x.split(' ').length;return w>=4&&w<=24});const oth=[];for(const kk in SHOWS){if(kk.split('~')[0]===k.split('~')[0])continue;for(const ii in SHOWS[kk])SHOWS[kk][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{const w=x.split(' ').length;if(w>=5&&w<=20)oth.push(tvFix(x))}))}
+  mine.sort(()=>r()-.5);for(const x of mine){if(out.length>=2)break;if(out.some(o=>o[1].includes(x)))continue;const ds=[];let g=0;while(ds.length<3&&oth.length&&g++<80){const o=oth[Math.floor(r()*oth.length)];if(!ds.includes(o)&&tvOverlap(o,txt)<2)ds.push(o)}if(ds.length<3)continue;out.push(cpMix(['أيّ عبارة من هذه قيلت في هذا الجزء؟',[x,...ds],0,'قيل في هذا الجزء: '+x],r))}}
  return out}
 const CPS={};
 function cpHTML(k,i,inTv){const key=cpKey(k,i);let st=CPS[key];if(!st||st.done&&!cpPassed(k,i))st=CPS[key]={k,i,qs:cpQs(k,i),n:0,tv:inTv};st.tv=inTv;if(!st.qs.length&&!cpPassed(k,i))cpSet(k,i);return `<div class="cp" data-cp="${key}">${cpInner(st)}</div>`}

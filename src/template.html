@@ -428,8 +428,10 @@ h1 .say,h2 .say,h3 .say,.pyr .say,.btn .say,.cmp .say,.tvbtn .say{background:non
 .tvimg .tvpts span{background:rgba(0,0,0,.55);padding:4px 10px;border-radius:12px}
 .tvhtml .tvhl{background:rgba(255,209,102,.45)!important;outline:3px solid #e0a800;outline-offset:1px;border-radius:6px;transition:background .3s}
 .tvhtml text.tvhl{fill:#b7791f;font-weight:700;outline:0}
-.tvctl.end{flex-wrap:wrap;gap:8px}
-.tvctl .tvact{width:auto;height:auto;border-radius:16px;padding:10px 12px;flex:1 1 0;max-width:180px;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px}
+.tvctl.end{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px;margin:0 auto}
+.tvctl.end .tvact.pri{grid-column:1/-1;order:-1;font-size:17px;min-height:54px}
+.tvctl.end .tvact.sm{font-size:15px}
+.tvctl .tvact{width:auto;height:auto;min-height:46px;border-radius:16px;padding:10px 14px;flex:1 1 auto;justify-content:center;line-height:1.3;text-align:center;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px}
 .tvctl .tvact.pri{background:#ffd166;color:#0f3d3a;font-weight:700}
 .tvctl .tvact:disabled{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);cursor:not-allowed}
 .tvnote a{color:#ffd166}
@@ -458,6 +460,22 @@ ol.pl .pn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-
 ol.pl .pt{flex:1;line-height:1.5;font-size:15px}ol.pl .pp{color:#ff3b3b}
 ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:#fff}
 .plbar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin:8px 0 12px}.plbar i{display:block;height:100%;background:#ff3b3b}
+
+/* 2.5.1: إصلاحات الفحص البصري */
+.tvon #toast{top:calc(70px + env(safe-area-inset-top));bottom:auto}
+.tv.ended .tvsub,.tv.ended .tvnote{display:none}
+.tv.ended .tvstage{align-items:flex-start;overflow:auto}
+.tv.ended .tvcard.end{max-height:none;overflow:visible}
+.tv.ended .tvcard>span{margin:4px 0}
+.tv.ended .tvcard h2{font-size:20px;margin:2px 0 0}
+.cpdone{flex-wrap:wrap}.cpdone .cpre{flex-basis:100%;text-align:start;padding:6px 0 0}
+.week{gap:4px;padding:14px 6px 8px}
+.week small{font-size:10px;line-height:1.2;min-width:0;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.rnav{flex-wrap:wrap}.rnav .lockhint{flex-basis:100%;order:3}
+.say{padding:0 3px;margin:0}
+.tvposter{aspect-ratio:auto;min-height:200px;max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:20px 16px 14px}
+.tvposter .tvpp{position:relative;top:auto;left:auto;transform:none;flex:none;margin:auto 0 0}
+.tvposter .tvpt{position:relative;bottom:auto;right:auto;left:auto;width:100%}
 </style>
 </head>
 <body translate="no" class="notranslate">
