@@ -8,8 +8,8 @@ try:
     from piper_tts import PiperVoice, SynthesisConfig
 except ImportError:
     from piper import PiperVoice, SynthesisConfig
-GEN='3'  # غيّره لإعادة توليد كل الملفات
-AR_SPEED=0.78; EN_SPEED=0.92
+GEN='4'  # غيّره لإعادة توليد كل الملفات
+AR_SPEED=0.62; EN_SPEED=0.85
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'docs','tts');os.makedirs(OUT,exist_ok=True)
 M=os.path.join(ROOT,'.models')
@@ -17,13 +17,20 @@ HINTS=json.load(open(os.path.join(ROOT,'tools','ar_hints.json'),encoding='utf-8'
 LAT=re.compile(r'[A-Za-z][A-Za-z0-9+#./\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9+#./\-]*)*')
 LET={c:n for c,n in zip('abcdefghijklmnopqrstuvwxyz',['ay','bee','see','dee','ee','eff','jee','aych','eye','jay','kay','el','em','en','oh','pee','cue','are','ess','tee','you','vee','double you','ex','why','zee'])}
 WORDS={k.lower():v for k,v in {
+ 'COOKIE':'cookie','C++':'see plus plus','Cat6a':'cat six a','Cat6':'cat six','Cat5e':'cat five e','PATH':'path','MAC':'mac','AAAA':'quad ay','APIPA':'ay pippa','C#':'see sharp','USER':'user','MEM':'mem','STREAM':'stream','SOCK':'sock','OR':'or','AND':'and','NOT':'not','GET':'get','POST':'post','PUT':'put','DELETE':'delete','INET':'eye net','INET6':'eye net six','DGRAM':'dee gram',
+ 'mkdir':'make dir','rmdir':'remove dir','whatis':'what is','uniq':'unique','systemd':'system dee','crontab':'cron tab','netstat':'net stat','updatedb':'update dee bee','iname':'eye name','mtime':'em time',
+ 'SIGTERM':'sig term','SIGKILL':'sig kill','SIGHUP':'sig hup','SIGINT':'sig int','SIGSTOP':'sig stop','SIGTSTP':'sig tee stop','nohup':'no hup','autoremove':'auto remove','resolv':'resolve',
+ 'PermitRootLogin':'permit root login','PasswordAuthentication':'password authentication','AllowUsers':'allow users','fi':'eff eye','lastb':'last bee','rsyslog':'are sys log','syslog':'sys log',
+ 'logrotate':'log rotate','HISTFILE':'hist file','Colab':'co lab','hashlib':'hash lib','os':'oh ess','sys':'sis','re':'are ee','chr':'char','ord':'ord','Masscan':'mass scan','iframe':'eye frame','href':'aitch ref',
+ 'txt':'text','jpg':'jay peg','etc':'ee tee see','GNU':'guh new','Pi':'pie','DDoS':'dee doss','db8':'dee bee eight','apache2':'apache two','python3':'python three','www':'double you double you double you',
+ 'sudoers':'sue doers','visudo':'vee sue doo','zsh':'zee shell','pacman':'pac man','dnf':'dee en eff','Jupyter':'jupiter','gobuster':'go buster','Burp':'burp','proto':'proto','neigh':'neighbor',
  'RAM':'ram','ROM':'rom','LAN':'lan','WAN':'wan','VLAN':'vee lan','VLANs':'vee lans','NAT':'nat','SIEM':'seem','SOC':'sock',
  'OWASP':'oh wasp','GUI':'gooey','JSON':'jay son','BIOS':'bye oss','SaaS':'sass','PaaS':'pass','IaaS':'eye as','DOM':'dom',
  'CIDR':'cider','RAID':'raid','ASCII':'ask ee','MySQL':'my ess cue el','sudo':'sue doo','visudo':'vee sue doo','nmap':'en map',
  'chmod':'change mod','systemctl':'system control','journalctl':'journal control','ifconfig':'eye eff config','nslookup':'en ess lookup',
  'wget':'double you get','gzip':'gee zip','gunzip':'gun zip','umask':'you mask','passwd':'password','tmp':'temp','usr':'user',
  'sbin':'ess bin','nologin':'no login','bashrc':'bash are see','htop':'aych top','sshd':'ess ess aych dee','dpkg':'dee package',
- 'apt':'apt','pip':'pip','vim':'vim','nano':'nano','grep':'grep','etc':'et cetera','dev':'dev','proc':'proc','cpuinfo':'see pee you info',
+ 'apt':'apt','pip':'pip','vim':'vim','nano':'nano','grep':'grep','dev':'dev','proc':'proc','cpuinfo':'see pee you info',
  'IPv4':'eye pee vee four','IPv6':'eye pee vee six','WPA3':'double you pee ay three','Wi-Fi':'why fy','GHz':'gigahertz','Gbps':'gigabits per second',
  'PoE':'pee oh ee','TCP/IP':'tee see pee eye pee','SYN-ACK':'sin ack','SYN':'sin','ACK':'ack','XOR':'ex or','regex':'reg ex','regex101':'reg ex one oh one',
  'Linux':'linux','Ubuntu':'oo boon too','Kali':'kah lee','Debian':'debb ian','Fedora':'fedora','CentOS':'sent oh ess','RHEL':'are aych ee el',
@@ -45,6 +52,7 @@ def say_tok(tok):
     if t.startswith('-') and len(t)>1:return 'dash '+letters(t.lstrip('-'))
     k=t.lower()
     if k in WORDS:return WORDS[k]
+    if t in ('C++','C#'):return WORDS[t.lower()]
     if '/' in t:return ' slash '.join(say_tok(p) for p in t.split('/') if p)
     if '+' in t and len(t)>1:return ' plus '.join(say_tok(p) for p in t.split('+') if p) or 'plus'
     if re.fullmatch(r'[\d.]+',t):return t.replace('.',' dot ')
@@ -52,6 +60,7 @@ def say_tok(tok):
     m=re.fullmatch(r'([A-Za-z]+?)(\d+)',t)
     if m:return say_tok(m.group(1))+' '+m.group(2)
     if '-' in t:return ' '.join(say_tok(p) for p in t.split('-') if p)
+    if re.search(r'[a-z][A-Z]',t):return ' '.join(say_tok(p) for p in re.sub(r'([a-z])([A-Z])',r'\1 \2',t).split())
     if t.isupper() and len(t)<=6:return letters(t)                      # CPU, SSH, DNS
     if len(t)<=4 and not re.search('[aeiouy]',k):return letters(t)     # ls, cd, pwd, rm
     return t

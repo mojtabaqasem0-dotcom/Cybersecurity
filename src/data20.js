@@ -32,7 +32,7 @@ function tvAuto(p){const d=document.createElement('div');d.innerHTML=p.b||'';con
  walk(d);if(vis&&vis.h&&!vis.used)push('انظر إلى هذا المثال على الشاشة، واقرأه بهدوء.',vis,'مثال');if(!sc.length)sc.push({t:p.h,v:{n:p.h},x:T(d).slice(0,400)||p.h});return {t:p.h,sc:sc.slice(0,16),auto:1}}
 function tvEnsure(k,pages,title){if(!k||!pages)return;SHOWS[k]=SHOWS[k]||{};if(title)TVT[k]=title;pages.forEach((p,i)=>{if(!SHOWS[k][i])SHOWS[k][i]=tvAuto(p);const c=SHOWS[k][i];if(p.q&&!c.q)c.q=p.q;if(!c.pg)c.pg=p})}
 function tvBtn(k,i){return k&&tvHas(k,i)?`<button class="tvbtn" data-tv="${k}|${i}"><span class="tvpl">${ti('playf',24)}</span><span><b>شاهد شرح هذا الجزء</b><small>شرح مبسط متحرك بالصوت، ${SHOWS[k][i].sc.length} مشاهد</small></span></button>`:''}
-function tvModBtn(k,pages){if(pages&&!(SHOWS[k]&&Object.keys(SHOWS[k]).length>=pages.length))try{tvEnsure(k,pages)}catch(e){}const s=SHOWS[k];return s?`<a class="btn sm tvb" href="javascript:void 0" data-tv="${k}|${Object.keys(s)[0]}">${ti('film',18)} شاهد الشرح أولاً</a>`:''}
+function tvModBtn(k,pages){if(pages&&!(SHOWS[k]&&Object.keys(SHOWS[k]).length>=pages.length))try{tvEnsure(k,pages)}catch(e){}return ''}
 function tvArVoice(){try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}}
 function tvMode(){const N=tvNat();if(N&&typeof N.speakAr==='function'){try{if(N.canSpeakAr())return 'native'}catch(e){}}if(N&&typeof N.speakAr!=='function')return 'oldapk';if('speechSynthesis' in window&&tvArVoice())return 'web';return 'text'}
 function tvStopVoice(){if(!TV)return;clearTimeout(TV.tm);clearTimeout(TV.safe);TV.uid=null;try{if(TVAU){TVAU.onended=null;TVAU.onerror=null;TVAU.pause()}}catch(e){}const N=tvNat();try{N&&N.stopSpeak&&N.stopSpeak()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
@@ -72,7 +72,7 @@ function tvVisual(v,c){if(!v)return '';const chips=`<div class="tvpts" aria-hidd
  return `<div class="tvboard"><div class="tvico">${v.e?`<i class="em">${v.e}</i>`:ti(ic,96,1.6)}</div>${(v.l||v.n)?`<b class="tvbl">${v.l||v.n}</b>`:''}${v.e?chipsE:chips}</div>`}
 // المرئي يتفاعل مع الجملة التي تُقال الآن
 function tvReact(n){const st=document.querySelector('#tv .tvsc');if(!st||!TV)return;const s=TV.ss[n],N=TV.ss.length;
- const an=st.querySelector('.tvanim');if(an){for(let j=0;j<=n;j++)an.classList.add('st'+j);if(n>0)tvSfx('pop')}
+ const an=st.querySelector('.tvanim');if(an){for(let j=0;j<=n;j++)an.classList.add('st'+j);if(n>0)tvSfx('pop');anSpot(an,n)}
  const li=[...st.querySelectorAll('.tvlist li')];if(li.length){let best=-1,bs=0;li.forEach((e,j)=>{const o=tvOverlap(e.textContent,s);if(o>bs){bs=o;best=j}});if(best<0)best=Math.min(li.length-1,Math.floor(n*li.length/N));TV.hi=Math.max(TV.hi||0,best);
   li.forEach((e,j)=>{e.classList.toggle('now',j===best);e.classList.toggle('seen',j<=TV.hi&&j!==best)});const cur=li[best];if(cur){cur.scrollIntoView({block:'nearest',behavior:'smooth'})}if(TV.lastHi!==best){TV.lastHi=best;tvSfx('pop')}}
  const sd=[...st.querySelectorAll('.tvana [data-sd]')];if(sd.length){const o0=tvOverlap(sd[0].textContent,s),o1=tvOverlap(sd[1].textContent,s);let w=o1>o0?1:o0>o1?0:(n>=N/2&&N>1?1:0);if(w===0&&n>0&&TV.side===1&&o0===o1)w=1;TV.side=w;sd.forEach((e,j)=>{e.classList.toggle('now',j===w);e.classList.toggle('seen',j<w)});st.querySelector('.tvana').classList.toggle('eq',w===1||n===N-1)}
@@ -203,3 +203,5 @@ let TVA=null;function tvSfx(kind){if(!TV||TV.muted)return;try{TVA=TVA||new (wind
  else if(kind==='end'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.35,'triangle',.1))}
  else if(kind==='ok'){tone(660,0,.12,'sine',.12);tone(990,.1,.25,'sine',.12)}
  else if(kind==='bad'){tone(220,0,.25,'sawtooth',.06,160)}}catch(e){}}
+
+function anSpot(an,n){const m=((an.className.match(/ m-(\w+)/)||[])[1])||'';an.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));const L=[...an.querySelectorAll('.hl'+n+(m?',[data-hl~="'+m+n+'"]':''))];an.classList.toggle('spot',L.length>0);L.forEach(e=>e.classList.add('lit'))}

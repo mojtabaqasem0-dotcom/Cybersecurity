@@ -2,7 +2,7 @@
 import json,os,shutil
 d=os.path.dirname(os.path.abspath(__file__));src=os.path.join(d,'src');ic=os.path.join(d,'icons');out=os.path.join(d,'docs')
 r=lambda f:open(os.path.join(src,f),encoding='utf-8').read()
-VER='2.6.1'  # رقم الإصدار: غيّره مع كل تحديث
+VER='2.7'  # رقم الإصدار: غيّره مع كل تحديث
 IM=json.load(open(os.path.join(d,'tools','images.json'))) if os.path.exists(os.path.join(d,'tools','images.json')) else {}
 IMGMAP={u:n for u,n in IM.items() if os.path.exists(os.path.join(out,'img',n))}
 print('local images',len(IMGMAP))

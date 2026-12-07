@@ -481,7 +481,7 @@ ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:
 /* ===== v2.6 مشاهد متحركة ===== */
 .tvanim{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .ansvg{width:100%;max-height:100%;height:auto;max-width:560px;border-radius:18px;font-family:inherit}
-.ansvg .lb{fill:#fff;font-size:13px;font-weight:700}.ansvg .lb2{fill:#bfe3dc;font-size:11px}
+.ansvg .lb{fill:#fff;font-size:14.5px;font-weight:700}.ansvg .lb2{fill:#bfe3dc;font-size:12.5px;font-weight:600}
 .ansvg g,.ansvg circle,.ansvg rect,.ansvg text{transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .6s,fill .4s,filter .4s;transform-box:view-box}
 /* المكتب */
 .an-office .an-p1,.an-office .an-p2{opacity:0;transform:translate(32px,104px)}
@@ -528,6 +528,50 @@ ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:
 .an-ramssd.st2 .an-ram rect,.an-ramssd.st2 .an-ssd rect{filter:brightness(.6)}
 .an-ramssd.st3 .an-f{opacity:0;transform:translate(76px,60px) scale(.2)}
 .an-ramssd.st4 .an-s{filter:drop-shadow(0 0 8px #ffd166)}
+.tvanim .on0{opacity:0}.tvanim.st0 .on0{opacity:1}.tvanim.st0 .off0{opacity:0}.tvanim .mv0{transform:var(--a)}.tvanim.st0 .mv0{transform:var(--b)}.tvanim.st0 .fl0{animation:anflow 1.2s linear infinite}
+.tvanim .on1{opacity:0}.tvanim.st1 .on1{opacity:1}.tvanim.st1 .off1{opacity:0}.tvanim .mv1{transform:var(--a)}.tvanim.st1 .mv1{transform:var(--b)}.tvanim.st1 .fl1{animation:anflow 1.2s linear infinite}
+.tvanim .on2{opacity:0}.tvanim.st2 .on2{opacity:1}.tvanim.st2 .off2{opacity:0}.tvanim .mv2{transform:var(--a)}.tvanim.st2 .mv2{transform:var(--b)}.tvanim.st2 .fl2{animation:anflow 1.2s linear infinite}
+.tvanim .on3{opacity:0}.tvanim.st3 .on3{opacity:1}.tvanim.st3 .off3{opacity:0}.tvanim .mv3{transform:var(--a)}.tvanim.st3 .mv3{transform:var(--b)}.tvanim.st3 .fl3{animation:anflow 1.2s linear infinite}
+.tvanim .on4{opacity:0}.tvanim.st4 .on4{opacity:1}.tvanim.st4 .off4{opacity:0}.tvanim .mv4{transform:var(--a)}.tvanim.st4 .mv4{transform:var(--b)}.tvanim.st4 .fl4{animation:anflow 1.2s linear infinite}
+.tvanim .on5{opacity:0}.tvanim.st5 .on5{opacity:1}.tvanim.st5 .off5{opacity:0}.tvanim .mv5{transform:var(--a)}.tvanim.st5 .mv5{transform:var(--b)}.tvanim.st5 .fl5{animation:anflow 1.2s linear infinite}
+.tvanim .on6{opacity:0}.tvanim.st6 .on6{opacity:1}.tvanim.st6 .off6{opacity:0}.tvanim .mv6{transform:var(--a)}.tvanim.st6 .mv6{transform:var(--b)}.tvanim.st6 .fl6{animation:anflow 1.2s linear infinite}
+.tvanim .on7{opacity:0}.tvanim.st7 .on7{opacity:1}.tvanim.st7 .off7{opacity:0}.tvanim .mv7{transform:var(--a)}.tvanim.st7 .mv7{transform:var(--b)}.tvanim.st7 .fl7{animation:anflow 1.2s linear infinite}
+.tvanim .flow{stroke-dasharray:6 8}.tvanim .road .flow{animation:anflow 1.4s linear infinite}
+@keyframes anflow{to{stroke-dashoffset:-28}}
+.ansvg .spin{transform-box:fill-box;transform-origin:center;animation:anspin 1.1s linear infinite}@keyframes anspin{to{transform:rotate(360deg)}}
+.tvanim.spot .ansvg>*:not(.lit):not(defs):not(.keep):not(rect:first-of-type){filter:brightness(.38) saturate(.45)}
+.tvanim .ansvg>.lit{filter:drop-shadow(0 0 6px #ffd166) drop-shadow(0 0 14px rgba(255,209,102,.6))}
+.tvanim .ring,.tvanim .tg{opacity:0}.tvanim .ring.lit,.tvanim .tg.lit{opacity:1}.tvanim .ring.lit{animation:anring 1.2s ease-in-out infinite}
+@keyframes anring{50%{stroke-width:6;opacity:.6}}
+.an-mb .cityhouses,.an-mb .cars,.an-mb .cop{opacity:0}.an-mb.m-city .cityhouses,.an-mb.m-city .cars{opacity:1}.an-mb.m-chip .cop{opacity:1}
+.an-mb.m-city .car0{animation:car0 3s linear infinite}.an-mb.m-city .car1{animation:car1 4.5s linear infinite}.an-mb.m-city .car2{animation:car2 3.6s linear infinite .8s}.an-mb.m-city .car3{animation:car3 2.6s linear infinite .4s}
+@keyframes car0{0%{transform:translate(152px,64px)}100%{transform:translate(222px,64px)}}
+@keyframes car1{0%{transform:translate(124px,104px)}20%{transform:translate(124px,148px)}60%{transform:translate(246px,148px)}80%{transform:translate(246px,194px)}100%{transform:translate(296px,194px)}}
+@keyframes car2{0%{transform:translate(222px,78px)}100%{transform:translate(152px,78px)}}
+@keyframes car3{0%{transform:translate(124px,116px)}100%{transform:translate(58px,116px)}}
+.an-mb.m-chip .car{opacity:0}.an-mb.m-chip .cop path{animation:anwave .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes anwave{to{transform:rotate(-18deg)}}
+.an-pccase .dust{opacity:0}.an-pccase.st1 .dust{animation:andust 1.6s ease-in infinite}.an-pccase .d1{animation-delay:.3s!important}.an-pccase .d2{animation-delay:.6s!important}.an-pccase .d3{animation-delay:.9s!important}.an-pccase .d4{animation-delay:1.2s!important}
+@keyframes andust{0%{opacity:1;transform:translateX(0)}70%{opacity:1;transform:translateX(56px)}100%{opacity:0;transform:translateX(20px) translateY(10px)}}
+.an-formf .b-atx{transform:translate(30px,40px)}.an-formf .b-mat{transform:translate(30px,80px)}.an-formf .b-itx{transform:translate(30px,114px)}
+.an-formf.st1:not(.st2) .b-atx{transform:translate(110px,40px)}.an-formf.st2:not(.st3) .b-mat{transform:translate(126px,70px)}.an-formf.st2:not(.st4) .b-atx{opacity:.25}.an-formf.st3:not(.st4) .b-itx{transform:translate(142px,84px)}.an-formf.st3:not(.st4) .b-mat{opacity:.25}
+.an-formf.st4 .b-atx{transform:translate(220px,46px) scale(.82);opacity:1}.an-formf.st4 .b-mat{transform:translate(20px,40px) scale(.8);opacity:.5}.an-formf.st4 .b-itx{transform:translate(20px,140px) scale(.8);opacity:.5}
+.an-watt .needle{transform-box:view-box;transform-origin:180px 180px;transform:rotate(-80deg)}.an-watt.st1 .needle{transform:rotate(-5deg)}.an-watt.st2 .needle{transform:rotate(45deg)}
+.an-watt .wfill{transition:stroke-dashoffset 1s}.an-watt.st1 .wfill{stroke-dashoffset:45}.an-watt.st2 .wfill{stroke-dashoffset:18}
+.an-psuwarn .zap{animation:anblink .5s steps(2) infinite}@keyframes anblink{50%{opacity:.2}}.an-psuwarn.st1 .cap rect:first-child{fill:#e5485d}
+.an-esd.st0:not(.st1) .chip{animation:anblink .5s steps(2) infinite}.an-esd .spark path:first-child{animation:anblink .35s steps(2) infinite}
+.an-boot .leaf{transform-box:fill-box;transform-origin:right center}.an-boot.st4 .leaf{transform:scaleX(.08)}.an-boot .scan{transition:transform .6s}.an-boot.st2 .scan{transform:translateX(84px)}.an-boot.st3 .scan{transform:translateX(168px)}
+.an-boot.st0 .biosc rect{animation:anpulse 1.2s ease-in-out infinite}@keyframes anpulse{50%{fill:#ffe39a}}
+.an-secboot .bad{transform:translateY(0)}.an-secboot.st1 .bad{animation:anknock .8s ease-in-out 2}@keyframes anknock{50%{transform:translateY(-18px)}}.an-secboot.st2 .bad{opacity:.35}
+.an-cores .task{transition:transform 1s,opacity 1s}.an-cores.st1 .t0{transform:translate(128px,-42px);opacity:0}.an-cores.st1 .core.k0 rect{animation:anpulse2 .5s infinite alternate}
+.an-cores.st2 .task{opacity:0}.an-cores.st2 .core rect{animation:anpulse2 .4s infinite alternate}@keyframes anpulse2{to{fill:#7fffd4}}
+.an-cores .clk path{transform-box:view-box;transform-origin:40px 60px;animation:anspin 1s linear infinite}
+.an-cool .wave{animation:anrise 1.2s ease-out infinite}.an-cool .w1{animation-delay:.4s}.an-cool .w2{animation-delay:.8s}@keyframes anrise{from{transform:translateY(10px);opacity:1}to{transform:translateY(-20px);opacity:0}}
+.an-cool .hotcpu{fill:#e5485d}.an-cool.st2 .hotcpu{fill:#c9a227}
+.an-ramsize .shake{animation:anshake .25s infinite alternate}@keyframes anshake{to{transform:translate(3px,-2px)}}.an-ramsize .pop{transform-box:fill-box;transform-origin:center;transform:scale(0)}.an-ramsize.st1 .pop{transform:scale(1)}
+.an-ramsize.st1 .p1{transition-delay:.15s}.an-ramsize.st1 .p2{transition-delay:.3s}.an-ramsize.st1 .p3{transition-delay:.45s}.an-ramsize.st1 .p4{transition-delay:.6s}.an-ramsize.st1 .p5{transition-delay:.75s}
+.an-ramgb .bar{transition:stroke-dashoffset 1s ease-out}.an-ramgb.st0 .on0 .bar,.an-ramgb.st1 .on1 .bar,.an-ramgb.st2 .on2 .bar{stroke-dashoffset:0}
+.an-badusb.st1 .lscr{fill:#4a1520}.an-badusb .bug{transform-box:fill-box;transform-origin:center}.an-badusb.st1 .bug{animation:anshake .2s infinite alternate}.an-badusb.st2 .bug{opacity:.25}
+
 @media (prefers-reduced-motion:reduce){.ansvg *{transition:none!important;animation:none!important}}
 </style>
 </head>
