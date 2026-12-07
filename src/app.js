@@ -19,7 +19,7 @@ const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,r
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs','read'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs','read','ctf'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -69,6 +69,8 @@ const BADGES=[
 ['blue','المدافع','انجح في اختبار Blue Team',()=>(P.exam.blue||0)>=PASS],
 ['tools','صندوق العدة','انجح في اختبار مكتبة الأدوات',()=>(P.exam.tools||0)>=PASS],
 ['read4','قارئ نهم','اقرأ 4 دروس كاملة',()=>Object.keys(P.read).length>=4],
+['ctf5','صائد الأعلام','حل 5 تحديات CTF',()=>Object.keys(P.ctf).length>=5],
+['ctfall','بطل CTF','حل كل تحديات CTF',()=>CTF.every(c=>P.ctf[c.id])],
 ['adv','المحترف','انجح في اختبار المستوى المتقدم',()=>(P.exam.advanced||0)>=PASS],
 ['lab3','يد الهاكر','أنهِ 3 مختبرات طرفية',()=>Object.keys(P.labs).length>=3],
 ['labs','سيد الطرفية','أنهِ كل المختبرات',()=>LABS.every(x=>P.labs[x.id])],
@@ -193,7 +195,7 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
  P.hist.unshift({t:Q.title,p:out?0:p,d:dkey()});P.hist=P.hist.slice(0,30);save();if(bonus)addXP(bonus);checkBadges();
  if(pass){beep('win');if(Q.kind==='exam'||p===100)confetti();vib(40)}else beep('bad');
  let next='';if(pass&&Q.kind==='quiz'){const s=LESSONS[Q.id];const l=s.level;const nx=l.lessons[l.lessons.indexOf(s)+1];next=nx?`<a class="btn pri big" href="#lesson-${nx.id}">الحلقة التالية</a>`:`<a class="btn pri big" href="#exam-${l.id}">الاختبار الشامل</a>`}
- else if(pass&&Q.kind==='exam'){const i=LEVELS.findIndex(x=>x.id===Q.id);const nl=LEVELS[i+1];next=nl?`<a class="btn pri big" href="#level-${nl.id}">افتح: ${nl.title}</a>`:`<a class="btn pri big" href="#home">الخريطة</a>`}
+ else if(pass&&Q.kind==='exam'){const i=LEVELS.findIndex(x=>x.id===Q.id);const nl=LEVELS[i+1];next=(CORE.some(l=>l.id===Q.id)?`<a class="btn big" href="#cert-${Q.id}">🎓 احصل على شهادتك</a>`:'')+nl?`<a class="btn pri big" href="#level-${nl.id}">افتح: ${nl.title}</a>`:`<a class="btn pri big" href="#home">الخريطة</a>`}
  else if(Q.kind==='wrong')next=`<a class="btn pri big" href="#review">رجوع للمراجعة</a>`;
  const nb=newBadges.splice(0);
  return `<section class="onb result">${mascot(pass||Q.kind==='wrong'?'happy':'sad',130)}<h1>${out?'نفدت القلوب!':pass?(p===100?'علامة كاملة!':'نجحت!'):Q.kind==='wrong'?'انتهت المراجعة':'قريب جداً!'}</h1>
@@ -218,6 +220,7 @@ function profile(){const r=rank(P.xp);const days=[...Array(7)].map((_,i)=>{const
  return `<section class="band"><div class="prof">${mascot('happy',90)}<div><h1>${r[0]}</h1><p>الرتبة ${r[1]} من 6 · ${P.xp} نقطة خبرة</p></div></div>
  <div class="rstats"><div class="rs o"><small>سلسلة الأيام</small><b>${streak()}</b></div><div class="rs y"><small>مجموع النقاط</small><b>${P.xp}</b></div><div class="rs g"><small>حلقات منجزة</small><b>${Object.values(P.quiz).filter(v=>v>=PASS).length}</b></div><div class="rs b"><small>مصادر أنهيتها</small><b>${Object.keys(P.res).length}</b></div></div>
  <h2>نقاط آخر 7 أيام</h2><div class="week">${days.map(d=>`<div><span style="height:${Math.max(4,d[1]/mx*100)}%" class="${d[1]>=P.goal?'hit':''}"></span><b>${d[1]}</b><small>${d[0]}</small></div>`).join('')}</div>
+ ${CORE.some(certOk)?`<h2>شهاداتي</h2><div class="certs">${CORE.filter(certOk).map(l=>`<a class="certc u-${l.id}" href="#cert-${l.id}">${ti('trophy',28,2)}<div><b>${l.title}</b><small>${P.exam[l.id]}% · اضغط لعرض الشهادة</small></div></a>`).join('')}</div>`:`<h2>شهاداتي</h2><p class="hint">انجح في الاختبار الشامل لأي مستوى لتحصل على شهادة إتمام باسمك.</p>`}
  <h2>الشارات <small>${Object.keys(P.badges).length}/${BADGES.length}</small></h2><div class="badges">${BADGES.map(b=>`<div class="badge ${P.badges[b[0]]?'on':''}">${P.badges[b[0]]?ICON.star:ICON.lock}<b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>
  ${P.hist.length?`<h2>آخر النتائج</h2><div class="card"><table class="cheat"><tbody>${P.hist.slice(0,8).map(h=>`<tr><td>${esc(h.t)}</td><td class="num ${h.p>=PASS?'g':'r'}">${h.p}%</td></tr>`).join('')}</tbody></table></div>`:''}
  ${settings()}</section>`}
@@ -239,6 +242,7 @@ function play(){const lv=LEVELS.filter(l=>l.lessons.some(s=>s.labs));const ph=PH
  <div class="games">
  <a class="game g1" href="#phish">${ti('mail',34,2)}<b>اكشف التصيد</b><small>${ph}/${PHISH.length} رسالة</small></a>
  <a class="game g2" href="#pass">${ti('key',34,2)}<b>مختبر كلمات المرور</b><small>كم تصمد كلمتك؟</small></a>
+ <a class="game g4" href="#ctf">${ti('flag',34,2)}<b>تحديات CTF</b><small>${CTF.filter(c=>P.ctf[c.id]).length}/${CTF.length} محلول</small></a>
  <a class="game g3" href="#gloss">${ti('book',34,2)}<b>قاموس المصطلحات</b><small>${glossAll().length} مصطلحاً</small></a></div>
  <h2 class="subh">مختبرات الطرفية</h2><p class="hint">كل مختبر قصة قصيرة تحلّها بكتابة الأوامر. يُفتح مع حلقته.</p>
  <ol class="lessons">${LABS.map(x=>{const op=labOpen(x),d=P.labs[x.id];return `<li><a href="#lab-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti('terminal',24,2.2):ti('padlock',20,2)}</span><div><h3>${x.title}</h3><p>${x.story}</p><div class="meta"><span>${x.steps.length} مهام</span><span>${LESSONS[x.lesson].title}</span>${d?'':`<span>+${XP.lab} نقطة</span>`}</div></div></a></li>`}).join('')}</ol></section>`}
@@ -305,6 +309,53 @@ function glossAll(){const m=new Map();LEVELS.forEach(l=>l.lessons.forEach(s=>(s.
 function gloss(){const all=glossAll();return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>قاموس المصطلحات</h1><p class="lead">${all.length} مصطلحاً من كل الحلقات. ابحث بالعربي أو الإنجليزي.</p><input id="gq" class="search" placeholder="ابحث: تشفير، SIEM، ثغرة..." autocomplete="off"><dl class="concepts" id="gl">${glossList(all,'')}</dl></section>`}
 function glossList(all,q){q=q.trim().toLowerCase();const f=all.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));return f.length?f.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd><small class="hint">${g[2]}</small></div>`).join(''):'<p class="hint">لا نتائج. جرّب كلمة أخرى.</p>'}
 
+// ----- تحديات CTF -----
+const ctfPts=()=>CTF.filter(c=>P.ctf[c.id]).reduce((a,c)=>a+c.pts,0);
+function ctfList(){const tot=CTF.reduce((a,c)=>a+c.pts,0);return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>تحديات CTF</h1><p class="lead">في كل تحدٍّ «علم» مخفي بالشكل <code dir="ltr">flag{...}</code>. استخدم عقلك وأداة فك الترميز المدمجة لتجده.</p>
+ <div class="ctfscore"><b>${ctfPts()}</b><span>من ${tot} نقطة · ${CTF.filter(c=>P.ctf[c.id]).length}/${CTF.length} محلول</span></div>
+ <div class="ctfgrid">${CTF.map(c=>`<a class="ctfc ${P.ctf[c.id]?'done':''}" href="#ctf-${c.id}"><small>${c.c}</small><b>${c.title}</b><span>${P.ctf[c.id]?'✓ محلول':c.pts+' نقطة'}</span></a>`).join('')}</div></section>`}
+let CT=null;
+function ctfStart(id){const c=CTF.find(x=>x.id===id);if(!c)return ctfList();CT={c,h:0,msg:null};return ctfView()}
+function ctfView(){const c=CT.c,d=P.ctf[c.id];return `<section class="band"><a class="back" href="#ctf">→ التحديات</a><small class="qt" style="display:block">${c.c} · ${c.pts} نقطة</small><h1>${c.title}</h1><p class="lead">${c.story}</p>
+ <div class="ctfdata"><pre dir="ltr">${esc(c.data)}</pre><button class="btn sm" data-cp="${esc(c.data)}">نسخ</button></div>
+ ${d?`<div class="note good">${ti('check',20,3)} حللته! ${c.learn}</div>`:`<form class="qin" data-flagf><input id="flag" class="ltr" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="flag{...}"><button class="btn pri" type="submit">تحقق</button></form>${CT.msg?`<p class="hint bad">${CT.msg}</p>`:''}`}
+ <div class="hints">${c.hints.slice(0,CT.h).map((h,i)=>`<p class="note">💡 تلميح ${i+1}: ${h}</p>`).join('')}${!d&&CT.h<c.hints.length?`<button class="btn" data-ctfh>اعرض تلميحاً (${CT.h+1}/${c.hints.length})</button>`:''}</div>
+ ${decoder(c.data)}</section>`}
+function decoder(v){return `<div class="card dec"><h2>${ti('gear',22,2.2)} أداة فك الترميز</h2><p class="hint">مثل CyberChef مصغر: الصق النص واختر العملية. الناتج يمكن استخدامه كمدخل لعملية أخرى.</p>
+ <textarea id="din" dir="ltr" data-grow>${esc(v||'')}</textarea>
+ <div class="decops">${[['b64d','فك Base64'],['b64e','ترميز Base64'],['hexd','فك Hex'],['hexe','ترميز Hex'],['rot13','ROT13'],['cm3','قيصر −3'],['cp3','قيصر +3'],['bin','ثنائي ← نص'],['url','فك URL'],['rev','عكس النص'],['jwt','قراءة JWT']].map(o=>`<button class="chip" data-dec="${o[0]}">${o[1]}</button>`).join('')}</div>
+ <pre dir="ltr" id="dout" class="dout">الناتج يظهر هنا</pre><button class="btn sm" data-decuse>استخدم الناتج كمدخل</button></div>`}
+function decOp(op,s){const sh=(t,k)=>t.replace(/[a-z]/gi,ch=>{const b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+k+26)%26+b)});
+ const ub=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/').replace(/\s/g,'')+'==='.slice((t.replace(/\s/g,'').length+3)%4))));
+ try{switch(op){case 'b64d':return ub(s.trim());case 'b64e':return btoa(unescape(encodeURIComponent(s)));
+ case 'hexd':return s.replace(/[^0-9a-f]/gi,'').match(/../g).map(h=>String.fromCharCode(parseInt(h,16))).join('');
+ case 'hexe':return [...s].map(ch=>ch.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+ case 'rot13':return sh(s,13);case 'cm3':return sh(s,-3);case 'cp3':return sh(s,3);
+ case 'bin':return s.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join('');
+ case 'url':return decodeURIComponent(s);case 'rev':return [...s].reverse().join('');
+ case 'jwt':return s.trim().split('.').slice(0,2).map(ub).join('\n')}}catch(e){return '⚠ تعذّر التحويل: تأكد من نوع الترميز'}}
+
+// ----- الشهادات -----
+const certOk=l=>(P.exam[l.id]||0)>=PASS;
+function certPage(id){const l=LEVELS.find(x=>x.id===id);if(!l||!certOk(l)){toast('انجح في الاختبار الشامل لهذا المستوى أولاً');return profile()}
+ return `<section class="band"><a class="back" href="#me">→ إنجازاتي</a><h1>شهادة إتمام</h1><p class="lead">اكتب اسمك كما تريده أن يظهر على الشهادة.</p>
+ <form class="qin" onsubmit="return false"><input id="cname" value="${esc(P.name||'')}" placeholder="اسمك الكامل" maxlength="40"></form>
+ <canvas id="cert" width="1600" height="1130" data-lv="${l.id}" style="width:100%;height:auto;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.15);margin:12px 0"></canvas>
+ <div class="row center"><a class="btn pri" id="certdl" download="Dir3-${l.id}.png" href="#">حفظ كصورة</a></div><p class="hint">في تطبيق الأندرويد: إذا لم يعمل الحفظ، خذ لقطة شاشة للشهادة.</p></section>`}
+function drawCert(){const cv=$('#cert');if(!cv)return;const l=LEVELS.find(x=>x.id===cv.dataset.lv);const x=cv.getContext('2d');const W=1600,H=1130;const col=getComputedStyle(document.querySelector('.u-'+l.id)||document.body).getPropertyValue('--u').trim()||'#17b890';
+ x.fillStyle='#fbfefd';x.fillRect(0,0,W,H);x.strokeStyle=col;x.lineWidth=18;x.strokeRect(30,30,W-60,H-60);x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);
+ x.globalAlpha=.06;x.fillStyle=col;x.beginPath();x.arc(W/2,H/2+40,360,0,7);x.fill();x.globalAlpha=1;
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#0d2b2b';
+ x.font='700 44px "Readex Pro",sans-serif';x.fillText('درع · تعلم الأمن السيبراني',W/2,170);
+ x.fillStyle=col;x.font='800 96px "Readex Pro",sans-serif';x.fillText('شهادة إتمام',W/2,320);
+ x.fillStyle='#55716d';x.font='400 40px "Readex Pro",sans-serif';x.fillText('تشهد هذه الشهادة بأن',W/2,420);
+ x.fillStyle='#0d2b2b';x.font='800 84px "Readex Pro",sans-serif';x.fillText(P.name||'اسمك هنا',W/2,540);
+ x.fillStyle='#55716d';x.font='400 40px "Readex Pro",sans-serif';x.fillText('أكمل بنجاح جميع حلقات واختبار',W/2,640);
+ x.fillStyle=col;x.font='800 64px "Readex Pro",sans-serif';x.fillText(l.title,W/2,740);
+ x.fillStyle='#55716d';x.font='500 36px "Readex Pro",sans-serif';x.fillText(`النتيجة في الاختبار الشامل: ${P.exam[l.id]}%  ·  ${new Date().toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'})}`,W/2,830);
+ x.font='400 28px "Readex Pro",sans-serif';x.fillText('مبنية على محتوى أكاديمية القراصنة العرب',W/2,1000);
+ const dl=$('#certdl');if(dl)try{dl.href=cv.toDataURL('image/png')}catch(e){}}
+
 function route(){const h=location.hash.slice(1)||'home';let html;
  if(!P.onboard&&!['place','goal','level-start'].includes(h)&&!h.startsWith('onb'))html=welcome();
  else if(h==='onb-goal')html=welcome('goal');else if(h==='onb-level')html=welcome('level');
@@ -317,6 +368,9 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
  else if(h==='play')html=play();
+ else if(h==='ctf')html=ctfList();
+ else if(h.startsWith('ctf-'))html=ctfStart(h.slice(4));
+ else if(h.startsWith('cert-'))html=certPage(h.slice(5));
  else if(h.startsWith('read-'))html=readStart(h.slice(5));
  else if(h.startsWith('lab-'))html=labStart(h);
  else if(h==='phish')html=phishStart();
@@ -324,8 +378,8 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='gloss')html=gloss();
  else if(h==='me')html=profile();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
- document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss)/.test(h)?'play':'home')));paintTop()}
+ app.innerHTML=html;window.scrollTo(0,0);if(h.startsWith('cert-'))(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCert);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
+ document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss|ctf)/.test(h)?'play':'home')));paintTop()}
 window.addEventListener('hashchange',route);
 
 app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]');if(!t)return;
@@ -340,6 +394,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.rq!=null&&RD&&RD.ans[RD.i]==null){const p=READ[RD.id][RD.i];RD.ans[RD.i]=+t.dataset.rq;beep(+t.dataset.rq===p.q[2]?'ok':'bad');app.innerHTML=readView();return}
  if(t.dataset.rp&&RD){RD.i=Math.max(0,Math.min(READ[RD.id].length-1,RD.i+ +t.dataset.rp));app.innerHTML=readView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-rdone')&&RD){const id=RD.id;if(!P.read[id]){P.read[id]=1;addXP(XP.read);toast('+'+XP.read+' نقطة! الآن اختبر نفسك')}save();checkBadges();beep('win');location.hash='#lesson-'+id;setTimeout(()=>document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'}),250);return}
+ if(t.hasAttribute('data-ctfh')&&CT){CT.h++;app.innerHTML=ctfView();return}
+ if(t.dataset.dec){const o=$('#dout');if(o)o.textContent=decOp(t.dataset.dec,$('#din').value);return}
+ if(t.hasAttribute('data-decuse')){const o=$('#dout'),i=$('#din');if(o&&i&&!o.textContent.startsWith('الناتج')){i.value=o.textContent}return}
  if(t.hasAttribute('data-lhint')&&LB){labRun('hint');return}
  if(t.hasAttribute('data-labre')&&LB){app.innerHTML=labStart(LB.x.id);return}
  if(t.dataset.ph!=null&&PH&&PH.ans==null){const m=PHISH[PH.o[PH.i]];PH.ans=t.dataset.ph==='1';const ok=PH.ans===m.p;if(ok){PH.right++;const k='ph:'+PH.o[PH.i];if(!P.xpQ[k]){P.xpQ[k]=1;PH.gain+=XP.phish;addXP(XP.phish)}beep('ok')}else{beep('bad');vib(80)}save();checkBadges();app.innerHTML=phishView();return}
@@ -360,8 +417,8 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}try{NB&&NB.set('')}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
 app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
-app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-term')){e.preventDefault();if(LB&&!LB.done)labRun($('#tin').value);return}if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
-app.addEventListener('input',e=>{const t=e.target;if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glossList(glossAll(),t.value);return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
+app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-flagf')){e.preventDefault();if(!CT)return;const v=$('#flag').value.trim().toLowerCase().replace(/\s+/g,'');if(!v)return;if(CT.c.flag.some(f=>f.toLowerCase()===v)){if(!P.ctf[CT.c.id]){P.ctf[CT.c.id]=1;addXP(CT.c.pts);toast('+'+CT.c.pts+' نقطة! علم صحيح')}save();checkBadges();beep('win');confetti();CT.msg=null}else{CT.msg='ليس العلم الصحيح. جرّب مرة أخرى أو اطلب تلميحاً.';beep('bad');vib(80)}app.innerHTML=ctfView();return}if(e.target.hasAttribute('data-term')){e.preventDefault();if(LB&&!LB.done)labRun($('#tin').value);return}if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='cname'){P.name=t.value.trim();save();drawCert();return}if(t.id==='pw'){$('#pwout').innerHTML=pwOut(t.value);return}if(t.id==='gq'){$('#gl').innerHTML=glossList(glossAll(),t.value);return}if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
 if(P.ver&&P.ver!==APPVER)setTimeout(()=>toast('تم تحديث التطبيق إلى الإصدار '+APPVER),600);if(P.ver!==APPVER){P.ver=APPVER;save()}
