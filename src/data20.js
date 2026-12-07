@@ -149,6 +149,9 @@ const CPLT={};function bankOk(key,q){if(!Array.isArray(q)||!Array.isArray(q[1]))
 function cpQs(k,i){const ch=SHOWS[k]&&SHOWS[k][i];if(!ch)return [];const r=cpRnd(k+'#'+i+'#'+Date.now()%7),out=[];
  const ok=q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>=2&&typeof q[2]==='number';
  const txt=cpPartTxt(k,i),seen=cpUpTo(k,i);
+ // أولاً: أسئلة فهم مكتوبة يدوياً لهذا الجزء (data29+)
+ {const pq=(typeof pqFor==='function'?pqFor(k,i):[]).map(pqCp).filter(Boolean);for(let j=pq.length-1;j>0;j--){const z=Math.floor(r()*(j+1));[pq[j],pq[z]]=[pq[z],pq[j]]}
+  if(pq.length>=2){pq.slice(0,3).forEach(q=>out.push(q[1][0]==='صح'&&q[1].length===2?q:cpMix(q,r)));return out}}
  if(ok(ch.q)&&cpLatinOk(ch.q[0]+' '+ch.q[1][ch.q[2]],seen))out.push(cpMix(ch.q,r));
  // مصطلحات شُرحت في هذا الجزء، والبدائل من مصطلحات شُرحت في هذا الجزء أو قبله فقط
  const mine=tvTermsIn(txt).filter(c=>cpExplained(c,txt));const known=tvTermsIn(seen).filter(c=>cpExplained(c,seen));
@@ -159,14 +162,6 @@ function cpQs(k,i){const ch=SHOWS[k]&&SHOWS[k][i];if(!ch)return [];const r=cpRnd
  if(out.length<3){const m=tvMod(k);const lid=k.startsWith('read~')?k.slice(5):k.split('~')[0];let ls=null;try{LEVELS.forEach(l=>l.lessons.forEach(x=>{if(x.id===lid)ls=x}))}catch(e){}
   const pool=[...(m&&m.bank||[]),...(ls?[...(ls.quiz||[]),...(ls.bank||[])]:[])].filter(ok).filter(q=>!out.some(o=>o[0]===q[0]));
   pool.filter(q=>cpLatinOk(q[0]+' '+q[1][q[2]],seen)&&cpCover(q[1][q[2]],seen)>=.6&&cpCover(q[0],seen)>=.5).map(q=>[tvOverlap(q[0]+' '+q[1][q[2]],txt),tvOverlap(q[1][q[2]],txt),q]).filter(x=>x[0]>=3&&x[1]>=1).sort((a,b)=>b[0]-a[0]).slice(0,3-out.length).forEach(x=>out.push(cpMix(x[2],r)))}
- // أكمل الجملة: من كلام هذا الجزء نفسه، والبدائل نهايات جمل من أجزاء الوحدة نفسها
- if(out.length<2){const sent=ch.sc.flatMap(s=>tvSents(s.x)).filter(x=>x.split(' ').length>=7&&(x.match(/،/g)||[]).length<2&&!/:/.test(x));const other=[];for(const ii in SHOWS[k]){if(+ii===+i)continue;SHOWS[k][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{if(x.split(' ').length>=7)other.push(x)}))}
-  if(other.length<6)for(const kk in SHOWS){if(kk===k||kk.split('~')[0]!==k.split('~')[0])continue;for(const ii in SHOWS[kk])SHOWS[kk][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{if(x.split(' ').length>=7)other.push(x)}))}
-  const half=x=>{const w=x.replace(/[.!؟?]$/,'').split(' '),c=Math.ceil(w.length/2);return [w.slice(0,c).join(' '),w.slice(c).join(' ')]};
-  sent.sort(()=>r()-.5);for(const x of sent){if(out.length>=2)break;const [h1,h2]=half(x);const ds=[];let g=0;while(ds.length<3&&other.length&&g++<60){const o=half(other[Math.floor(r()*other.length)])[1];if(o&&o!==h2&&!ds.includes(o)&&tvOverlap(o,h2)<2)ds.push(o)}if(ds.length<2)continue;out.push(cpMix([`أكمل ما قيل في هذا الجزء: «${h1} …»`,[h2,...ds],0,`الجملة كاملة: ${x}`],r))}}
- // آخر حل: «أي عبارة قيلت في هذا الجزء؟» والبدائل جمل من دروس أخرى لم تُقل هنا
- if(out.length<2){const mine=[...ch.sc.flatMap(s=>tvSents(s.x)),...ch.sc.flatMap(s=>s.v&&s.v.k||[])].map(tvFix).filter(x=>{const w=x.split(' ').length;return w>=4&&w<=24});const oth=[];for(const kk in SHOWS){if(kk.split('~')[0]===k.split('~')[0])continue;for(const ii in SHOWS[kk])SHOWS[kk][ii].sc.forEach(s=>tvSents(s.x).forEach(x=>{const w=x.split(' ').length;if(w>=5&&w<=20)oth.push(tvFix(x))}))}
-  mine.sort(()=>r()-.5);for(const x of mine){if(out.length>=2)break;if(out.some(o=>o[1].includes(x)))continue;const ds=[];let g=0;while(ds.length<3&&oth.length&&g++<80){const o=oth[Math.floor(r()*oth.length)];if(!ds.includes(o)&&tvOverlap(o,txt)<2)ds.push(o)}if(ds.length<3)continue;out.push(cpMix(['أيّ عبارة من هذه قيلت في هذا الجزء؟',[x,...ds],0,'قيل في هذا الجزء: '+x],r))}}
  return out}
 const CPS={};
 function cpHTML(k,i,inTv){const key=cpKey(k,i);let st=CPS[key];if(!st||st.done&&!cpPassed(k,i))st=CPS[key]={k,i,qs:cpQs(k,i),n:0,tv:inTv};st.tv=inTv;if(!st.qs.length&&!cpPassed(k,i))cpSet(k,i);return `<div class="cp" data-cp="${key}">${cpInner(st)}</div>`}

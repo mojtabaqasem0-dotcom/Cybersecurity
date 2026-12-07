@@ -129,7 +129,7 @@ body.focus .tabs,body.focus .top{display:none}body.focus{padding-bottom:0}
 .cmds{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
 .cmds li{display:flex;gap:6px;align-items:center;background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:10px;padding:6px 6px 6px 10px}
 .cmds li code{flex:1;overflow-x:auto;white-space:nowrap;text-align:left}.cmds li.feat{background:var(--sf2);color:var(--ink);font-size:14px;padding:6px 12px}
-.cp{flex:none;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:600 12px "Readex Pro";padding:6px 10px;min-height:32px;cursor:pointer}
+.cmds .cp{flex:none;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:600 12px "Readex Pro";padding:6px 10px;min-height:32px;cursor:pointer}
 pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padding:16px;overflow-x:auto;text-align:left;line-height:1.6}
 .cheat{width:100%;border-collapse:collapse}.cheat td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.cheat tr:last-child td{border:0}.cheat code{background:var(--sf2);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;display:inline-block;direction:ltr}.cheat td:first-child{width:52%}
 .num{text-align:left;font-weight:700}.g{color:var(--pri-d)}.r{color:var(--red-d)}
@@ -155,6 +155,12 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .ordpick li.ph{color:var(--mut);border-style:dashed;justify-content:center}.ordpick li.ph::before{display:none}
 .ordpick li.ok{border-color:#17b890}.ordpick li.bad{border-color:#ff4d6d}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mtch{display:grid;gap:8px;margin:0 0 14px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;text-align:start;padding:10px 12px;border-radius:14px;background:var(--sf);border:2px solid var(--line);color:inherit;font:inherit;cursor:pointer}
+.mrow b{font-weight:800;line-height:1.5}.mrow span{color:var(--mut);font-size:.92em;line-height:1.5;border-inline-start:2px dashed var(--line);padding-inline-start:10px}
+.mrow.cur{border-color:var(--u);box-shadow:0 0 0 3px color-mix(in srgb,var(--u) 25%,transparent)}
+.mrow.ok{border-color:#17b890}.mrow.ok span{color:inherit}.mrow.bad{border-color:#ff4d6d}
+.cptf{display:block;margin-top:4px;font-size:.78em;color:var(--mut);font-weight:600}
 .chip{padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 15px "Readex Pro",sans-serif;box-shadow:0 3px 0 var(--line);cursor:pointer}
 .chip:active{transform:translateY(2px);box-shadow:none}
 .exs{display:grid;gap:12px}.exm{background:var(--bg);border-radius:14px;padding:12px 14px;border-inline-start:6px solid var(--u)}

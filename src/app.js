@@ -18,7 +18,7 @@ const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]
   const o2=d.map(x=>x[0]);const p2=(i*3+1)%4;o2.splice(p2,0,c[0]);s.gq.push([`أي مصطلح يعني: «${c[1]}»؟`,o2,p2,`${c[0]}: ${c[1]}`])})}))}
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const MODMAP={};if(typeof MODS!=='undefined')for(const id in MODS){const s=LESSONS[id];if(s){s.mods=MODS[id];s.mods.forEach((m,i)=>{m.key=id+'~'+m.id;m.n=i;m.lesson=s;m.bank=m.bank||[];MODMAP[m.key]=m})}}
-const QN=10,EN=20,MQN=8;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})).filter(x=>{try{return bankOk(m.key,x.q)}catch(e){return true}}),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean)];const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs)];
+const QN=10,EN=20,MQN=12;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})).filter(x=>{try{return bankOk(m.key,x.q)}catch(e){return true}}),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean),...pqMod(m.key)];const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs),...pqMod('read~'+s.id)];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
@@ -174,7 +174,7 @@ function modsBlock(s){const n=s.mods.filter(modDone).length;
  <div class="row">${op?tvModBtn(m.key,m.pages):''}<a class="btn sm ${r?'':'pri'}" href="#mr-${m.key}" data-lock="${op?'':'1'}">${ti('book',16,2)} ${r?'راجع':'اقرأ'} · ${m.pages.length} صفحات</a><a class="btn sm ${r&&!d?'pri':''}" href="#mq-${m.key}" data-lock="${op?'':'1'}">${ti('trophy',16,2)} اختبار الوحدة${sc!=null?' · '+sc+'%':''}</a></div></div></li>`}).join('')}</ol></div>`}
 
 // ================= محرك الاختبارات =================
-let Q=null;
+let Q=null;window.__q=f=>f(Q);
 function startQuiz(kind,id){let qs,title,backH,hearts=3;
  if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}if(!quizOpen(s)){toast('انجح في كل وحدات الحلقة أولاً');return lesson(id)}qs=shuffle(pool(s)).slice(0,QN);title=s.title;backH='#lesson-'+id}
  else if(kind==='mq'){const m=MODMAP[id];if(!m)return home();if(!modOpen(m)){toast('أكمل الوحدة السابقة أولاً');return lesson(m.lesson.id)}qs=shuffle(modQs(m)).slice(0,MQN);title=m.t;backH='#lesson-'+m.lesson.id}
@@ -188,15 +188,17 @@ function startQuiz(kind,id){let qs,title,backH,hearts=3;
 function norm(x){const q=x.q;if(Array.isArray(q))return {...x,t:'mc',text:q[0],opts:shuffle(q[1].map((t,i)=>({t,ok:i===q[2]}))),e:q[3]};
  if(q.t==='tf')return {...x,t:'tf',text:q.q,opts:[{t:'صح',ok:!!q.a},{t:'خطأ',ok:!q.a}],e:q.e};
  if(q.t==='in')return {...x,t:'in',text:q.q,a:q.a,ph:q.ph||'',e:q.e};
+ if(q.t==='match'){const n=q.p.length;return {...x,t:'match',text:q.q,L:q.p.map(a=>a[0]),R:q.p.map(a=>a[1]),pool:shuffle(q.p.map((a,i)=>({s:a[1],i}))),fill:Array(n).fill(null),cur:0,e:q.e}}
  if(q.t==='ord')return {...x,t:'ord',text:q.q,items:q.o,pool:shuffle(q.o.map((s,i)=>({s,i}))),pick:[],e:q.e};
  return {...x,t:'mc',sc:q.sc,text:q.q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===q.a}))),e:q.e}}
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const cleanIn=v=>v.trim().replace(/\s+/g,' ').replace(/^\$\s*/,'').toLowerCase();
-const rightText=x=>x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
-const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات'};
-function qByKey(k){const [t,id,i]=k.split(':');if(t==='m')return MODMAP[id]?.bank[i];if(t==='n')return MODMAP[id]?.pages[i]?.q;if(t==='g')return LESSONS[id]?.gq?.[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i];if(t==='G')return glQ(id,i)}
+const rightText=x=>x.t==='match'?x.L.map((l,i)=>l+' ← '+x.R[i]).join('، '):x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
+const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات',match:'صِل كل عنصر بما يناسبه'};
+function qByKey(k){const [t,id,i,j]=k.split(':');if(t==='p')return pqByKey(id,i,j);if(t==='m')return MODMAP[id]?.bank[i];if(t==='n')return MODMAP[id]?.pages[i]?.q;if(t==='g')return LESSONS[id]?.gq?.[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i];if(t==='G')return glQ(id,i)}
 function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&a.ok;
- let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق</button>':''}</form>`;
+ let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق</button>':''}</form>`;
+ else if(x.t==='match')body=`<div class="mtch">${x.L.map((l,k)=>{const f=x.fill[k];const st=a!=null?(f!=null&&x.pool[f].s===x.R[k]?'ok':'bad'):(k===x.cur?'cur':'');return `<button class="mrow ${st}" data-mrow="${k}" ${a!=null?'disabled':''}><b>${l}</b><span>${f!=null?x.pool[f].s:'اختر من الأسفل'}</span></button>`}).join('')}</div>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.fill.includes(j)?'':`<button class="chip" data-mpk="${j}">${p.s}</button>`).join('')}</div><div class="row center">${x.fill.some(v=>v!=null)?'<button class="btn" data-mclr>مسح</button>':''}${x.fill.every(v=>v!=null)?'<button class="btn pri" data-mok>تحقق</button>':''}</div>`:''}`;
  else if(x.t==='ord')body=`<ol class="ordpick">${x.pick.map(j=>`<li class="${a!=null?(x.items[x.pick.indexOf(j)]===x.pool[j].s?'ok':'bad'):''}">${x.pool[j].s}</li>`).join('')||'<li class="ph">اضغط على العناصر بالترتيب الصحيح</li>'}</ol>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.pick.includes(j)?'':`<button class="chip" data-ord="${j}">${p.s}</button>`).join('')}</div><div class="row center">${x.pick.length?'<button class="btn" data-ordclr>مسح</button>':''}${x.pick.length===x.items.length?'<button class="btn pri" data-ordok>تحقق</button>':''}</div>`:''}`;
  else body=`<div class="opts ${x.t==='tf'?'tf':''}">${x.opts.map((o,i)=>`<button class="opt ${a!=null?(o.ok?'ok':(a.i===i?'bad':'dim')):''}" data-opt="${i}" ${a!=null?'disabled':''}>${x.t==='tf'?'':`<span class="k">${'أبجد'[i]}</span>`}${o.t}</button>`).join('')}</div>`;
  return `<section class="quiz"><div class="qbar"><a class="x" href="${Q.backH}" aria-label="خروج">${ti('close',20,2.4)}</a>${bar(Math.round((Q.i+(a!=null?1:0))/n*100),'q')}${Q.max?`<span class="hearts">${ICON.heart}<b>${Q.hearts}</b></span>`:`<span class="qn">${Q.i+1}/${n}</span>`}</div>
@@ -458,6 +460,11 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;const x=Q.qs[Q.i];grade({ok:x.opts[i].ok,i});return}
  if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
+ if(Q&&Q.ans==null&&Q.qs[Q.i]&&Q.qs[Q.i].t==='match'){const x=Q.qs[Q.i];
+  if(t.dataset.mrow!=null){const k=+t.dataset.mrow;if(x.fill[k]!=null)x.fill[k]=null;x.cur=k;app.innerHTML=quizView();return}
+  if(t.dataset.mpk!=null){x.fill[x.cur]=+t.dataset.mpk;const nx=x.fill.findIndex(v=>v==null);x.cur=nx<0?x.cur:nx;app.innerHTML=quizView();return}
+  if(t.hasAttribute('data-mclr')){x.fill=x.fill.map(()=>null);x.cur=0;app.innerHTML=quizView();return}
+  if(t.hasAttribute('data-mok')){grade({ok:x.fill.every((j,k)=>x.pool[j].s===x.R[k])});return}}
  if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
  if(t.dataset.rq!=null&&RD&&RD.ans[RD.i]==null){const p=RD.pages[RD.i];RD.ans[RD.i]=+t.dataset.rq;beep(+t.dataset.rq===p.q[2]?'ok':'bad');app.innerHTML=readView();return}
  if(t.dataset.rp&&RD){if(+t.dataset.rp>0&&!cpPassed(RD.mod||('read~'+RD.id),RD.i)){toast('أجب عن أسئلة نقطة التفتيش أولاً');return}RD.i=Math.max(0,Math.min(RD.pages.length-1,RD.i+ +t.dataset.rp));app.innerHTML=readView();window.scrollTo(0,0);return}
