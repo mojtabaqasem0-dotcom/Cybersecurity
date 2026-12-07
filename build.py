@@ -2,7 +2,7 @@
 import json,os,shutil
 d=os.path.dirname(os.path.abspath(__file__));src=os.path.join(d,'src');ic=os.path.join(d,'icons');out=os.path.join(d,'docs')
 r=lambda f:open(os.path.join(src,f),encoding='utf-8').read()
-VER='2.1'  # رقم الإصدار: غيّره مع كل تحديث
+VER='2.2'  # رقم الإصدار: غيّره مع كل تحديث
 js="const APPVER='"+VER+"';\n"+'const TOOLS='+json.dumps(json.loads(r('tools.json')),ensure_ascii=False)+';\n'+r('icons.js')+r('data1.js')+r('data2.js')+r('data3.js')+r('data4.js')+r('data5.js')+r('data6.js')+r('data7.js')+r('data8.js')+r('data9.js')+r('data10.js')+''.join(r('data%d.js'%i) for i in range(11,30) if os.path.exists(os.path.join(src,'data%d.js'%i)))+r('app.js')
 html=r('template.html').replace('/*__DATA__*/',js.replace('</','<\\/'))
 os.makedirs(out,exist_ok=True);open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(html)
