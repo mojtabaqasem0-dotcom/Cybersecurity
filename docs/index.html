@@ -32,7 +32,7 @@ html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro","Noto Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 a{color:inherit}h1,h2,h3{line-height:1.25;margin:.2em 0 .4em;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px)}h2{font-size:21px}h3{font-size:17px}
 p{margin:.3em 0 .8em}small{color:var(--mut);font-size:13px}
-code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+code,pre{font-family:"JetBrains Mono","Readex Pro",ui-monospace,monospace;font-size:13.5px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
 .band{max-width:760px;margin:0 auto;padding:20px max(4vw,16px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.center{justify-content:center}
@@ -146,7 +146,7 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .opts{display:grid;gap:12px}
 .qtype{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--u);background:color-mix(in srgb,var(--u) 14%,transparent);border-radius:999px;padding:2px 10px}
 .opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{justify-content:center;font-weight:700;font-size:18px}
-.qin{display:flex;gap:10px;flex-wrap:wrap}.qin input{flex:1 1 200px;min-width:0;font:500 17px "JetBrains Mono",monospace;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
+.qin{display:flex;gap:10px;flex-wrap:wrap}.qin input{flex:1 1 200px;min-width:0;font:500 17px "JetBrains Mono","Readex Pro",monospace;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
 .qin input:placeholder-shown{direction:rtl;font-family:"Readex Pro",sans-serif}
 .qin input:focus{outline:none;border-color:var(--u)}.qin input.ok{border-color:#17b890;background:color-mix(in srgb,#17b890 12%,var(--sf))}.qin input.bad{border-color:#ff4d6d;background:color-mix(in srgb,#ff4d6d 10%,var(--sf))}
 .ordpick{list-style:none;counter-reset:o;margin:0 0 14px;padding:0;display:grid;gap:8px}
@@ -166,7 +166,7 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .labt{font-size:22px;margin:6px 0 10px}
 .task{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--pri) 12%,var(--sf));border:2px solid var(--pri);border-radius:16px;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
 .task small{color:var(--mut);font-weight:700}.task p{margin:2px 0 0;font-weight:600}
-.term{background:#0b1416;color:#d7f7ec;border-radius:16px;padding:12px;font:13.5px/1.6 "JetBrains Mono",monospace;max-height:52vh;overflow:auto;text-align:left;box-shadow:inset 0 0 0 2px #17302f}
+.term{background:#0b1416;color:#d7f7ec;border-radius:16px;padding:12px;font:13.5px/1.6 "JetBrains Mono","Readex Pro",monospace;max-height:52vh;overflow:auto;text-align:left;box-shadow:inset 0 0 0 2px #17302f}
 .term .pr{color:#3ee6b0;font-weight:700}.term .tl{white-space:pre-wrap;word-break:break-all}
 .term .to{background:none;padding:0 0 6px;margin:0;color:#d7f7ec;white-space:pre-wrap;word-break:break-all;border-radius:0}
 .term .te{color:#ff8fa3;text-align:start}.term .ts code{color:#3ee6b0;background:#13282a;padding:1px 6px;border-radius:6px;unicode-bidi:isolate}.term .ts{color:#9fc2bb;font-family:"Readex Pro",sans-serif;text-align:right;margin:2px 0 8px}
@@ -183,6 +183,31 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .pwm b{font-size:18px}.pwm p{margin:4px 0 0}
 .pwc{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}.pwc li{padding:8px 12px;border-radius:12px;background:var(--sf)}.pwc li.ok{color:#0f8f6f}.pwc li.no{color:#d72f50}
 .search{width:100%;font:500 16px "Readex Pro",sans-serif;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);margin:8px 0 14px}
+.readcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--u),var(--u-d));border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 5px 0 color-mix(in srgb,var(--u-d) 70%,#000)}
+.readcard div{flex:1;min-width:180px}.readcard h2{margin:0;font-size:20px}.readcard p{margin:4px 0 0;opacity:.92}.readcard .btn{background:#fff;color:var(--u-d);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.readcard.done{filter:saturate(.75)}
+.reader{max-width:720px;margin:0 auto;padding:0 16px 40px}.reader h1{font-size:clamp(22px,5vw,28px);margin:6px 0 12px}
+.prose.rd{font-size:17px;line-height:1.85}.prose.rd p{margin:0 0 12px}.prose.rd ul,.prose.rd ol{padding-inline-start:22px;margin:0 0 12px}.prose.rd li{margin:4px 0}
+.prose.rd code{font-family:"JetBrains Mono","Readex Pro",monospace;font-size:.9em;background:var(--track);padding:1px 6px;border-radius:6px;unicode-bidi:isolate;direction:ltr}
+.prose.rd pre code{background:none;padding:0}
+.rd .note{display:block;background:color-mix(in srgb,var(--u,#17b890) 10%,var(--sf));border-inline-start:6px solid var(--u,#17b890);border-radius:14px;padding:12px 14px;margin:12px 0}
+.rd .note.good{background:color-mix(in srgb,#17b890 14%,var(--sf));border-color:#17b890}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tri>div{background:var(--sf);border:2px solid var(--line);border-top:6px solid var(--u,#17b890);border-radius:16px;padding:12px}
+.tri b{display:block;font-size:17px}.tri small{color:var(--mut)}.tri p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0}
+.flow span{background:var(--sf);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.flow span.hot{background:var(--u,#17b890);border-color:var(--u-d,#0f8f6f);color:#fff}.flow i{font-style:normal;font-weight:800;color:var(--mut)}
+ol.steps{list-style:none;counter-reset:s;padding:0!important}ol.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 12px;padding-inline-start:48px;background:var(--sf);border-radius:14px;margin:8px 0!important}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:10px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--u,#17b890);color:#fff;font-weight:800;font-size:14px}
+.cards2{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cards2 li{background:var(--sf);border-radius:14px;padding:12px;margin:0!important}.cards2 b{display:block}.cards2 span{color:var(--mut);font-size:14.5px}
+.layers{display:grid;gap:6px;margin:12px 0}.layers div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;color:#fff;font-size:15px}
+.layers .l4{background:#7a5cff}.layers .l3{background:#4c8dff}.layers .l2{background:#0e9fb8}.layers .l1{background:#17b890}
+.perm{display:flex;justify-content:center;gap:4px;font:700 26px "JetBrains Mono","Readex Pro",monospace;margin:10px 0}.perm span{padding:4px 10px;border-radius:10px}
+.perm .t{background:var(--track)}.perm .u,.cu{color:#0f8f6f}.perm .u{background:#d7f7ec}.perm .g,.cg{color:#2f63c7}.perm .g{background:#dde8ff}.perm .o,.co{color:#b52d71}.perm .o{background:#fde0ee}
+pre.tree{line-height:1.5}
+.qcheck{background:var(--sf);border:2px dashed var(--u,#17b890);border-radius:18px;padding:14px;margin:18px 0}.qcheck>b{display:flex;gap:6px;align-items:center;color:var(--u-d,#0f8f6f)}.qcheck .opt{min-height:48px;font-size:15.5px}
+.rnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.rnav .btn[disabled]{opacity:.5}
 .subh{font-size:19px;margin:24px 0 4px}
 
 .opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 16.5px/1.5 "Readex Pro",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .08s}
@@ -216,7 +241,7 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .badge{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--sf);border:2px solid var(--line);border-radius:16px;padding:12px;color:var(--mut)}.badge b{color:var(--ink);font-size:14px}.badge small{font-size:12px}
 .badge.on{border-color:var(--gold);color:#d79a00;background:color-mix(in srgb,var(--gold) 12%,var(--sf))}
-textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-height:150px;overflow-y:auto;font:13px/1.5 "JetBrains Mono",monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px;word-break:break-all}textarea[readonly]{height:64px;color:var(--mut)}textarea::placeholder{font-family:"Readex Pro",sans-serif}
+textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-height:150px;overflow-y:auto;font:13px/1.5 "JetBrains Mono","Readex Pro",monospace;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:8px;word-break:break-all}textarea[readonly]{height:64px;color:var(--mut)}textarea::placeholder{font-family:"Readex Pro",sans-serif}
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;color:var(--mut);font-size:14px;border-top:2px solid var(--line);margin-top:20px}.foot h3{color:var(--ink);font-size:15px}
 #toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:600;z-index:50;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -231,7 +256,7 @@ textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-he
 <nav class="tabs"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>التعلم</a><a href="#review" data-k="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="16" rx="3" fill="currentColor"/></svg>المراجعة</a><a href="#play" data-k="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" opacity=".45"/><path d="m6 9 3 3-3 3M11 15h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>التدريب</a><a href="#me" data-k="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8Z" fill="currentColor"/></svg>إنجازاتي</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const APPVER='1.6';
+const APPVER='1.7';
 const TOOLS=[{"name": "Nmap", "desc": "أداة فحص المنافذ والخدمات الأقوى والأكثر استخداماً في العالم.", "cmds": ["nmap -sV <target>", "nmap -A <target>", "nmap -sC <target>", "nmap -p- <target>", "nmap --script vuln <target>"], "url": "https://nmap.org/"}, {"name": "Masscan", "desc": "أسرع أداة لفحص المنافذ على نطاق واسع.", "cmds": ["masscan -p1-65535 <target> --rate=1000", "masscan -p80,443 0.0.0.0/0 --rate=10000"], "url": "https://github.com/robertdavidgraham/masscan"}, {"name": "Netcat", "desc": "سكين الجيش السويسري للشبكات - نقل البيانات والاتصالات.", "cmds": ["nc -lvnp 4444", "nc <target> 80", "nc -e /bin/bash <target> 4444"], "url": "https://nc110.sourceforge.io/"}, {"name": "Metasploit Framework", "desc": "أشهر إطار عمل لاختبار الاختراق واستغلال الثغرات.", "cmds": ["msfconsole", "use exploit/...", "set RHOSTS <target>", "exploit"], "url": "https://www.metasploit.com/"}, {"name": "Responder", "desc": "أداة لالتقاط كلمات المرور عبر بروتوكولات LLMNR, NBT-NS, MDNS.", "cmds": ["responder -I eth0", "responder -I eth0 -wrf"], "url": "https://github.com/lgandx/Responder"}, {"name": "Impacket", "desc": "مجموعة أدوات Python للتعامل مع بروتوكولات الشبكة.", "cmds": ["psexec.py user:pass@<target>", "secretsdump.py user:pass@<target>", "smbclient.py user:pass@<target>"], "url": "https://github.com/SecureAuthCorp/impacket"}, {"name": "CrackMapExec", "desc": "أداة قوية لاختبار اختراق Active Directory والشبكات.", "cmds": ["crackmapexec smb <target> -u user -p pass", "crackmapexec smb <target> --shares", "crackmapexec smb <target> --sam"], "url": "https://github.com/byt3bl33d3r/CrackMapExec"}, {"name": "Enum4linux", "desc": "أداة لجمع المعلومات من أنظمة Windows عبر SMB.", "cmds": ["enum4linux -a <target>", "enum4linux -U <target>", "enum4linux -S <target>"], "url": "https://github.com/CiscoCXSecurity/enum4linux"}, {"name": "Burp Suite", "desc": "أشهر Suite لاختبار اختراق الويب - Proxy, Scanner, Intruder.", "cmds": ["Proxy: اعتراض وتعديل الطلبات", "Repeater: إعادة إرسال الطلبات", "Intruder: هجمات التخمين والحقن", "Scanner: فحص الثغرات التلقائي"], "url": "https://portswigger.net/burp"}, {"name": "OWASP ZAP", "desc": "أداة مفتوحة المصدر لاختبار أمان تطبيقات الويب.", "cmds": ["zap.sh -daemon -port 8080", "Active Scan للفحص التلقائي", "Spider لاكتشاف الروابط"], "url": "https://www.zaproxy.org/"}, {"name": "SQLmap", "desc": "أداة آلية لاكتشاف واستغلال ثغرات SQL Injection.", "cmds": ["sqlmap -u \"http://target.com?id=1\"", "sqlmap -u URL --dbs", "sqlmap -u URL -D dbname --tables", "sqlmap -u URL --dump"], "url": "https://sqlmap.org/"}, {"name": "Gobuster", "desc": "أداة سريعة لاكتشاف المسارات والملفات المخفية.", "cmds": ["gobuster dir -u URL -w wordlist.txt", "gobuster dns -d domain.com -w wordlist.txt", "gobuster vhost -u URL -w wordlist.txt"], "url": "https://github.com/OJ/gobuster"}, {"name": "Dirsearch", "desc": "أداة Python لاكتشاف المسارات والملفات.", "cmds": ["dirsearch -u https://target.com -e php,html", "dirsearch -u URL -w wordlist.txt", "dirsearch -u URL --recursive"], "url": "https://github.com/maurosoria/dirsearch"}, {"name": "Nikto", "desc": "ماسح ثغرات الويب الكلاسيكي.", "cmds": ["nikto -h https://target.com", "nikto -h URL -p 8080", "nikto -h URL -ssl"], "url": "https://cirt.net/Nikto2"}, {"name": "WFuzz", "desc": "أداة مرنة للـ Fuzzing واختبار الويب.", "cmds": ["wfuzz -c -w wordlist.txt URL/FUZZ", "wfuzz -c -z file,wordlist.txt -d \"user=FUZZ\" URL"], "url": "https://wfuzz.readthedocs.io/"}, {"name": "FFuf", "desc": "أداة Fuzzing سريعة جداً مكتوبة بـ Go.", "cmds": ["ffuf -u URL/FUZZ -w wordlist.txt", "ffuf -u URL -H \"Host: FUZZ.target.com\" -w wordlist.txt"], "url": "https://github.com/ffuf/ffuf"}, {"name": "Nuclei", "desc": "ماسح ثغرات سريع وقابل للتخصيص بالقوالب.", "cmds": ["nuclei -u https://target.com", "nuclei -l urls.txt -t cves/", "nuclei -u URL -severity critical,high"], "url": "https://nuclei.projectdiscovery.io/"}, {"name": "XSSStrike", "desc": "أداة متقدمة لاكتشاف ثغرات XSS.", "cmds": ["python xsstrike.py -u \"URL?param=value\"", "python xsstrike.py -u URL --crawl"], "url": "https://github.com/s0md3v/XSStrike"}, {"name": "Wireshark", "desc": "أداة قوية لتحليل حزم البيانات والتقاطها.", "cmds": ["http.request (فلتر HTTP)", "tcp.flags.syn==1 (اتصالات جديدة)", "ip.addr == 192.168.1.1", "dns (فلتر DNS)", "tcp.port == 80"], "url": "https://www.wireshark.org/"}, {"name": "Tcpdump", "desc": "أداة سطر أوامر لالتقاط حزم الشبكة.", "cmds": ["tcpdump -i eth0", "tcpdump -i eth0 port 80", "tcpdump -i eth0 host 192.168.1.1", "tcpdump -w capture.pcap", "tcpdump -r capture.pcap"], "url": "https://www.tcpdump.org/"}, {"name": "Tshark", "desc": "نسخة سطر الأوامر من Wireshark.", "cmds": ["tshark -i eth0", "tshark -r file.pcap", "tshark -i eth0 -f \"port 80\"", "tshark -Y \"http.request\""], "url": "https://www.wireshark.org/docs/man-pages/tshark.html"}, {"name": "NetworkMiner", "desc": "أداة تحليل جنائي للشبكات واستخراج الملفات.", "cmds": ["تحليل ملفات PCAP", "استخراج الصور والملفات", "اكتشاف أنظمة التشغيل", "تتبع الجلسات"], "url": "https://www.netresec.com/index.ashx?page=NetworkMiner"}, {"name": "Ettercap", "desc": "أداة لهجمات Man-in-the-Middle وتحليل الشبكة.", "cmds": ["ettercap -T -q -i eth0", "ettercap -G (واجهة رسومية)", "ettercap -T -M arp:remote /target1/ /target2/"], "url": "https://www.ettercap-project.org/"}, {"name": "Bettercap", "desc": "أداة حديثة للهجمات على الشبكة والمراقبة.", "cmds": ["bettercap -iface eth0", "net.probe on", "net.sniff on", "arp.spoof on"], "url": "https://www.bettercap.org/"}, {"name": "Shodan", "desc": "محرك بحث للأجهزة المتصلة بالإنترنت.", "cmds": ["shodan search \"apache\"", "shodan host 1.1.1.1", "port:22 country:SA", "org:\"company name\""], "url": "https://www.shodan.io/"}, {"name": "Censys", "desc": "منصة بحث عن الأجهزة والشهادات.", "cmds": ["services.port: 443", "location.country: \"Saudi Arabia\"", "services.software.product: \"nginx\""], "url": "https://censys.io/"}, {"name": "Amass", "desc": "أداة قوية لاكتشاف النطاقات الفرعية.", "cmds": ["amass enum -d target.com", "amass enum -passive -d target.com", "amass intel -whois -d target.com"], "url": "https://github.com/owasp-amass/amass"}, {"name": "Subfinder", "desc": "أداة سريعة لاكتشاف النطاقات الفرعية.", "cmds": ["subfinder -d target.com", "subfinder -d target.com -o output.txt", "subfinder -dL domains.txt"], "url": "https://github.com/projectdiscovery/subfinder"}, {"name": "theHarvester", "desc": "أداة لجمع البريد الإلكتروني والنطاقات.", "cmds": ["theHarvester -d target.com -b google", "theHarvester -d target.com -b all", "theHarvester -d target.com -l 500"], "url": "https://github.com/laramies/theHarvester"}, {"name": "DNSRecon", "desc": "أداة لجمع معلومات DNS.", "cmds": ["dnsrecon -d target.com", "dnsrecon -d target.com -t axfr", "dnsrecon -d target.com -D wordlist.txt -t brt"], "url": "https://github.com/darkoperator/dnsrecon"}, {"name": "Fierce", "desc": "أداة لاكتشاف DNS والنطاقات.", "cmds": ["fierce --domain target.com", "fierce --domain target.com --subdomains"], "url": "https://github.com/mschwager/fierce"}, {"name": "Recon-ng", "desc": "إطار عمل كامل للاستطلاع.", "cmds": ["recon-ng", "workspaces create target", "modules load recon/domains-hosts/hackertarget", "run"], "url": "https://github.com/lanmaster53/recon-ng"}, {"name": "Ghidra", "desc": "أداة هندسة عكسية مجانية من NSA.", "cmds": ["تحليل الملفات التنفيذية", "Decompiler قوي", "دعم معماريات متعددة", "سكربتات Python/Java"], "url": "https://ghidra-sre.org/"}, {"name": "IDA Pro / IDA Free", "desc": "المعيار الذهبي في الهندسة العكسية.", "cmds": ["Disassembler متقدم", "تحليل الرسم البياني", "سكربتات Python (IDAPython)", "دعم الإضافات"], "url": "https://hex-rays.com/ida-free/"}, {"name": "Radare2", "desc": "إطار عمل مفتوح المصدر للهندسة العكسية.", "cmds": ["r2 binary_file", "aaa (تحليل كامل)", "pdf (طباعة الدالة)", "V (الوضع المرئي)"], "url": "https://rada.re/"}, {"name": "Binary Ninja", "desc": "منصة تحليل ثنائي حديثة.", "cmds": ["واجهة مستخدم حديثة", "تحليل آلي متقدم", "سكربتات Python", "دعم الإضافات"], "url": "https://binary.ninja/"}, {"name": "x64dbg", "desc": "مصحح أخطاء مفتوح المصدر لـ Windows.", "cmds": ["تصحيح أخطاء x86/x64", "تحليل ديناميكي", "نقاط توقف متقدمة", "تتبع البرامج"], "url": "https://x64dbg.com/"}, {"name": "OllyDbg", "desc": "مصحح أخطاء كلاسيكي لبرامج Windows 32-bit.", "cmds": ["تصحيح أخطاء x86", "تحليل الكود", "تعديل الذاكرة", "تتبع الاستدعاءات"], "url": "http://www.ollydbg.de/"}, {"name": "Autopsy", "desc": "منصة تحقيق جنائي رقمي شاملة.", "cmds": ["تحليل الأقراص الصلبة", "استرجاع الملفات المحذوفة", "تحليل التايم لاين", "استخراج البيانات الوصفية"], "url": "https://www.autopsy.com/"}, {"name": "Volatility", "desc": "أداة تحليل ذاكرة RAM.", "cmds": ["vol.py -f memdump.raw imageinfo", "vol.py -f memdump.raw --profile=Win10x64 pslist", "vol.py -f memdump.raw --profile=Win10x64 netscan", "vol.py -f memdump.raw --profile=Win10x64 filescan"], "url": "https://www.volatilityfoundation.org/"}, {"name": "FTK Imager", "desc": "أداة إنشاء صور جنائية للأقراص.", "cmds": ["إنشاء صور E01/DD", "استعراض الأدلة", "تصدير الملفات", "حساب الـ Hash"], "url": "https://www.exterro.com/ftk-imager"}, {"name": "Sleuth Kit", "desc": "مجموعة أدوات تحليل جنائي للأنظمة.", "cmds": ["mmls disk.img", "fls -r -o 2048 disk.img", "icat -o 2048 disk.img 12345", "tsk_recover -o 2048 disk.img output/"], "url": "https://www.sleuthkit.org/"}, {"name": "Foremost", "desc": "أداة استرجاع الملفات بناءً على التوقيعات.", "cmds": ["foremost -i disk.img", "foremost -t jpg,png -i disk.img", "foremost -i disk.img -o output/"], "url": "http://foremost.sourceforge.net/"}, {"name": "Plaso / Log2Timeline", "desc": "أداة إنشاء تايم لاين من مصادر متعددة.", "cmds": ["log2timeline.py timeline.plaso disk.img", "psort.py -o l2tcsv timeline.plaso", "pinfo.py timeline.plaso"], "url": "https://plaso.readthedocs.io/"}, {"name": "Maltego", "desc": "أداة تحليل العلاقات والروابط بين البيانات.", "cmds": ["تحليل الشبكات الاجتماعية", "ربط البيانات تلقائياً", "استخراج العلاقات", "تصور البيانات"], "url": "https://www.maltego.com/"}, {"name": "SpiderFoot", "desc": "أداة OSINT آلية شاملة.", "cmds": ["spiderfoot -l 127.0.0.1:5001", "فحص تلقائي للنطاقات", "جمع معلومات من 100+ مصدر", "تقارير مفصلة"], "url": "https://www.spiderfoot.net/"}, {"name": "Sherlock", "desc": "البحث عن أسماء المستخدمين عبر المنصات.", "cmds": ["sherlock username", "sherlock user1 user2 user3", "sherlock -o results.txt username"], "url": "https://github.com/sherlock-project/sherlock"}, {"name": "Holehe", "desc": "التحقق من البريد الإلكتروني عبر المنصات.", "cmds": ["holehe email@example.com", "التحقق من 120+ موقع", "اكتشاف الحسابات المرتبطة"], "url": "https://github.com/megadose/holehe"}, {"name": "GHunt", "desc": "أداة OSINT لحسابات Google.", "cmds": ["ghunt email email@gmail.com", "ghunt doc URL", "استخراج معلومات من Gmail"], "url": "https://github.com/mxrch/GHunt"}, {"name": "ExifTool", "desc": "استخراج البيانات الوصفية من الملفات.", "cmds": ["exiftool image.jpg", "exiftool -gps:all image.jpg", "exiftool -all= image.jpg"], "url": "https://exiftool.org/"}, {"name": "Creepy", "desc": "تتبع المواقع الجغرافية من الصور.", "cmds": ["تحليل الصور", "استخراج إحداثيات GPS", "عرض على الخريطة"], "url": "https://www.geocreepy.com/"}, {"name": "FOCA", "desc": "استخراج البيانات الوصفية من المستندات.", "cmds": ["تحليل PDF, DOC, XLS", "اكتشاف المستخدمين", "معلومات الخوادم", "البيانات المخفية"], "url": "https://github.com/ElevenPaths/FOCA"}, {"name": "Aircrack-ng", "desc": "مجموعة أدوات كاملة لاختبار أمان الشبكات اللاسلكية.", "cmds": ["airmon-ng start wlan0", "airodump-ng wlan0mon", "airodump-ng -c 6 --bssid XX:XX:XX:XX:XX:XX -w capture wlan0mon", "aircrack-ng -w wordlist.txt capture.cap"], "url": "https://www.aircrack-ng.org/"}, {"name": "Wifite", "desc": "أداة آلية لاختراق شبكات WiFi.", "cmds": ["wifite", "wifite --wpa --dict wordlist.txt", "wifite -e \"network_name\""], "url": "https://github.com/derv82/wifite2"}, {"name": "Reaver", "desc": "أداة لاستغلال ثغرات WPS.", "cmds": ["reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX", "reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX -vv"], "url": "https://github.com/t6x/reaver-wps-fork-t6x"}, {"name": "Kismet", "desc": "نظام كشف الشبكات اللاسلكية والتنصت.", "cmds": ["kismet", "كشف الشبكات المخفية", "تحليل حركة الشبكة", "دعم GPS"], "url": "https://www.kismetwireless.net/"}, {"name": "Fern WiFi Cracker", "desc": "أداة رسومية لاختراق شبكات WiFi.", "cmds": ["واجهة رسومية سهلة", "هجمات WEP/WPA/WPS", "هجمات MITM"], "url": "https://github.com/savio-code/fern-wifi-cracker"}, {"name": "Fluxion", "desc": "أداة هجمات Evil Twin والتصيد.", "cmds": ["هجوم Evil Twin", "التصيد للحصول على كلمة المرور", "واجهة تفاعلية"], "url": "https://github.com/FluxionNetwork/fluxion"}, {"name": "Hydra", "desc": "أداة تخمين كلمات المرور عبر البروتوكولات المختلفة.", "cmds": ["hydra -l admin -P passwords.txt ssh://target", "hydra -L users.txt -P pass.txt ftp://target", "hydra -l admin -P pass.txt http-post-form \"...\"", "hydra -l user -P pass.txt rdp://target"], "url": "https://github.com/vanhauser-thc/thc-hydra"}, {"name": "John the Ripper", "desc": "أداة كسر كلمات المرور الشهيرة.", "cmds": ["john --wordlist=rockyou.txt hashes.txt", "john --format=NT hashes.txt", "john --show hashes.txt", "unshadow passwd shadow > combined.txt"], "url": "https://www.openwall.com/john/"}, {"name": "Hashcat", "desc": "أسرع أداة لكسر الـ Hashes باستخدام GPU.", "cmds": ["hashcat -m 0 hashes.txt wordlist.txt", "hashcat -m 1000 hashes.txt wordlist.txt", "hashcat -m 0 -a 3 hashes.txt ?a?a?a?a", "hashcat --show hashes.txt"], "url": "https://hashcat.net/hashcat/"}, {"name": "Medusa", "desc": "أداة تخمين كلمات المرور بالتوازي.", "cmds": ["medusa -h target -u admin -P pass.txt -M ssh", "medusa -H hosts.txt -U users.txt -P pass.txt -M ftp"], "url": "http://foofus.net/goons/jmk/medusa/medusa.html"}, {"name": "CeWL", "desc": "أداة إنشاء قوائم كلمات من المواقع.", "cmds": ["cewl -d 2 -m 5 https://target.com", "cewl -d 2 -m 5 -w wordlist.txt https://target.com", "cewl -e -a https://target.com"], "url": "https://github.com/digininja/CeWL"}, {"name": "Crunch", "desc": "أداة إنشاء قوائم كلمات مخصصة.", "cmds": ["crunch 8 8 -o wordlist.txt", "crunch 6 8 abc123 -o wordlist.txt", "crunch 8 8 -t pass@@@@"], "url": "https://github.com/jim3ma/crunch"}, {"name": "Nessus", "desc": "أشهر ماسح ثغرات تجاري في العالم.", "cmds": ["فحص شامل للشبكة", "تقارير احترافية", "تحديثات مستمرة للثغرات", "دعم الامتثال"], "url": "https://www.tenable.com/products/nessus"}, {"name": "OpenVAS", "desc": "ماسح ثغرات مفتوح المصدر قوي.", "cmds": ["gvm-setup", "gvm-start", "فحص شامل للشبكات", "تقارير مفصلة"], "url": "https://www.openvas.org/"}, {"name": "Nexpose", "desc": "ماسح ثغرات من Rapid7.", "cmds": ["فحص الشبكة", "تحليل المخاطر", "تكامل مع Metasploit", "تقارير الامتثال"], "url": "https://www.rapid7.com/products/nexpose/"}, {"name": "Qualys", "desc": "منصة سحابية لإدارة الثغرات.", "cmds": ["فحص الأصول", "إدارة الثغرات", "الامتثال المستمر", "تقارير تفصيلية"], "url": "https://www.qualys.com/"}, {"name": "Lynis", "desc": "أداة تدقيق أمان لأنظمة Linux/Unix.", "cmds": ["lynis audit system", "lynis show details", "lynis show suggestions"], "url": "https://cisofy.com/lynis/"}, {"name": "Trivy", "desc": "ماسح ثغرات للـ Containers والـ IaC.", "cmds": ["trivy image nginx:latest", "trivy fs .", "trivy config .", "trivy repo https://github.com/..."], "url": "https://trivy.dev/"}];
 // ===== رسومات المواضيع (أيقونات خطية 24×24) =====
 const TPATH={
@@ -1312,6 +1337,148 @@ const GLOSS=[
 ['Exfiltration','تسريب البيانات من الشبكة إلى خارجها.'],
 ['Threat Intelligence','معلومات عن المهاجمين وأساليبهم ومؤشراتهم تساعد في الدفاع.'],
 ['Vulnerability Assessment','تقييم الثغرات: اكتشافها وترتيبها حسب الخطورة دون استغلال.']];
+// ================= الدروس المكتوبة (المستوى المبتدئ) =================
+// كل درس صفحات: {h: عنوان، b: محتوى HTML، q: سؤال تحقق سريع اختياري [سؤال,[خيارات],رقم,شرح]}
+const READ={};
+READ['cyber-basics']=[
+{h:'ما هو الأمن السيبراني؟',b:`<p>كل شيء حولك صار رقمياً: حسابك في البنك، صورك، محادثاتك، وحتى أجهزة المستشفيات ومحطات الكهرباء. <b>الأمن السيبراني<\/b> هو حماية هذه الأنظمة والبيانات من الوصول غير المصرح به، ومن التخريب والسرقة.<\/p>
+<div class="note">فكّر فيه كحارس لمنزل رقمي: الأبواب هي كلمات المرور، والنوافذ هي الثغرات، والكاميرات هي أنظمة المراقبة.<\/div>
+<p>المختص في هذا المجال لا يكتفي بتثبيت برنامج حماية، بل يفهم <b>كيف يفكر المهاجم<\/b> ليغلق الطريق أمامه قبل أن يصل.<\/p>`},
+{h:'ثالوث الأمن CIA',b:`<p>كل قرار أمني يدور حول ثلاثة أهداف، اسمها مجتمعة <b dir="ltr">CIA<\/b>:<\/p>
+<div class="tri"><div><b>السرية<\/b><small>Confidentiality<\/small><p>لا يرى البيانات إلا المصرح لهم.<\/p><\/div><div><b>السلامة<\/b><small>Integrity<\/small><p>لا تتغير البيانات دون إذن.<\/p><\/div><div><b>التوافر<\/b><small>Availability<\/small><p>الخدمة تعمل عندما تحتاجها.<\/p><\/div><\/div>
+<ul><li>تسريب صور شخصية = ضرب <b>السرية<\/b>.<\/li><li>تغيير مبلغ حوالة = ضرب <b>السلامة<\/b>.<\/li><li>إيقاف موقع بهجوم DDoS = ضرب <b>التوافر<\/b>.<\/li><\/ul>`,q:['برنامج فدية شفّر ملفات شركة فتوقف عملها. أي ركن تضرر أساساً؟',['السرية','السلامة','التوافر'],2,'الملفات موجودة لكن لا يمكن استخدامها، فالخدمة غير متوفرة.']},
+{h:'ثغرة، تهديد، خطر',b:`<p>ثلاث كلمات ستسمعها كل يوم، فلنفرّق بينها بمثال منزل:<\/p>
+<dl class="concepts"><div><dt>الثغرة Vulnerability<\/dt><dd>نافذة لا تُقفل. نقطة ضعف في النظام.<\/dd><\/div><div><dt>التهديد Threat<\/dt><dd>لص في الحي قد يستغل النافذة.<\/dd><\/div><div><dt>الخطر Risk<\/dt><dd>احتمال أن يدخل اللص فعلاً وحجم الضرر إن دخل.<\/dd><\/div><\/dl>
+<div class="flow"><span>ثغرة<\/span><i>+<\/i><span>تهديد<\/span><i>=<\/i><span class="hot">خطر<\/span><\/div>
+<p>عمل المدافع: يقلل الثغرات (تحديثات وإعدادات صحيحة) ويراقب التهديدات، فينخفض الخطر.<\/p>`},
+{h:'كيف يهاجم المهاجمون؟',b:`<p>معظم الهجمات تمر بمراحل متشابهة:<\/p>
+<ol class="steps"><li><b>الاستطلاع:<\/b> جمع معلومات عن الهدف (أسماء الموظفين، المواقع، الخدمات).<\/li><li><b>الدخول الأول:<\/b> غالباً عبر رسالة تصيد أو ثغرة في خدمة مكشوفة.<\/li><li><b>البقاء والتوسع:<\/b> إنشاء أبواب خلفية والتنقل بين الأجهزة.<\/li><li><b>تحقيق الهدف:<\/b> سرقة البيانات أو تشفيرها طلباً للفدية.<\/li><\/ol>
+<div class="note">أشهر طريق دخول ليس ثغرة تقنية معقدة، بل <b>إنسان<\/b> ضغط رابطاً أو أعطى كلمة مروره. لذلك الهندسة الاجتماعية والتصيد أخطر مما تتوقع.<\/div>`},
+{h:'أنواع الهجمات الشائعة',b:`<dl class="concepts">
+<div><dt>التصيد Phishing<\/dt><dd>رسالة تنتحل جهة موثوقة لتسرق بياناتك أو تجعلك تشغل ملفاً خبيثاً.<\/dd><\/div>
+<div><dt>البرمجيات الخبيثة Malware<\/dt><dd>فيروسات، أحصنة طروادة، برامج فدية، برامج تجسس.<\/dd><\/div>
+<div><dt>هجمات كلمات المرور<\/dt><dd>تخمين أو تجربة كلمات مسربة من مواقع أخرى (Credential Stuffing).<\/dd><\/div>
+<div><dt>حجب الخدمة DDoS<\/dt><dd>إغراق الخادم بالطلبات حتى يتوقف.<\/dd><\/div>
+<div><dt>الرجل في المنتصف MitM<\/dt><dd>التنصت على اتصال بينك وبين الموقع، غالباً في شبكات عامة.<\/dd><\/div><\/dl>`,q:['رسالة تقول «حسابك سيُغلق، أدخل كلمة المرور هنا». ما نوع الهجوم؟',['DDoS','تصيد','MitM'],1,'انتحال جهة موثوقة مع استعجال = تصيد.']},
+{h:'القبعات: من هم الهاكرز؟',b:`<div class="tri"><div><b>القبعة البيضاء<\/b><p>مختبر اختراق أخلاقي يعمل بإذن مكتوب ليجد الثغرات ويصلحها.<\/p><\/div><div><b>القبعة السوداء<\/b><p>مهاجم بلا إذن هدفه السرقة أو التخريب.<\/p><\/div><div><b>القبعة الرمادية<\/b><p>يخترق بلا إذن لكن دون نية أذى. ومع ذلك عمله غير قانوني.<\/p><\/div><\/div>
+<p>هذا التطبيق يعلمك لتكون من <b>القبعات البيضاء<\/b>: تتدرب على منصات قانونية مثل TryHackMe ومختبرك الخاص، ولا تجرب أي أداة على نظام لا تملكه أو ليس لديك تصريح باختباره.<\/p>`},
+{h:'مسارات العمل في المجال',b:`<ul class="cards2"><li><b>Red Team / مختبر اختراق<\/b><span>يهاجم بإذن ليكشف الضعف.<\/span><\/li><li><b>Blue Team / محلل SOC<\/b><span>يراقب ويكتشف ويستجيب.<\/span><\/li><li><b>محلل برمجيات خبيثة<\/b><span>يفكك الفيروسات ليفهمها.<\/span><\/li><li><b>محقق جنائي رقمي<\/b><span>يجمع الأدلة بعد الحوادث.<\/span><\/li><li><b>أمن السحابة<\/b><span>يحمي حسابات AWS و Azure.<\/span><\/li><li><b>أمن التطبيقات<\/b><span>يراجع الكود ويجد الثغرات قبل النشر.<\/span><\/li><\/ul>
+<p>لا تحتاج أن تقرر الآن. أنهِ المستوى المبتدئ أولاً، فهو أساس كل المسارات: لينكس، البرمجة، والشبكات.<\/p>`},
+{h:'احمِ نفسك من اليوم',b:`<ol class="steps"><li>كلمة مرور مختلفة لكل موقع، والأفضل مدير كلمات مرور.<\/li><li>فعّل التحقق بخطوتين في البريد ووسائل التواصل.<\/li><li>حدّث هاتفك وحاسوبك فور صدور التحديثات.<\/li><li>لا تعطِ رمز التحقق لأي شخص، مهما قال.<\/li><li>تأكد من اسم الموقع قبل إدخال بياناتك.<\/li><\/ol>
+<div class="note good">أحسنت! أنهيت أساسيات الأمن السيبراني. اختبر نفسك الآن، ثم جرّب لعبة «اكشف التصيد» في تبويب التدريب.<\/div>`}];
+
+READ['linux']=[
+{h:'لماذا لينكس؟',b:`<p>أغلب خوادم الإنترنت تعمل بنظام <b dir="ltr">Linux<\/b>، وكذلك أغلب أدوات الأمن. نظام Kali Linux مثلاً يأتي مع مئات أدوات الاختبار جاهزة. لذلك لينكس هو «اللغة الأم» لمختص الأمن.<\/p>
+<div class="note">ستتعامل غالباً مع <b>الطرفية (Terminal)<\/b>: نافذة نصية تكتب فيها أوامر. تبدو صعبة أولاً، لكنها أسرع وأقوى من الواجهات بكثير.<\/div>`},
+{h:'شجرة الملفات',b:`<p>كل شيء في لينكس يبدأ من الجذر <code>/<\/code>، ومنه تتفرع المجلدات:<\/p>
+<table class="cheat"><tbody><tr><td><code dir="ltr">/home<\/code><\/td><td>مجلدات المستخدمين، مثل <code dir="ltr">/home/ali<\/code><\/td><\/tr><tr><td><code dir="ltr">/etc<\/code><\/td><td>ملفات الإعدادات مثل <code dir="ltr">passwd<\/code> و <code dir="ltr">ssh<\/code><\/td><\/tr><tr><td><code dir="ltr">/var/log<\/code><\/td><td>السجلات مثل <code dir="ltr">auth.log<\/code><\/td><\/tr><tr><td><code dir="ltr">/tmp<\/code><\/td><td>ملفات مؤقتة يكتب فيها الجميع<\/td><\/tr><tr><td><code dir="ltr">/bin<\/code><\/td><td>البرامج والأوامر<\/td><\/tr><tr><td><code dir="ltr">/root<\/code><\/td><td>مجلد المدير root<\/td><\/tr><\/tbody><\/table>
+<p>الرمز <code>~<\/code> اختصار لمجلدك الشخصي، و <code>.<\/code> المجلد الحالي، و <code>..<\/code> المجلد الأعلى.<\/p>`,q:['أين تتوقع أن تجد سجلات تسجيل الدخول؟',['/home','/var/log','/bin'],1,'السجلات في /var/log.']},
+{h:'التنقل والاستكشاف',b:`<table class="cheat"><tbody>
+<tr><td><code dir="ltr">pwd<\/code><\/td><td>أين أنا الآن؟<\/td><\/tr>
+<tr><td><code dir="ltr">ls -la<\/code><\/td><td>اعرض كل الملفات مع التفاصيل والمخفية<\/td><\/tr>
+<tr><td><code dir="ltr">cd /etc<\/code><\/td><td>انتقل إلى مجلد<\/td><\/tr>
+<tr><td><code dir="ltr">cd ..<\/code><\/td><td>ارجع للمجلد الأعلى<\/td><\/tr>
+<tr><td><code dir="ltr">cat file.txt<\/code><\/td><td>اعرض محتوى ملف<\/td><\/tr>
+<tr><td><code dir="ltr">mkdir lab<\/code><\/td><td>أنشئ مجلداً<\/td><\/tr>
+<tr><td><code dir="ltr">cp a b / mv a b / rm a<\/code><\/td><td>نسخ / نقل أو إعادة تسمية / حذف<\/td><\/tr><\/tbody><\/table>
+<div class="note">الملفات التي يبدأ اسمها بنقطة مثل <code>.bash_history<\/code> مخفية، ولا تظهر إلا بـ <code>ls -a<\/code>. والمهاجمون يحبون إخفاء ملفاتهم بهذه الطريقة!<\/div>`},
+{h:'الصلاحيات: من يستطيع ماذا؟',b:`<p>عند كتابة <code>ls -l<\/code> ترى شيئاً مثل:<\/p>
+<pre dir="ltr">-rwxr-x---  1 ali  dev  118  run.sh<\/pre>
+<div class="perm" dir="ltr"><span class="t">-<\/span><span class="u">rwx<\/span><span class="g">r-x<\/span><span class="o">---<\/span><\/div>
+<ul><li><b class="cu">rwx<\/b> المالك (ali): قراءة وكتابة وتنفيذ.<\/li><li><b class="cg">r-x<\/b> المجموعة (dev): قراءة وتنفيذ.<\/li><li><b class="co">---<\/b> الآخرون: لا شيء.<\/li><\/ul>
+<p>بالأرقام: <bdi>r=4<\/bdi> و <bdi>w=2<\/bdi> و <bdi>x=1<\/bdi>، ونجمعها لكل فئة:<\/p><pre dir="ltr">chmod 750 run.sh
+#     7 = rwx  (owner)
+#     5 = r-x  (group)
+#     0 = ---  (others)<\/pre>`,q:['ماذا تعني الصلاحية 644؟',['rw- للمالك و r-- للبقية','rwx للجميع','لا شيء لأحد'],0,'6=4+2 (قراءة وكتابة)، و4 = قراءة فقط.']},
+{h:'المستخدم root و sudo',b:`<p><b>root<\/b> هو المدير الأعلى، يستطيع فعل أي شيء حتى حذف النظام كله. لذلك نعمل بمستخدم عادي ونكتب <code>sudo<\/code> قبل الأمر عندما نحتاج صلاحية المدير:<\/p>
+<pre dir="ltr">sudo apt update
+sudo apt install nmap<\/pre>
+<div class="note">في اختبار الاختراق، الوصول إلى root هو الهدف النهائي غالباً، وتسمى هذه المرحلة <b>رفع الصلاحيات<\/b> (Privilege Escalation). أشهر أسبابها: ملفات بصلاحيات خاطئة، وأوامر sudo مسموحة بلا داعٍ.<\/div>`},
+{h:'البحث والتصفية: grep والأنابيب',b:`<p>قوة لينكس الحقيقية في ربط الأوامر بالأنبوب <code>|<\/code>: مخرجات الأمر الأول تصبح مدخلات الثاني.<\/p>
+<div class="flow" dir="ltr"><span>cat auth.log<\/span><i>|<\/i><span>grep Failed<\/span><i>|<\/i><span>wc -l<\/span><\/div>
+<p>المعنى: اعرض السجل، ثم اختر الأسطر التي فيها Failed، ثم عُدّها. النتيجة: عدد محاولات الدخول الفاشلة.<\/p>
+<table class="cheat"><tbody><tr><td><code dir="ltr">grep -i word file<\/code><\/td><td>بحث بدون حساسية لحالة الأحرف<\/td><\/tr><tr><td><code dir="ltr">grep -r word dir/<\/code><\/td><td>بحث في كل ملفات مجلد<\/td><\/tr><tr><td><code dir="ltr">tail -f file<\/code><\/td><td>متابعة الملف لحظة بلحظة<\/td><\/tr><tr><td><code dir="ltr">sort | uniq -c<\/code><\/td><td>ترتيب وعدّ التكرارات<\/td><\/tr><\/tbody><\/table>`},
+{h:'العمليات والشبكة',b:`<table class="cheat"><tbody><tr><td><code dir="ltr">ps aux<\/code><\/td><td>كل العمليات التي تعمل<\/td><\/tr><tr><td><code dir="ltr">top<\/code><\/td><td>العمليات واستهلاكها لحظياً<\/td><\/tr><tr><td><code dir="ltr">kill 1234<\/code><\/td><td>إيقاف عملية برقمها<\/td><\/tr><tr><td><code dir="ltr">ip a<\/code><\/td><td>عناوين الشبكة<\/td><\/tr><tr><td><code dir="ltr">ss -tulpn<\/code><\/td><td>المنافذ المفتوحة والبرامج التي تستمع عليها<\/td><\/tr><\/tbody><\/table>
+<div class="note">إذا شككت أن خادمك مخترق: ابدأ بـ <code>ss -tulpn<\/code> لترى منافذ غريبة، و <code>ps aux<\/code> لعمليات غريبة، و <code>last<\/code> لآخر من دخل.<\/div>`},
+{h:'طبّق الآن',b:`<p>القراءة وحدها لا تكفي. افتح المختبرين في هذه الحلقة: «أول يوم على خادم لينكس» و«من يحاول اقتحام الخادم؟» واكتب الأوامر بنفسك.<\/p>
+<p>ولتتدرب على جهاز حقيقي: ثبّت <b>VirtualBox<\/b> ثم نظام <b>Ubuntu<\/b> أو <b>Kali<\/b> كجهاز افتراضي، أو استخدم WSL على ويندوز.<\/p>
+<div class="note good">أنهيت درس لينكس! الاختبار ينتظرك في الأسفل.<\/div>`}];
+
+READ['programming']=[
+{h:'لماذا يبرمج مختص الأمن؟',b:`<p>لن تكون مبرمج تطبيقات بالضرورة، لكنك تحتاج البرمجة لثلاثة أسباب:<\/p>
+<ol class="steps"><li><b>الأتمتة:<\/b> مهمة تأخذ ساعة يدوياً تصبح 3 ثوانٍ بسكربت.<\/li><li><b>فهم الثغرات:<\/b> معظم الثغرات أخطاء برمجية، ولن تفهمها دون قراءة الكود.<\/li><li><b>بناء الأدوات:<\/b> أحياناً لا توجد أداة جاهزة لما تريد.<\/li><\/ol>
+<p>أهم اللغات لك: <b>Python<\/b> للأتمتة والأدوات، <b>Bash<\/b> للينكس، <b>JavaScript<\/b> و <b>SQL<\/b> للويب.<\/p>`},
+{h:'أساسيات بايثون في 5 دقائق',b:`<pre dir="ltr"># variables
+target = "10.0.0.5"
+port = 22
+# list
+ports = [21, 22, 80, 443]
+# condition
+if port == 22:
+    print("SSH")
+# loop
+for p in ports:
+    print("checking port", p)
+# function
+def is_web(p):
+    return p in (80, 443)<\/pre>
+<div class="note">المسافات البادئة (Indentation) في بايثون ليست للتجميل، بل جزء من القواعد: كل ما تحت <code>if<\/code> أو <code>for<\/code> يُزاح بأربع مسافات.<\/div>`,q:['ماذا يطبع: for p in [80, 443]: print(p)',['80 ثم 443','80443','خطأ'],0,'الحلقة تمر على كل عنصر وتطبعه في سطر.']},
+{h:'القواميس والملفات',b:`<pre dir="ltr">services = {22: "ssh", 80: "http", 443: "https"}
+print(services[80])        # http
+
+# read a file line by line
+with open("auth.log") as f:
+    for line in f:
+        if "Failed" in line:
+            print(line.strip())<\/pre>
+<p>هذا المثال الصغير هو فكرة كل أدوات تحليل السجلات: افتح الملف، مر على الأسطر، وابحث عن نمط.<\/p>`},
+{h:'أداة حقيقية: فاحص منافذ',b:`<pre dir="ltr">import socket
+
+def scan(host, ports):
+    for p in ports:
+        s = socket.socket()
+        s.settimeout(0.5)
+        if s.connect_ex((host, p)) == 0:
+            print(f"[+] {p} open")
+        s.close()
+
+scan("127.0.0.1", [22, 80, 443, 3306])<\/pre>
+<div class="flow"><span>اتصال بالمنفذ<\/span><i>←<\/i><span>نجح؟<\/span><i>←<\/i><span class="hot">مفتوح<\/span><\/div>
+<p>هكذا تعمل أداة Nmap في أبسط صورها. جرّب الكود على جهازك فقط.<\/p>`},
+{h:'Bash: سكربتات الطرفية',b:`<pre dir="ltr">#!/bin/bash
+# ping hosts 1..10
+for i in $(seq 1 10); do
+  ping -c 1 -W 1 192.168.1.$i &gt;/dev/null &amp;&amp; echo "192.168.1.$i is up"
+done<\/pre>
+<p>احفظه باسم <code>sweep.sh<\/code> ثم <code>chmod +x sweep.sh<\/code> ثم <code>./sweep.sh<\/code>. السطر الأول <code>#!/bin/bash<\/code> يخبر النظام أي مفسر يشغّل الملف.<\/p>`},
+{h:'ثغرة سببها كود',b:`<p>انظر لهذا الكود في موقع:<\/p>
+<pre dir="ltr">q = "SELECT * FROM users WHERE name='" + name + "'"<\/pre>
+<p>إذا كتب المستخدم <code dir="ltr">' OR '1'='1<\/code> يصبح الاستعلام صحيحاً دائماً ويعرض كل المستخدمين! هذه ثغرة <b>SQL Injection<\/b>، وسببها لصق مدخلات المستخدم مباشرة في الكود.<\/p>
+<div class="note good">الحل: الاستعلامات المهيأة التي تفصل البيانات عن الكود. ستتعلمها بالتفصيل في المستوى المتوسط.<\/div>`,q:['ما سبب ثغرة SQL Injection في المثال؟',['قاعدة البيانات قديمة','دمج مدخلات المستخدم مباشرة في الاستعلام','كلمة المرور ضعيفة'],1,'الكود يثق بما يكتبه المستخدم.']},
+{h:'كيف تتعلم البرمجة فعلاً',b:`<ol class="steps"><li>تعلّم الأساسيات (متغيرات، شروط، حلقات، دوال) في أسبوع.<\/li><li>اكتب أدوات صغيرة: فاحص منافذ، محلل سجلات، مولد كلمات مرور.<\/li><li>اقرأ أكواد أدوات مفتوحة المصدر على GitHub.<\/li><li>حل تحديات البرمجة في CTF.<\/li><\/ol>
+<div class="note good">أنهيت درس البرمجة! اختبر نفسك الآن.<\/div>`}];
+
+READ['networking']=[
+{h:'لماذا الشبكات أولاً؟',b:`<p>كل هجوم تقريباً يمر عبر الشبكة. إذا لم تفهم كيف تنتقل البيانات من جهاز لآخر، لن تفهم كيف يتم اعتراضها أو تزويرها أو حمايتها.<\/p>
+<div class="flow"><span>جهازك<\/span><i>←<\/i><span>الراوتر<\/span><i>←<\/i><span>مزود الإنترنت<\/span><i>←<\/i><span>الخادم<\/span><\/div>`},
+{h:'العناوين: IP و MAC',b:`<dl class="concepts"><div><dt>عنوان IP<\/dt><dd>عنوان الجهاز في الشبكة، مثل <code>192.168.1.23<\/code>. يتغير حسب الشبكة التي تتصل بها. يُستخدم لتوجيه البيانات بين الشبكات.<\/dd><\/div><div><dt>عنوان MAC<\/dt><dd>عنوان بطاقة الشبكة نفسها، مثل <code dir="ltr">a4:5e:60:c1:22:9f<\/code>. يُستخدم داخل الشبكة المحلية فقط.<\/dd><\/div><\/dl>
+<p>العناوين الخاصة (داخل البيوت والشركات): <code>10.x.x.x<\/code> و <code>172.16-31.x.x<\/code> و <code>192.168.x.x<\/code>. تخرج للإنترنت عبر الراوتر بتقنية <b>NAT<\/b>.<\/p>
+<div class="note">الرقم بعد الشرطة مثل <code>/24<\/code> يحدد حجم الشبكة: <code>192.168.1.0/24<\/code> تعني من 192.168.1.1 إلى 192.168.1.254 (254 جهازاً).<\/div>`,q:['أي عنوان خاص لا يُستخدم مباشرة على الإنترنت؟',['8.8.8.8','192.168.0.10','1.1.1.1'],1,'192.168.x.x نطاق خاص.']},
+{h:'نموذج الطبقات',b:`<p>نقسم عمل الشبكة إلى طبقات، كل طبقة لها وظيفة:<\/p>
+<div class="layers"><div class="l4"><b>التطبيقات<\/b><span dir="ltr">HTTP, DNS, SSH<\/span><\/div><div class="l3"><b>النقل<\/b><span dir="ltr">TCP, UDP + المنافذ<\/span><\/div><div class="l2"><b>الشبكة<\/b><span dir="ltr">IP + التوجيه<\/span><\/div><div class="l1"><b>الوصول للشبكة<\/b><span dir="ltr">Ethernet, Wi-Fi, MAC<\/span><\/div><\/div>
+<p>عندما ترسل رسالة، تنزل من الأعلى للأسفل وتُغلَّف بمعلومات كل طبقة، ثم تصعد عند المستقبل. نموذج OSI يفصّلها إلى 7 طبقات، لكن الفكرة نفسها.<\/p>`},
+{h:'TCP و UDP والمنافذ',b:`<div class="tri"><div><b>TCP<\/b><p>موثوق ومرتب: يتأكد من وصول كل جزء. للويب والبريد و SSH.<\/p><\/div><div><b>UDP<\/b><p>سريع بلا ضمانات. للبث المباشر والألعاب و DNS.<\/p><\/div><\/div>
+<p><b>المصافحة الثلاثية<\/b> لفتح اتصال TCP:<\/p>
+<div class="flow" dir="ltr"><span>SYN<\/span><i>→<\/i><span>SYN-ACK<\/span><i>→<\/i><span>ACK<\/span><\/div>
+<p><b>المنفذ (Port)<\/b> رقم يحدد الخدمة داخل الجهاز. الجهاز مثل عمارة، و IP عنوانها، والمنفذ رقم الشقة.<\/p>
+<table class="cheat"><tbody><tr><td>21<\/td><td>FTP<\/td><\/tr><tr><td>22<\/td><td>SSH<\/td><\/tr><tr><td>25<\/td><td>SMTP بريد<\/td><\/tr><tr><td>53<\/td><td>DNS<\/td><\/tr><tr><td>80 / 443<\/td><td>HTTP / HTTPS<\/td><\/tr><tr><td>445<\/td><td>SMB مشاركة ملفات ويندوز<\/td><\/tr><tr><td>3389<\/td><td>RDP سطح مكتب بعيد<\/td><\/tr><\/tbody><\/table>`,q:['أداة Nmap ترسل SYN وترى الرد. إذا جاء SYN-ACK فالمنفذ:',['مغلق','مفتوح','غير موجود'],1,'الخدمة جاهزة لإكمال المصافحة.']},
+{h:'DNS: دفتر هواتف الإنترنت',b:`<p>أنت تكتب <code>google.com<\/code> لكن الأجهزة تتحدث بالأرقام. <b>DNS<\/b> يترجم الاسم إلى IP:<\/p>
+<div class="flow"><span>google.com؟<\/span><i>←<\/i><span>خادم DNS<\/span><i>←<\/i><span dir="ltr">142.250.x.x<\/span><\/div>
+<p>إذا استطاع المهاجم تزوير رد DNS (تسميم DNS) فسيذهب الضحية إلى موقع مزيف رغم كتابة الاسم الصحيح. لهذا HTTPS والشهادات مهمة: تكشف أن الموقع ليس الحقيقي.<\/p>
+<p>أوامر مفيدة: <code>nslookup example.com<\/code> و <code>dig example.com<\/code>.<\/p>`},
+{h:'أجهزة الشبكة',b:`<dl class="concepts"><div><dt>Switch السويتش<\/dt><dd>يربط الأجهزة داخل الشبكة المحلية ويوصل كل حزمة لصاحبها بعنوان MAC.<\/dd><\/div><div><dt>Router الراوتر<\/dt><dd>يربط الشبكات ببعضها (شبكتك بالإنترنت) ويوجّه بعناوين IP.<\/dd><\/div><div><dt>Firewall الجدار الناري<\/dt><dd>يسمح أو يمنع الاتصالات حسب قواعد (مثلاً: امنع الوصول للمنفذ 3389 من الإنترنت).<\/dd><\/div><div><dt>DHCP<\/dt><dd>خدمة توزع عناوين IP تلقائياً على الأجهزة.<\/dd><\/div><\/dl>`},
+{h:'هجمات الشبكة الشائعة',b:`<dl class="concepts"><div><dt>ARP Spoofing<\/dt><dd>المهاجم يقول للأجهزة «أنا الراوتر» فيمر الاتصال عبره (رجل في المنتصف).<\/dd><\/div><div><dt>التنصت Sniffing<\/dt><dd>التقاط الحزم بأداة مثل Wireshark. البروتوكولات غير المشفرة (HTTP, FTP, Telnet) تكشف كلمات المرور.<\/dd><\/div><div><dt>DDoS<\/dt><dd>إغراق الهدف بطلبات من آلاف الأجهزة.<\/dd><\/div><div><dt>فحص المنافذ<\/dt><dd>أول خطوة لأي مهاجم: اكتشاف الخدمات المفتوحة.<\/dd><\/div><\/dl>
+<div class="note good">أنهيت درس الشبكات! طبّق في مختبر «افحص شبكتك» ثم اختبر نفسك.<\/div>`}];
 {
 // ================= البيانات =================
 let tix=0;
@@ -1327,13 +1494,13 @@ const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const QN=10,EN=20;const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i}))];
 const PASS=70;
-const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5};
+const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
 // ================= التخزين =================
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs','read'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -1382,6 +1549,7 @@ const BADGES=[
 ['inter','مخترق أخلاقي','انجح في الاختبار الشامل للمتوسط',()=>(P.exam.intermediate||0)>=PASS],
 ['blue','المدافع','انجح في اختبار Blue Team',()=>(P.exam.blue||0)>=PASS],
 ['tools','صندوق العدة','انجح في اختبار مكتبة الأدوات',()=>(P.exam.tools||0)>=PASS],
+['read4','قارئ نهم','اقرأ 4 دروس كاملة',()=>Object.keys(P.read).length>=4],
 ['adv','المحترف','انجح في اختبار المستوى المتقدم',()=>(P.exam.advanced||0)>=PASS],
 ['lab3','يد الهاكر','أنهِ 3 مختبرات طرفية',()=>Object.keys(P.labs).length>=3],
 ['labs','سيد الطرفية','أنهِ كل المختبرات',()=>LABS.every(x=>P.labs[x.id])],
@@ -1449,6 +1617,7 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
 <\/div>
  ${s.note?`<p class="note">${ti('info',20,2)} ${s.note}<\/p>`:''}
 `;
+ if(READ[id])h+=`<a class="readcard ${P.read[id]?'done':''}" href="#read-${id}">${ti('book',34,2)}<div><h2>${P.read[id]?'راجع الدرس':'ابدأ الدرس'}<\/h2><p>${READ[id].length} صفحات قصيرة تشرح الحلقة من الصفر بالأمثلة والرسوم.${P.read[id]?' قرأته ✓':` +${XP.read} نقطة.`}<\/p><\/div><span class="btn pri">${P.read[id]?'افتح':'ابدأ'}<\/span><\/a>`;
  if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.<\/p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}<\/span><div><h3>${r.t}<\/h3><p>${r.d}<\/p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}<\/a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته<\/span><\/label><span class="tag">${r.k}<\/span><\/div><\/div><\/li>`}).join('')}<\/ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}<\/h3><p>${esc(t.desc)}<\/p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}<\/li>`:`<li><code dir="ltr">${esc(c)}<\/code><button class="cp" data-cp="${esc(c)}">نسخ<\/button><\/li>`).join('')}<\/ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗<\/a><\/div>`).join('')}<\/div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}<\/dt><dd>${c[1]}<\/dd><\/div>`).join('')}<\/dl>`,false);
@@ -1555,6 +1724,15 @@ function play(){const lv=LEVELS.filter(l=>l.lessons.some(s=>s.labs));const ph=PH
  <h2 class="subh">مختبرات الطرفية<\/h2><p class="hint">كل مختبر قصة قصيرة تحلّها بكتابة الأوامر. يُفتح مع حلقته.<\/p>
  <ol class="lessons">${LABS.map(x=>{const op=labOpen(x),d=P.labs[x.id];return `<li><a href="#lab-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti('terminal',24,2.2):ti('padlock',20,2)}<\/span><div><h3>${x.title}<\/h3><p>${x.story}<\/p><div class="meta"><span>${x.steps.length} مهام<\/span><span>${LESSONS[x.lesson].title}<\/span>${d?'':`<span>+${XP.lab} نقطة<\/span>`}<\/div><\/div><\/a><\/li>`}).join('')}<\/ol><\/section>`}
 
+// ----- قارئ الدروس -----
+let RD=null;
+function readStart(id){const s=LESSONS[id];if(!s||!READ[id])return home();if(!lessonOpen(s)){toast('أكمل الحلقة السابقة أولاً');return home()}RD={id,i:0,ans:{}};return readView()}
+function readView(){const pg=READ[RD.id],n=pg.length,p=pg[RD.i],s=LESSONS[RD.id];const a=RD.ans[RD.i];
+ const chk=p.q?`<div class="qcheck"><b>${ti('bulb',20,2.2)} تحقق سريع<\/b><p>${p.q[0]}<\/p><div class="opts">${p.q[1].map((o,i)=>`<button class="opt ${a!=null?(i===p.q[2]?'ok':a===i?'bad':'dim'):''}" data-rq="${i}" ${a!=null?'disabled':''}>${o}<\/button>`).join('')}<\/div>${a!=null?`<p class="hint">${a===p.q[2]?'صحيح! ':'ليست هذه. '}${p.q[3]}<\/p>`:''}<\/div>`:'';
+ return `<section class="reader u-${s.level.id}"><div class="qbar"><a class="x" href="#lesson-${RD.id}" aria-label="خروج">✕<\/a>${bar(Math.round((RD.i+1)/n*100),'q')}<span class="qn">${RD.i+1}/${n}<\/span><\/div>
+ <small class="qt">${s.title}<\/small><h1>${p.h}<\/h1><div class="prose rd">${p.b}<\/div>${chk}
+ <div class="rnav">${RD.i>0?'<button class="btn" data-rp="-1">→ السابق<\/button>':'<span><\/span>'}${RD.i<n-1?`<button class="btn pri" data-rp="1" ${p.q&&a==null?'disabled title="أجب عن سؤال التحقق أولاً"':''}>التالي ←<\/button>`:`<button class="btn pri" data-rdone ${p.q&&a==null?'disabled':''}>أنهيت الدرس<\/button>`}<\/div><\/section>`}
+
 // ----- الطرفية -----
 let LB=null;
 const cmdNorm=v=>v.trim().replace(/\s+/g,' ');
@@ -1620,13 +1798,14 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
  else if(h==='play')html=play();
+ else if(h.startsWith('read-'))html=readStart(h.slice(5));
  else if(h.startsWith('lab-'))html=labStart(h);
  else if(h==='phish')html=phishStart();
  else if(h==='pass')html=passLab();
  else if(h==='gloss')html=gloss();
  else if(h==='me')html=profile();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
+ app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss)/.test(h)?'play':'home')));paintTop()}
 window.addEventListener('hashchange',route);
 
@@ -1639,6 +1818,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
+ if(t.dataset.rq!=null&&RD&&RD.ans[RD.i]==null){const p=READ[RD.id][RD.i];RD.ans[RD.i]=+t.dataset.rq;beep(+t.dataset.rq===p.q[2]?'ok':'bad');app.innerHTML=readView();return}
+ if(t.dataset.rp&&RD){RD.i=Math.max(0,Math.min(READ[RD.id].length-1,RD.i+ +t.dataset.rp));app.innerHTML=readView();window.scrollTo(0,0);return}
+ if(t.hasAttribute('data-rdone')&&RD){const id=RD.id;if(!P.read[id]){P.read[id]=1;addXP(XP.read);toast('+'+XP.read+' نقطة! الآن اختبر نفسك')}save();checkBadges();beep('win');location.hash='#lesson-'+id;setTimeout(()=>document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'}),250);return}
  if(t.hasAttribute('data-lhint')&&LB){labRun('hint');return}
  if(t.hasAttribute('data-labre')&&LB){app.innerHTML=labStart(LB.x.id);return}
  if(t.dataset.ph!=null&&PH&&PH.ans==null){const m=PHISH[PH.o[PH.i]];PH.ans=t.dataset.ph==='1';const ok=PH.ans===m.p;if(ok){PH.right++;const k='ph:'+PH.o[PH.i];if(!P.xpQ[k]){P.xpQ[k]=1;PH.gain+=XP.phish;addXP(XP.phish)}beep('ok')}else{beep('bad');vib(80)}save();checkBadges();app.innerHTML=phishView();return}

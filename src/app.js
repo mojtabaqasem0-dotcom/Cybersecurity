@@ -13,13 +13,13 @@ const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const QN=10,EN=20;const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i}))];
 const PASS=70;
-const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5};
+const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
 // ================= التخزين =================
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs','labs','read'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -68,6 +68,7 @@ const BADGES=[
 ['inter','مخترق أخلاقي','انجح في الاختبار الشامل للمتوسط',()=>(P.exam.intermediate||0)>=PASS],
 ['blue','المدافع','انجح في اختبار Blue Team',()=>(P.exam.blue||0)>=PASS],
 ['tools','صندوق العدة','انجح في اختبار مكتبة الأدوات',()=>(P.exam.tools||0)>=PASS],
+['read4','قارئ نهم','اقرأ 4 دروس كاملة',()=>Object.keys(P.read).length>=4],
 ['adv','المحترف','انجح في اختبار المستوى المتقدم',()=>(P.exam.advanced||0)>=PASS],
 ['lab3','يد الهاكر','أنهِ 3 مختبرات طرفية',()=>Object.keys(P.labs).length>=3],
 ['labs','سيد الطرفية','أنهِ كل المختبرات',()=>LABS.every(x=>P.labs[x.id])],
@@ -135,6 +136,7 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
 </div>
  ${s.note?`<p class="note">${ti('info',20,2)} ${s.note}</p>`:''}
 `;
+ if(READ[id])h+=`<a class="readcard ${P.read[id]?'done':''}" href="#read-${id}">${ti('book',34,2)}<div><h2>${P.read[id]?'راجع الدرس':'ابدأ الدرس'}</h2><p>${READ[id].length} صفحات قصيرة تشرح الحلقة من الصفر بالأمثلة والرسوم.${P.read[id]?' قرأته ✓':` +${XP.read} نقطة.`}</p></div><span class="btn pri">${P.read[id]?'افتح':'ابدأ'}</span></a>`;
  if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`,false);
@@ -241,6 +243,15 @@ function play(){const lv=LEVELS.filter(l=>l.lessons.some(s=>s.labs));const ph=PH
  <h2 class="subh">مختبرات الطرفية</h2><p class="hint">كل مختبر قصة قصيرة تحلّها بكتابة الأوامر. يُفتح مع حلقته.</p>
  <ol class="lessons">${LABS.map(x=>{const op=labOpen(x),d=P.labs[x.id];return `<li><a href="#lab-${x.id}" data-lock="${op?'':'1'}" class="lcard ${d?'done':op?'':'locked'}"><span class="num">${d?ti('check',24,3):op?ti('terminal',24,2.2):ti('padlock',20,2)}</span><div><h3>${x.title}</h3><p>${x.story}</p><div class="meta"><span>${x.steps.length} مهام</span><span>${LESSONS[x.lesson].title}</span>${d?'':`<span>+${XP.lab} نقطة</span>`}</div></div></a></li>`}).join('')}</ol></section>`}
 
+// ----- قارئ الدروس -----
+let RD=null;
+function readStart(id){const s=LESSONS[id];if(!s||!READ[id])return home();if(!lessonOpen(s)){toast('أكمل الحلقة السابقة أولاً');return home()}RD={id,i:0,ans:{}};return readView()}
+function readView(){const pg=READ[RD.id],n=pg.length,p=pg[RD.i],s=LESSONS[RD.id];const a=RD.ans[RD.i];
+ const chk=p.q?`<div class="qcheck"><b>${ti('bulb',20,2.2)} تحقق سريع</b><p>${p.q[0]}</p><div class="opts">${p.q[1].map((o,i)=>`<button class="opt ${a!=null?(i===p.q[2]?'ok':a===i?'bad':'dim'):''}" data-rq="${i}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="hint">${a===p.q[2]?'صحيح! ':'ليست هذه. '}${p.q[3]}</p>`:''}</div>`:'';
+ return `<section class="reader u-${s.level.id}"><div class="qbar"><a class="x" href="#lesson-${RD.id}" aria-label="خروج">✕</a>${bar(Math.round((RD.i+1)/n*100),'q')}<span class="qn">${RD.i+1}/${n}</span></div>
+ <small class="qt">${s.title}</small><h1>${p.h}</h1><div class="prose rd">${p.b}</div>${chk}
+ <div class="rnav">${RD.i>0?'<button class="btn" data-rp="-1">→ السابق</button>':'<span></span>'}${RD.i<n-1?`<button class="btn pri" data-rp="1" ${p.q&&a==null?'disabled title="أجب عن سؤال التحقق أولاً"':''}>التالي ←</button>`:`<button class="btn pri" data-rdone ${p.q&&a==null?'disabled':''}>أنهيت الدرس</button>`}</div></section>`}
+
 // ----- الطرفية -----
 let LB=null;
 const cmdNorm=v=>v.trim().replace(/\s+/g,' ');
@@ -306,13 +317,14 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
  else if(h==='play')html=play();
+ else if(h.startsWith('read-'))html=readStart(h.slice(5));
  else if(h.startsWith('lab-'))html=labStart(h);
  else if(h==='phish')html=phishStart();
  else if(h==='pass')html=passLab();
  else if(h==='gloss')html=gloss();
  else if(h==='me')html=profile();
  else html=home();
- app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
+ app.innerHTML=html;window.scrollTo(0,0);const inQ=/^(quiz|exam|place|wrong|srs|lab-|phish|read-)/.test(h)||!P.onboard;document.body.classList.toggle('focus',inQ);
  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===(h==='review'||h==='wrong'?'review':h==='me'?'me':/^(play|pass|gloss)/.test(h)?'play':'home')));paintTop()}
 window.addEventListener('hashchange',route);
 
@@ -325,6 +337,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
  if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
+ if(t.dataset.rq!=null&&RD&&RD.ans[RD.i]==null){const p=READ[RD.id][RD.i];RD.ans[RD.i]=+t.dataset.rq;beep(+t.dataset.rq===p.q[2]?'ok':'bad');app.innerHTML=readView();return}
+ if(t.dataset.rp&&RD){RD.i=Math.max(0,Math.min(READ[RD.id].length-1,RD.i+ +t.dataset.rp));app.innerHTML=readView();window.scrollTo(0,0);return}
+ if(t.hasAttribute('data-rdone')&&RD){const id=RD.id;if(!P.read[id]){P.read[id]=1;addXP(XP.read);toast('+'+XP.read+' نقطة! الآن اختبر نفسك')}save();checkBadges();beep('win');location.hash='#lesson-'+id;setTimeout(()=>document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'}),250);return}
  if(t.hasAttribute('data-lhint')&&LB){labRun('hint');return}
  if(t.hasAttribute('data-labre')&&LB){app.innerHTML=labStart(LB.x.id);return}
  if(t.dataset.ph!=null&&PH&&PH.ans==null){const m=PHISH[PH.o[PH.i]];PH.ans=t.dataset.ph==='1';const ok=PH.ans===m.p;if(ok){PH.right++;const k='ph:'+PH.o[PH.i];if(!P.xpQ[k]){P.xpQ[k]=1;PH.gain+=XP.phish;addXP(XP.phish)}beep('ok')}else{beep('bad');vib(80)}save();checkBadges();app.innerHTML=phishView();return}
