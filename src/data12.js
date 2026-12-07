@@ -49,7 +49,7 @@ const figs=(...a)=>`<div class="figs">${a.map(x=>fig(x[0],x[1])).join('')}</div>
 const flow=(a,hot)=>`<div class="flow">${a.map((x,i)=>`<span class="${i===hot?'hot':''}">${x}</span>`).join('<i>←</i>')}</div>`;
 const steps=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const cycle=a=>`<div class="cycle">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
-const cmp=(h,rows)=>`<table class="cmp"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const cmp=(h,rows)=>`<table class="cmp"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${/^[\x20-\x7E]+$/.test(c)&&c[0]!=="<"?`<span dir="ltr">${c}</span>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const pyr=(a,cols)=>`<div class="pyr">${a.map((x,i)=>`<div style="width:${35+i*(65/(a.length-1||1))}%;background:${cols[i%cols.length]}">${x}</div>`).join('')}</div>`;
 const warn=x=>`<div class="warnbox">⚠️ ${x}</div>`,tip=x=>`<div class="tipbx">💡 ${x}</div>`,note=x=>`<div class="note">${x}</div>`;
 const dg=(svg,cap)=>`<div class="dg">${svg}${cap?`<div class="cap">${cap}</div>`:''}</div>`;

