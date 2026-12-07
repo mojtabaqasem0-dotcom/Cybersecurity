@@ -23,7 +23,7 @@ function glOpen(o){try{const s=glLesson(o.lesson);if(typeof lessonOpen==='functi
 function glVideos(e){const out=[];const ks=glKeys(e).filter(k=>/[A-Za-z]/.test(k)&&k.length>2).map(k=>k.toLowerCase());if(!ks.length||typeof YTT==='undefined')return out;
  for(const l in YTT)for(const v in YTT[l]){const t=YTT[l][v];const T=t.toLowerCase();if(ks.some(k=>{const i=T.indexOf(k);return i>=0&&!/[a-z0-9]/.test(T[i-1]||' ')&&!/[a-z0-9]/.test(T[i+k.length]||' ')}))out.push({l,v,t})}
  return out.slice(0,8)}
-function glListen(t){try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){const a=new Audio('tts/'+ttsId(t)+'.mp3?g=3');a.play();return}}catch(e){}
+function glListen(t){try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){const a=new Audio('tts/'+ttsId(t)+'.mp3?g=5');a.play();return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar';speechSynthesis.speak(u)}catch(e){}}
 function glCard(e){return `<a class="glc" href="#t-${e.id}"><b dir="ltr">${e.t}</b>${e.ar?`<span>${e.ar}</span>`:''}<small>${e.d}</small></a>`}
 function glossPage(q,cat){const all=glxAll(),C=glCats();cat=cat||sessionStorage.getItem('glcat')||'';q=q||'';
