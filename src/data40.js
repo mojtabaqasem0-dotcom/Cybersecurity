@@ -28,9 +28,11 @@ stop:c=>`<path d="M-8 -19h16l11 11v16l-11 11h-16l-11-11v-16z" fill="${c}"/><rect
 hourglass:c=>`<path d="M-11 -17h22l-11 17zM-11 17h22l-11-17z" fill="${c}"/>`,
 bug:c=>`<ellipse rx="10" ry="14" fill="${c}"/><path d="M-10 -6h-8M10 -6h8M-10 4h-8M10 4h8M-4 -14l-4-6M4 -14l4-6" stroke="${c}" stroke-width="3"/>`,
 wave:c=>`<path d="M-20 0q5-12 10 0t10 0 10 0 10 0" stroke="${c}" stroke-width="4" fill="none"/>`};
+// نص يصغر تلقائياً حتى لا يخرج عن عرض البطاقة
+const ATF=(x,y,s,c,mw)=>{const f=Math.max(8.5,Math.min(12.5,mw/(String(s).length*.56)));return `<text x="${x}" y="${y}" text-anchor="middle" class="lb2" style="fill:${c};font-size:${f.toFixed(1)}px">${s}</text>`};
 // بطاقات تظهر واحدة مع كل جملة: [عنوان, سطر, لون, أيقونة]
 const ACARDS=(it,o)=>{o=o||{};const n=it.length;const pos=n<=2?it.map((_,i)=>[i?20:190,40,150,140]):n<=4?it.map((_,i)=>[i%2?20:190,i<2?14:124,150,100]):n===5?it.map((_,i)=>i<3?[248-i*114,14,104,100]:[190-(i-3)*114,124,104,100]):it.map((_,i)=>[248-(i%3)*114,i<3?14:124,104,100]);
-return `<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}${it.map((r,i)=>{const [x,y,w,h]=pos[i];const lv=o.all?'':` on${i}`;return `<g class="hl${i}${lv}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#1d2b2a" stroke="${r[2]}" stroke-width="2.5"/><g transform="translate(${x+w/2} ${y+(h>110?50:34)}) scale(${h>110?1.3:1})">${ICO[r[3]](r[2])}</g>${AG.t(x+w/2,y+h-(r[1]?30:16),r[0],'#fff','lb2')}${r[1]?AG.t(x+w/2,y+h-12,r[1],r[2],'lb2'):''}</g>`}).join('')}</svg>`};
+return `<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}${it.map((r,i)=>{const [x,y,w,h]=pos[i];const lv=o.all?'':` on${i}`;return `<g class="hl${i}${lv}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#1d2b2a" stroke="${r[2]}" stroke-width="2.5"/><g transform="translate(${x+w/2} ${y+(h>110?50:34)}) scale(${h>110?1.3:1})">${ICO[r[3]](r[2])}</g>${ATF(x+w/2,y+h-(r[1]?30:16),r[0],'#fff',w-10)}${r[1]?ATF(x+w/2,y+h-12,r[1],r[2],w-10):''}</g>`}).join('')}</svg>`};
 // ---------- الأدوار ----------
 ANIM.team=`<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}
 <g class="hl0"><rect x="20" y="20" width="320" height="200" rx="10" fill="#2e7d32"/><rect x="20" y="20" width="320" height="200" rx="10" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M180 20v200" stroke="#fff" opacity=".7" stroke-width="2"/><circle cx="180" cy="120" r="28" fill="none" stroke="#fff" opacity=".7" stroke-width="2"/>
