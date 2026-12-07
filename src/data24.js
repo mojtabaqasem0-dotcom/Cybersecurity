@@ -5,11 +5,11 @@ function plOf(l){for(const k in YTV)if(YTV[k].l===l)return YTV[k];return null}
 function plCount(u){const m=/[?&]list=([\w-]+)/.exec(u||'');const p=m&&plOf(m[1]);return p?p.v.length:0}
 function plSeen(){try{return JSON.parse(localStorage.getItem('plseen')||'{}')}catch(e){return {}}}
 function plView(l,title){const p=plOf(l),seen=plSeen(),T=YTT[l]||{};const full=`https://www.youtube.com/playlist?list=${l}`;
- if(!p)return `<section class="band"><a class="back" href="javascript:history.back()">→ رجوع</a><h1>${title||'قائمة التشغيل'}</h1><p class="lead">افتح القائمة كاملة على يوتيوب لترى كل الحلقات بالترتيب.</p><a class="btn yt big" href="${full}" target="_blank" rel="noopener">▶ افتح كل الحلقات على يوتيوب</a></section>`;
+ if(!p)return `<section class="band"><a class="back" href="javascript:history.back()">${ti('arrowR',16)} رجوع</a><h1>${title||'قائمة التشغيل'}</h1><p class="lead">افتح القائمة كاملة على يوتيوب لترى كل الحلقات بالترتيب.</p><a class="btn yt big" href="${full}" target="_blank" rel="noopener">${ti('playf',16)} افتح كل الحلقات على يوتيوب</a></section>`;
  const n=p.v.filter(id=>seen[id]).length;
- return `<section class="band"><a class="back" href="javascript:history.back()">→ رجوع</a><h1>${title||'قائمة التشغيل'}</h1><p class="lead">${p.v.length} حلقة بالترتيب. اضغط أي حلقة لتشاهدها، وسنعلّمها لك كمُشاهَدة. شاهدت ${n} من ${p.v.length}.</p>
+ return `<section class="band"><a class="back" href="javascript:history.back()">${ti('arrowR',16)} رجوع</a><h1>${title||'قائمة التشغيل'}</h1><p class="lead">${p.v.length} حلقة بالترتيب. اضغط أي حلقة لتشاهدها، وسنعلّمها لك كمُشاهَدة. شاهدت ${n} من ${p.v.length}.</p>
  <div class="plbar"><i style="width:${Math.round(n/p.v.length*100)}%"></i></div>
- <a class="btn yt" href="${full}" target="_blank" rel="noopener">▶ افتح القائمة كاملة على يوتيوب</a>
+ <a class="btn yt" href="${full}" target="_blank" rel="noopener">${ti('playf',16)} افتح القائمة كاملة على يوتيوب</a>
  <ol class="pl">${p.v.map((id,i)=>`<li class="${seen[id]?'seen':''}"><a href="https://www.youtube.com/watch?v=${id}&list=${l}&index=${i+1}" target="_blank" rel="noopener" data-plv="${id}"><span class="pn">${seen[id]?'✓':i+1}</span><span class="pt" dir="auto">${T[id]||'الحلقة '+(i+1)}</span><span class="pp">▶</span></a></li>`).join('')}</ol></section>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-plv]');if(!a)return;const s=plSeen();s[a.dataset.plv]=1;localStorage.setItem('plseen',JSON.stringify(s));const li=a.closest('li');li.classList.add('seen');li.querySelector('.pn').textContent='✓'});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-plt]');if(a)sessionStorage.setItem('plt',a.dataset.plt)},true);

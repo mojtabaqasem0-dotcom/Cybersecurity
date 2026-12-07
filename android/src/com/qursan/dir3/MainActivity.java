@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
             m.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, id == null ? "x" : id);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, m);
         }
+        @JavascriptInterface public String appVersion() { return "2.5"; }
         @JavascriptInterface public void stopSpeak() { if (tts != null) tts.stop(); }
         @JavascriptInterface public void goLive() {
             prefs.edit().putBoolean("migrated", true).apply();
