@@ -25,7 +25,7 @@ ${AS('.an-speed3 .car{transform-box:fill-box}.an-speed3.st0 .c0{animation:sp0 6s
 <g class="hl0"><rect x="0" y="22" width="360" height="56" fill="#33403f"/><path d="M0 50h360" stroke="#ffd166" stroke-dasharray="14 12" stroke-width="2"/>
 ${[0,1,2,3].map(i=>`<rect x="${70+i*62}" y="32" width="40" height="18" rx="5" fill="#8a9496"/>`).join('')}<g class="car c0"><rect x="300" y="54" width="44" height="18" rx="5" fill="#e5485d"/></g>${AG.t(40,72,'HDD','#fff','lb2')}</g>
 <g class="hl1"><rect x="0" y="94" width="360" height="56" fill="#3b4a49"/><path d="M0 122h360" stroke="#fff" stroke-dasharray="20 14" stroke-width="2"/><g class="car c1"><rect x="310" y="126" width="44" height="18" rx="5" fill="#17b890"/></g>${AG.t(40,116,'SSD','#fff','lb2')}</g>
-<g class="hl2"><rect x="0" y="166" width="360" height="62" fill="#1f5f8b"/><g class="car c2"><path d="M330 196l-34 -6-10-16h-8l6 18-20 2-8-8h-6l4 12-4 12h6l8-8 20 2-6 18h8l10-16 34-6z" fill="#fff"/></g>${AG.t(40,190,'NVMe','#fff','lb2')}</g>
+<g class="hl2"><rect x="0" y="166" width="360" height="62" fill="#1f5f8b"/><g class="car c2"><path transform="translate(610 0) scale(-1 1)" d="M330 196l-34 -6-10-16h-8l6 18-20 2-8-8h-6l4 12-4 12h6l8-8 20 2-6 18h8l10-16 34-6z" fill="#fff"/></g>${AG.t(40,190,'NVMe','#fff','lb2')}</g>
 </svg>`;
 // 4) تقسيم الأرض ثم القرص
 ANIM.parts=`<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}

@@ -471,6 +471,12 @@ ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:
 /* 2.5.1: إصلاحات الفحص البصري */
 .tvon #toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));white-space:nowrap}
 .tv.ended .tvsub,.tv.ended .tvnote{display:none}
+@media not ((orientation:landscape) and (max-height:600px)){.tvstage{flex:1 1 auto;align-items:flex-end;padding-bottom:64px}.tvsc{height:auto;justify-content:flex-end}.tvsub{flex:1 1 0;max-height:none;align-items:flex-start;padding-top:4px}.tv.ended .tvstage{flex:1 1 0;align-items:flex-start;padding-bottom:10px}}
+@media (orientation:landscape) and (max-height:600px){.tv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:16px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.tvtop{grid-column:1/-1}.tvstage{grid-column:1;grid-row:2/5;padding:6px 0;min-height:0}.tvsub{grid-column:2;grid-row:2;align-items:center;max-height:none;min-height:0}.tvsub p{font-size:20px}.tvctl{grid-column:2;grid-row:3;gap:10px;padding-bottom:4px}.tvnote{grid-column:2;grid-row:4}
+.tvsc{gap:6px}.tvsc h3{font-size:19px}.tvsc .ansvg{max-width:none;width:100%;height:100%}
+.tv.ended .tvstage{grid-column:1/-1;grid-row:2}.tv.ended .tvctl{grid-column:1/-1;grid-row:3}}
+
 .tv.ended .tvstage{align-items:flex-start;overflow:auto}
 .tv.ended .tvcard.end{max-height:none;overflow:visible}
 .tv.ended .tvcard>span{margin:4px 0}

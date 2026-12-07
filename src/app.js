@@ -18,7 +18,7 @@ const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]
   const o2=d.map(x=>x[0]);const p2=(i*3+1)%4;o2.splice(p2,0,c[0]);s.gq.push([`أي مصطلح يعني: «${c[1]}»؟`,o2,p2,`${c[0]}: ${c[1]}`])})}))}
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const MODMAP={};if(typeof MODS!=='undefined')for(const id in MODS){const s=LESSONS[id];if(s){s.mods=MODS[id];s.mods.forEach((m,i)=>{m.key=id+'~'+m.id;m.n=i;m.lesson=s;m.bank=m.bank||[];MODMAP[m.key]=m})}}
-const QN=10,EN=20,MQN=12;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean),...pqMod(m.key)].filter(x=>qOkMod(m.key,x.q));const pool=s=>[...[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...pqMod('read~'+s.id)].filter(x=>qOkLesson(s.id,x.q)),...(s.mods||[]).flatMap(modQs)];
+const QN=10,EN=20,MQN=12;const modQs=m=>qModPool(m);const pool=s=>[...[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...pqMod('read~'+s.id)].filter(x=>qOkLesson(s.id,x.q)),...(s.mods||[]).flatMap(modQs)];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
@@ -443,7 +443,7 @@ window.addEventListener('hashchange',route);
 // ----- نطق المصطلحات -----
 let lastSay={t:'',at:0};
 function say(t){const slow=lastSay.t===t&&Date.now()-lastSay.at<5000;lastSay={t,at:slow?0:Date.now()};const r=slow?.6:.95;
- try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=5';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
+ try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=6';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
  try{if(NB&&NB.speak){if(NB.canSpeak&&!NB.canSpeak()){toast('فعّل محرك تحويل النص إلى كلام (Google) في إعدادات الهاتف');return}NB.speak(t,r);return}}catch(e){}
  if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}return}
  toast(NB?'حدّث تطبيق درع من رابط التحميل لتسمع النطق':'النطق غير مدعوم في هذا المتصفح')}

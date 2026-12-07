@@ -5,7 +5,7 @@ import struct, sys, os, zipfile, hashlib, io, datetime
 
 PKG = 'com.qursan.dir3'
 LABEL = 'درع'
-VERSION_CODE, VERSION_NAME = 14, "2.5"
+VERSION_CODE, VERSION_NAME = 15, "3.8"
 MIN_SDK, TARGET_SDK = 24, 34
 ICON_ID = 0x7f010000
 ANDROID_NS = 'http://schemas.android.com/apk/res/android'

@@ -5,9 +5,9 @@
 - صوت رجل واحد فقط في كل التطبيق."""
 import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
-GEN='5'  # غيّره لإعادة توليد كل الملفات
+GEN='6'  # غيّره لإعادة توليد كل الملفات
 AR_V='ar-SA-HamedNeural'; EN_V='en-US-AndrewNeural'; AR_RATE='+4%'; EN_RATE='+0%'
-LIVELY=os.environ.get('TTS_LIVELY','0')=='1'  # تنويع النبرة جملةً جملة
+LIVELY=os.environ.get('TTS_LIVELY','1')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'docs','tts');os.makedirs(OUT,exist_ok=True)
@@ -23,7 +23,7 @@ WORDS={k.lower():v for k,v in {
  'txt':'text','jpg':'jay peg','etc':'ee tee see','GNU':'guh new','Pi':'pie','DDoS':'dee doss','db8':'dee bee eight','apache2':'apache two','python3':'python three','www':'double you double you double you',
  'sudoers':'sue doers','visudo':'vee sue doo','zsh':'zee shell','pacman':'pac man','dnf':'dee en eff','Jupyter':'jupiter','gobuster':'go buster','Burp':'burp','proto':'proto','neigh':'neighbor',
  'RAM':'ram','ROM':'rom','LAN':'lan','WAN':'wan','VLAN':'vee lan','VLANs':'vee lans','NAT':'nat','SIEM':'seem','SOC':'sock',
- 'OWASP':'oh wasp','GUI':'gooey','JSON':'jay son','BIOS':'bye oss','SaaS':'sass','PaaS':'pass','IaaS':'eye as','DOM':'dom',
+ 'OWASP':'oh wasp','GUI':'gooey','JSON':'jay son','BIOS':'Bios','SaaS':'sass','PaaS':'pass','IaaS':'eye as','DOM':'dom',
  'CIDR':'cider','RAID':'raid','ASCII':'ask ee','MySQL':'my ess cue el','sudo':'sue doo','visudo':'vee sue doo','nmap':'en map',
  'chmod':'change mod','systemctl':'system control','journalctl':'journal control','ifconfig':'eye eff config','nslookup':'en ess lookup',
  'wget':'double you get','gzip':'gee zip','gunzip':'gun zip','umask':'you mask','passwd':'password','tmp':'temp','usr':'user',
@@ -74,9 +74,9 @@ def prosody(sent,idx):
     """نبرة الجملة: السؤال أعلى، والتعجب والتنبيه أقوى، والجمل العادية تتناوب قليلاً حتى لا يبدو الكلام آلياً."""
     if not LIVELY:return dict(rate=AR_RATE,pitch='+0Hz',volume='+0%')
     s=sent.strip()
-    if s.endswith(('؟','?')):return dict(rate='+0%',pitch='+2Hz',volume='+4%')
-    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل)',s):return dict(rate='-2%',pitch='+1Hz',volume='+8%')
-    return dict(rate=['+6%','+2%','+9%'][idx%3],pitch='+0Hz',volume='+0%')
+    if s.endswith(('؟','?')):return dict(rate='+1%',pitch='+2Hz',volume='+6%')
+    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل|إذن|لكن|والأخطر|والأهم)',s):return dict(rate='-2%',pitch='+1Hz',volume='+10%')
+    return dict(rate=['+6%','+1%','+10%','+4%'][idx%4],pitch='+0Hz',volume=['+0%','+4%','+0%','+2%'][idx%4])
 async def edge(text,voice,rate,pitch='+0Hz',volume='+0%'):
     for t in range(5):
         try:
@@ -105,6 +105,9 @@ def split(text):
     for si,sent in enumerate([x for x in re.split(r'(?<=[.!؟?])\s+',text) if x.strip()]):
         for lang,t in split1(sent):out.append((lang,t,prosody(sent,si)))
     return out
+AR_FIX={'كرت':'كَرْت','بيت':'بَيْت','بيتك':'بَيْتِك','بيتي':'بَيْتِي','بيتها':'بَيْتِها','بيتنا':'بَيْتِنا','بيتكم':'بَيْتِكُم','البيت':'البَيْت'}
+AR_RX=re.compile(r'(?<![\u0621-\u064A])([وبفلك]?)('+'|'.join(sorted(AR_FIX,key=len,reverse=True))+r')(?![\u0621-\u064A])')
+def arfix(t):return AR_RX.sub(lambda m:m.group(1)+AR_FIX[m.group(2)],t)
 def split1(text):
     parts=[];pos=0
     for m in LAT.finditer(text):
@@ -114,7 +117,7 @@ def split1(text):
     out=[]
     for lang,t in parts:
         t=t.strip(' ،,:()')
-        if re.search(r'\w',t):out.append((lang,say_en(t) if lang=='en' else t))
+        if re.search(r'\w',t):out.append((lang,say_en(t) if lang=='en' else arfix(t)))
     return out
 GAP=np.zeros(int(.08*SR),dtype=np.float32)
 def save(dst,chunks):

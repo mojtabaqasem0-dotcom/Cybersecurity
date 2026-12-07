@@ -124,6 +124,20 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        // عند الخروج من التطبيق دون إغلاقه: أوقف الشرح والصوت
+        if (tts != null) tts.stop();
+        if (web != null) { web.loadUrl("javascript:window.__appPause&&window.__appPause()"); web.onPause(); }
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
+    }
+
+    @Override
     protected void onDestroy() {
         if (tts != null) tts.shutdown();
         super.onDestroy();
