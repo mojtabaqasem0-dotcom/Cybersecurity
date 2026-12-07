@@ -6,7 +6,7 @@ const tvNat=()=>window.Dir3Native;
 const TVT={};
 function tvHas(k,i){return !!(SHOWS[k]&&SHOWS[k][i])}
 // تنظيف النص: مسافة بين العربي واللاتيني، وحذف المسافات الزائدة
-function tvFix(t){return (t||'').replace(/🔊/g,'').replace(/ /g,' ').replace(/([؀-ۿ])([A-Za-z0-9])/g,'$1 $2').replace(/([A-Za-z0-9)])([؀-ۿ])/g,'$1 $2').replace(/\s+([.،:؛!؟,])/g,'$1').replace(/([.،:؛!؟])(?=[^\s.،:؛!؟)\d])/g,'$1 ').replace(/\s+/g,' ').trim()}
+function tvFix(t){return (t||'').replace(/🔊/g,'').replace(/\s*المصدر: ويكيميديا كومنز\.?/g,'').replace(/ /g,' ').replace(/([؀-ۿ])([A-Za-z0-9])/g,'$1 $2').replace(/([A-Za-z0-9)])([؀-ۿ])/g,'$1 $2').replace(/\s+([.،:؛!؟,])/g,'$1').replace(/([.،:؛!؟])(?=[^\s.،:؛!؟)\d])/g,'$1 ').replace(/\s+/g,' ').trim()}
 // استخراج نص عنصر بدون التصاق الكلمات: الجداول تُقرأ «العمود الأول: الباقي»، والعناصر الكتلية تُفصل بمسافة
 const TVINL=/^(B|STRONG|EM|I|SPAN|A|CODE|SMALL|KBD|SUB|SUP|MARK|ABBR|U|S|Q)$/;
 function tvTx(el){if(el.nodeType===3)return el.textContent;if(el.nodeType!==1)return '';const t=el.tagName.toUpperCase();if(/^(SCRIPT|STYLE|BUTTON|SVG)$/.test(t))return '';
@@ -43,7 +43,7 @@ const TTSHAS=typeof TTSSET!=='undefined'?new Set(TTSSET):new Set();let TVAU=null
 function tvSpeak(x,done){tvStopVoice();const id='u'+(++TVN);TV.uid=id;const fin=()=>{if(TV&&TV.uid===id){TV.uid=null;clearTimeout(TV.safe);done()}};
  TV.safe=setTimeout(fin,tvEst(x)*2.2+4000);
  const m=TV.muted?'text':tvMode();
- if(!TV.muted&&TTSHAS.has(ttsId(x))){try{TVAU=TVAU||new Audio();TVAU.onended=fin;TVAU.onerror=()=>{TV.tm=setTimeout(fin,tvEst(x))};TVAU.src='tts/'+ttsId(x)+'.mp3';TVAU.playbackRate=TV.rate;const pr=TVAU.play();if(pr&&pr.catch)pr.catch(()=>{TV.tm=setTimeout(fin,tvEst(x))});return}catch(e){}}
+ if(!TV.muted&&TTSHAS.has(ttsId(x))){try{TVAU=TVAU||new Audio();TVAU.onended=fin;TVAU.onerror=()=>{TV.tm=setTimeout(fin,tvEst(x))};TVAU.src='tts/'+ttsId(x)+'.mp3?g=3';TVAU.playbackRate=TV.rate;const pr=TVAU.play();if(pr&&pr.catch)pr.catch(()=>{TV.tm=setTimeout(fin,tvEst(x))});return}catch(e){}}
  if(m==='native'){window.__ttsDone=d=>{if(d===id)fin()};try{tvNat().speakAr(x,TV.rate,id);return}catch(e){}}
  if(m==='web'){const u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';u.voice=tvArVoice();u.rate=TV.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
  TV.tm=setTimeout(fin,tvEst(x))}
