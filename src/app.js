@@ -15,14 +15,15 @@ const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
 
 // ================= التخزين =================
 const KEY='qursan_progress_v1';let P;
-function load(){try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges'])P[k]=P[k]||{};P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+const NB=window.Dir3Native||null;
+function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
 // ================= التاريخ والسلسلة =================
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function addXP(n){P.xp+=n;const k=dkey();P.days[k]=(P.days[k]||0)+n;save();checkBadges();paintTop()}
+function addXP(n){P.xp=Math.max(0,P.xp+n);const k=dkey();P.days[k]=Math.max(0,(P.days[k]||0)+n);save();checkBadges();paintTop()}
 function streak(){let s=0;const d=new Date();if(!P.days[dkey(d)])d.setDate(d.getDate()-1);while(P.days[dkey(d)]){s++;d.setDate(d.getDate()-1)}return s}
 const todayXP=()=>P.days[dkey()]||0;
 const rank=x=>x>=3000?['أسطورة السايبر',6]:x>=1500?['خبير',5]:x>=800?['محترف',4]:x>=400?['مخترق أخلاقي',3]:x>=150?['متدرب',2]:['مبتدئ فضولي',1];
@@ -97,7 +98,7 @@ function placementResult(){const b=Q.qs.filter((x,i)=>x.tag==='b'&&Q.marks[i]).l
  let lv,msg;if(b>=5&&i2>=4){lv='blue';msg='مستواك متقدم! فتحت لك كل المستويات. أنصحك بمراجعة سريعة ثم الانطلاق إلى Blue Team.';P.skip.beginner=1;P.skip.intermediate=1;P.skip['intermediate+']=1}
  else if(b>=4){lv='intermediate';msg='أساسك جيد! فتحت لك المستوى المتوسط، وحلقات المبتدئ مفتوحة أيضاً للمراجعة.';P.skip.beginner=1;P.skip['beginner+']=1}
  else{lv='beginner';msg='ممتاز أنك بدأت! سنبني الأساس معاً من المستوى المبتدئ خطوة بخطوة.'}
- P.placed=lv;P.onboard=1;save();checkBadges();addXP(20);beep('win');confetti();
+ P.placed=lv;P.onboard=1;save();checkBadges();if(!P.bonus.place){P.bonus.place=1;addXP(20)}beep('win');confetti();
  return `<section class="onb">${mascot('happy',130)}<h1>النتيجة: ${LEVELS.find(l=>l.id===lv).title}</h1><p class="lead">أجبت ${b}/6 في أسئلة المبتدئ و${i2}/6 في أسئلة المتوسط.<br>${msg}</p><a class="btn pri big" href="#level-${lv}">ابدأ الآن</a></section>`}
 
 // ================= الرئيسية: خريطة المسار =================
@@ -159,7 +160,7 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
  const out=Q.max&&Q.hearts<=0;const p=Math.round(Q.right/n*100);const pass=!out&&p>=PASS;let bonus=0;
  if(Q.kind==='quiz'){const was=lessonDone(LESSONS[Q.id]);P.quiz[Q.id]=Math.max(P.quiz[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.quizPass}
  if(Q.kind==='exam'){const was=(P.exam[Q.id]||0)>=PASS;P.exam[Q.id]=Math.max(P.exam[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.exam}
- if(pass&&p===100)bonus+=XP.perfect;
+ if(pass&&p===100&&!P.bonus['100:'+Q.kind+Q.id]){P.bonus['100:'+Q.kind+Q.id]=1;bonus+=XP.perfect}
  P.hist.unshift({t:Q.title,p:out?0:p,d:dkey()});P.hist=P.hist.slice(0,30);save();if(bonus)addXP(bonus);checkBadges();
  if(pass){beep('win');if(Q.kind==='exam'||p===100)confetti();vib(40)}else beep('bad');
  let next='';if(pass&&Q.kind==='quiz'){const s=LESSONS[Q.id];const l=s.level;const nx=l.lessons[l.lessons.indexOf(s)+1];next=nx?`<a class="btn pri big" href="#lesson-${nx.id}">الحلقة التالية</a>`:`<a class="btn pri big" href="#exam-${l.id}">الاختبار الشامل</a>`}
@@ -168,7 +169,7 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
  const nb=newBadges.splice(0);
  return `<section class="onb result">${mascot(pass||Q.kind==='wrong'?'happy':'sad',130)}<h1>${out?'نفدت القلوب!':pass?(p===100?'علامة كاملة!':'نجحت!'):Q.kind==='wrong'?'انتهت المراجعة':'قريب جداً!'}</h1>
  <div class="rstats"><div class="rs y"><small>نقاط</small><b dir="ltr">+${Q.gain+bonus}</b></div><div class="rs g"><small>الدقة</small><b>${p}%</b></div><div class="rs o"><small>أطول سلسلة</small><b>${Q.best}</b></div></div>
- <p class="lead">${out?'لا بأس، الأخطاء جزء من التعلم. راجع الملخص والمفاهيم ثم حاول مجدداً.':pass?'أكملت هذا الجزء بنجاح وتقدمك محفوظ.':Q.kind==='wrong'?'الأسئلة التي أجبتها صح حُذفت من قائمة أخطائك.':`تحتاج ${PASS}% للنجاح. الأسئلة تتبدل في كل محاولة.`}</p>
+ <p class="lead">${Q.gain+bonus===0&&Q.kind!=='wrong'&&!out?'تحصل على النقاط أول مرة تجيب فيها على كل سؤال صح، والإعادة للتدريب فقط. ':''}${out?'لا بأس، الأخطاء جزء من التعلم. راجع الملخص والمفاهيم ثم حاول مجدداً.':pass?'أكملت هذا الجزء بنجاح وتقدمك محفوظ.':Q.kind==='wrong'?'الأسئلة التي أجبتها صح حُذفت من قائمة أخطائك.':`تحتاج ${PASS}% للنجاح. الأسئلة تتبدل في كل محاولة.`}</p>
  ${nb.length?`<div class="newb">${nb.map(b=>`<div class="badge on">${ICON.star}<b>${b[1]}</b><small>شارة جديدة!</small></div>`).join('')}</div>`:''}
  <div class="row center">${next}<a class="btn" href="#${Q.kind==='wrong'?'wrong':Q.kind+'-'+Q.id}" data-retry>أعد المحاولة</a></div></section>`}
 
@@ -193,9 +194,9 @@ function profile(){const r=rank(P.xp);const days=[...Array(7)].map((_,i)=>{const
 function settings(){return `<h2>الإعدادات</h2><div class="card"><h3>الهدف اليومي</h3><div class="seg">${[20,30,50,80].map(g=>`<button data-setgoal="${g}" class="${P.goal===g?'on':''}">${g}</button>`).join('')}</div>
  <h3>الأصوات</h3><div class="seg"><button data-snd="1" class="${P.sound?'on':''}">تشغيل</button><button data-snd="0" class="${P.sound?'':'on'}">إيقاف</button></div>
  <h3>اختبار تحديد المستوى</h3><p>أعد الاختبار إذا تطور مستواك.</p><a class="btn" href="#place">ابدأ الاختبار</a></div>
- <div class="card"><h3>انقل تقدمك إلى جهاز آخر</h3><p>انسخ الرمز والصقه في التطبيق على جهازك الآخر.</p><textarea id="bk" rows="3" dir="ltr" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(P))))}</textarea><div class="row"><button class="btn pri" data-copybk>نسخ الرمز</button></div>
- <textarea id="imp" rows="3" dir="ltr" placeholder="الصق رمز التقدم هنا"></textarea><div class="row"><button class="btn" data-imp>استيراد</button></div></div>
- <div class="card"><h3>تثبيت التطبيق</h3><ul class="tips"><li><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> ثبّت ملف APK، أو من Chrome: القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».</li></ul>${!location.hostname.endsWith('github.io')?'':'<a class="btn pri" href="Dir3-Cyber.apk" target="_blank" rel="noopener">تحميل تطبيق الأندرويد APK</a>'}<ul class="tips" hidden><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان.</li></ul></div>
+ <div class="card"><h3>انقل تقدمك إلى جهاز آخر</h3><p>انسخ الرمز والصقه في التطبيق على جهازك الآخر.</p><textarea id="bk" dir="ltr" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(P))))}</textarea><div class="row"><button class="btn pri" data-copybk>نسخ الرمز</button></div>
+ <textarea id="imp" dir="ltr" data-grow placeholder="الصق رمز التقدم هنا"></textarea><div class="row"><button class="btn" data-imp>استيراد</button></div></div>
+ <div class="card"><h3>تثبيت التطبيق</h3><ul class="tips"><li><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> ثبّت ملف APK، أو من Chrome: القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».</li></ul>${NB||!location.hostname.endsWith('github.io')?'':'<a class="btn pri" href="Dir3-Cyber.apk" target="_blank" rel="noopener">تحميل تطبيق الأندرويد APK</a>'}<ul class="tips" hidden><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان.</li></ul></div>
  <div class="card"><h3>مسح التقدم</h3><button class="btn red" data-reset>مسح كل التقدم</button></div>`}
 
 // ================= التوجيه =================
@@ -221,7 +222,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.goal){P.goal=+t.dataset.goal;save();app.innerHTML=welcome('goal');return}
  if(t.dataset.go){e.preventDefault();document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;Q.ans=i;const x=Q.qs[Q.i];Q.marks[Q.i]=x.opts[i].ok;
-  if(x.opts[i].ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(Q.kind!=='place'){let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(Q.kind!=='place')delete P.wrong[x.key];beep('ok')}
+  if(x.opts[i].ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(Q.kind!=='place'&&!P.xpQ[x.key]){P.xpQ[x.key]=1;let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(Q.kind!=='place')delete P.wrong[x.key];beep('ok')}
   else{Q.combo=0;if(Q.max)Q.hearts--;if(Q.kind!=='place')P.wrong[x.key]=1;beep('bad');vib(80)}
   save();app.innerHTML=quizView();return}
  if(t.hasAttribute('data-next')){Q.i++;Q.ans=null;const end=Q.i>=Q.qs.length||(Q.max&&Q.hearts<=0);app.innerHTML=end?finish():quizView();window.scrollTo(0,0);return}
@@ -234,10 +235,14 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.setgoal){P.goal=+t.dataset.setgoal;save();app.innerHTML=profile();paintTop();return}
  if(t.dataset.snd){P.sound=+t.dataset.snd;save();app.innerHTML=profile();return}
  if(t.hasAttribute('data-copybk')){const v=$('#bk').value;navigator.clipboard?.writeText(v).then(()=>toast('تم نسخ الرمز'),()=>{$('#bk').select();toast('حدد الرمز وانسخه يدوياً')});return}
- if(t.hasAttribute('data-imp')){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!o||typeof o!=='object')throw 0;localStorage.setItem(KEY,JSON.stringify(o));load();toast('تم استيراد تقدمك');location.hash='#home';route()}catch(_){toast('الرمز غير صحيح')}return}
- if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
+ if(t.hasAttribute('data-imp')){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!o||typeof o!=='object')throw 0;localStorage.setItem(KEY,JSON.stringify(o));try{NB&&NB.set(JSON.stringify(o))}catch(_){}load();toast('تم استيراد تقدمك');location.hash='#home';route()}catch(_){toast('الرمز غير صحيح')}return}
+ if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}try{NB&&NB.set('')}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
-app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){if(!P.res[c.dataset.res]){P.res[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}}else{delete P.res[c.dataset.res]}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
+app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
+app.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
-route();
+const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
+if(P.ver&&P.ver!==APPVER)setTimeout(()=>toast('تم تحديث التطبيق إلى الإصدار '+APPVER),600);if(P.ver!==APPVER){P.ver=APPVER;save()}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!MIG)route();
 }

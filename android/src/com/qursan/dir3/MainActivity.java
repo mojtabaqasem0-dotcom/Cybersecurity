@@ -2,23 +2,48 @@ package com.qursan.dir3;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.Window;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+/**
+ * Loads the live site so lesson and app updates reach users without a new APK.
+ * Offline, the site's service worker serves the last copy; if the site was never
+ * loaded, the bundled copy in assets is shown. Progress lives in SharedPreferences
+ * through the Dir3Native bridge so it is the same online, offline and in the bundled copy.
+ */
 public class MainActivity extends Activity {
+    static final String LIVE = "https://mojtabaqasem0-dotcom.github.io/Cybersecurity/";
+    static final String LOCAL = "file:///android_asset/index.html";
     private WebView web;
+    private SharedPreferences prefs;
+    private boolean fellBack = false;
+
+    public class Bridge {
+        @JavascriptInterface public String get() { return prefs.getString("progress", ""); }
+        @JavascriptInterface public void set(String v) { prefs.edit().putString("progress", v == null ? "" : v).apply(); }
+        @JavascriptInterface public void goLive() {
+            prefs.edit().putBoolean("migrated", true).apply();
+            web.post(new Runnable() { public void run() { web.loadUrl(LIVE); } });
+        }
+    }
+
+    private boolean ours(String url) {
+        return url.startsWith("file:") || url.startsWith(LIVE) && !url.endsWith(".apk");
+    }
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
+        prefs = getSharedPreferences("dir3", MODE_PRIVATE);
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0xee, 0xf5, 0xf3));
         WebSettings s = web.getSettings();
@@ -26,20 +51,26 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        web.addJavascriptInterface(new Bridge(), "Dir3Native");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                if (url.startsWith("file:")) return false;
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (Exception e) { }
+                if (ours(url)) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
                 return true;
+            }
+            @Override
+            public void onReceivedError(WebView v, int code, String desc, String failingUrl) {
+                // Called for main-frame failures only (e.g. offline before the site was ever cached).
+                if (!fellBack) { fellBack = true; v.loadUrl(LOCAL); }
             }
         });
         setContentView(web);
         if (state != null) web.restoreState(state);
-        else web.loadUrl("file:///android_asset/index.html");
+        else if (!prefs.getBoolean("migrated", false)) web.loadUrl(LOCAL + "#migrate");
+        else web.loadUrl(LIVE);
     }
 
     @Override

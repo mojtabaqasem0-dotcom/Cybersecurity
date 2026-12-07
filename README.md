@@ -22,7 +22,7 @@
 ## التحديث
 1. عدّل الملفات في `src/`.
 2. شغّل `python3 build.py` لتوليد `docs/`.
-3. لبناء APK: جمّع `MainActivity.java` بـ javac مع `android.jar`، حوّله إلى `classes.dex` بـ dx/d8، ثم:
+3. لبناء APK: جمّع `MainActivity.java` بـ javac مع `android.jar` (ومع `android/stub` إن كان `android.jar` أقدم من API 17)، حوّله إلى `classes.dex` بـ dx/d8، ثم:
    `python android/mkapk.py classes.dex docs icons/icon-192.png <مجلد_المفتاح> out.apk`
    (مفتاح التوقيع غير موجود في المستودع، احتفظ به آمناً لأن التحديثات يجب أن توقع بنفس المفتاح).
 
