@@ -10,9 +10,15 @@ L_PRACTICE.free=1;
 const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_ADV,L_TOOLS,L_PRACTICE];
 const CORE=[L_BEGINNER,L_INTER,L_BLUE,L_ADV];
 const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]=s}));
+// أسئلة مصطلحات مولدة تلقائياً لكل حلقة (معنى المصطلح ↔ المصطلح)
+{const allC=[];LEVELS.forEach(l=>l.lessons.forEach(s=>(s.concepts||[]).forEach(c=>allC.push(c))));GLOSS.forEach(g=>allC.push(g));
+ const pick=(arr,n,ex,seed)=>{const o=[];let k=seed;for(let t=0;o.length<n&&t<arr.length*3;t++){k=(k*9301+49297)%233280;const c=arr[k%arr.length];if(c[0]!==ex[0]&&c[1]!==ex[1]&&!o.includes(c))o.push(c)}return o};
+ LEVELS.forEach(l=>l.lessons.forEach(s=>{const cs=s.concepts||[];s.gq=[];cs.forEach((c,i)=>{const same=cs.length>=4?cs:allC;const d=pick(same,3,c,i*7+s.id.length);if(d.length<3)return;const pos=(i*5)%4;
+  const o1=d.map(x=>x[1]);o1.splice(pos,0,c[1]);s.gq.push([`ما معنى «${c[0]}»؟`,o1,pos,`${c[0]}: ${c[1]}`]);
+  const o2=d.map(x=>x[0]);const p2=(i*3+1)%4;o2.splice(p2,0,c[0]);s.gq.push([`أي مصطلح يعني: «${c[1]}»؟`,o2,p2,`${c[0]}: ${c[1]}`])})}))}
 for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
 const MODMAP={};if(typeof MODS!=='undefined')for(const id in MODS){const s=LESSONS[id];if(s){s.mods=MODS[id];s.mods.forEach((m,i)=>{m.key=id+'~'+m.id;m.n=i;m.lesson=s;m.bank=m.bank||[];MODMAP[m.key]=m})}}
-const QN=10,EN=20,MQN=8;const modQs=m=>m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i}));const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs)];
+const QN=10,EN=20,MQN=8;const modQs=m=>[...m.bank.map((q,i)=>({q,key:'m:'+m.key+':'+i})),...m.pages.map((p,i)=>p.q?{q:p.q,key:'n:'+m.key+':'+i}:null).filter(Boolean)];const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.gq||[]).map((q,i)=>({q,key:'g:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i})),...(s.mods||[]).flatMap(modQs)];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5,lab:30,phish:5,read:15};
 
@@ -75,7 +81,7 @@ const BADGES=[
 ['adv','المحترف','انجح في اختبار المستوى المتقدم',()=>(P.exam.advanced||0)>=PASS],
 ['lab3','يد الهاكر','أنهِ 3 مختبرات طرفية',()=>Object.keys(P.labs).length>=3],
 ['labs','سيد الطرفية','أنهِ كل المختبرات',()=>LABS.every(x=>P.labs[x.id])],
-['phish','عين الصقر','اكشف كل رسائل التصيد بشكل صحيح',()=>PHISH.every((_,i)=>P.xpQ['ph:'+i])],
+['phish','عين الصقر','اكشف 40 رسالة مختلفة بشكل صحيح',()=>PHISH.filter((_,i)=>P.xpQ['ph:'+i]).length>=40],
 ['all','أسطورة الأكاديمية','انجح في كل الاختبارات الشاملة',()=>LEVELS.every(l=>(P.exam[l.id]||0)>=PASS)]];
 let newBadges=[];
 function checkBadges(){BADGES.forEach(b=>{if(!P.badges[b[0]]&&b[3]()){P.badges[b[0]]=dkey();newBadges.push(b)}});save()}
@@ -145,7 +151,7 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
 `;
  if(READ[id])h+=`<a class="readcard ${P.read[id]?'done':''}" href="#read-${id}">${ti('book',34,2)}<div><h2>${s.mods?'نظرة عامة سريعة':P.read[id]?'راجع الدرس':'ابدأ الدرس'}</h2><p>${READ[id].length} صفحات ${s.mods?'تعطيك الصورة الكبيرة قبل الوحدات المفصلة.':'قصيرة تشرح الحلقة من الصفر بالأمثلة والرسوم.'}${P.read[id]?' قرأته ✓':` +${XP.read} نقطة.`}</p></div><span class="btn pri">${P.read[id]?'افتح':'ابدأ'}</span></a>`;
  if(s.mods)h+=modsBlock(s);
- if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
+ if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row">${(()=>{const m=yt&&/[?&]list=([\w-]+)/.exec(r.u);if(m){const c=plCount(r.u);return `<a class="btn sm yt" href="#pl-${m[1]}" data-plt="${esc(r.t)}">▶ ${c?'كل الحلقات ('+c+')':'كل الحلقات'}</a>`}return `<a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a>`})()}<label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`,false);
  if(s.ex)h+=sec('ex','target','أمثلة من الواقع',s.ex.length,`<div class="exs">${s.ex.map(x=>`<div class="exm"><h3>${x.t}</h3><p>${x.d}</p>${x.c?`<pre dir="ltr"><code>${esc(x.c)}</code></pre>`:''}${x.l?`<p class="lesson-l"><b>الدرس:</b> ${x.l}</p>`:''}</div>`).join('')}</div>`,false);
@@ -165,7 +171,7 @@ function modsBlock(s){const n=s.mods.filter(modDone).length;
  <p class="hint">كل وحدة تقابل جزءاً من فيديوهات الحلقة وتزيد عليها: اقرأ صفحاتها (بالصور والرسوم) ثم انجح في اختبارها لتفتح الوحدة التالية. اضغط على أي مصطلح إنجليزي لتسمع نطقه.</p>
  <ol class="modl">${s.mods.map(m=>{const op=modOpen(m),d=modDone(m),r=P.mread[m.key],sc=P.mod[m.key];
  return `<li class="mod ${d?'done':op?'':'locked'}"><span class="mn">${d?ti('check',20,3):op?m.n+1:ti('padlock',16,2)}</span><div class="mb"><h3>${m.t}</h3><p>${m.sub||''}</p>${m.vids&&m.vids.length?`<div class="mv">${ti('play',14,2)} يقابلها في الفيديو: ${m.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a>`).join('، ')}</div>`:''}
- <div class="row"><a class="btn sm ${r?'':'pri'}" href="#mr-${m.key}" data-lock="${op?'':'1'}">${ti('book',16,2)} ${r?'راجع':'اقرأ'} · ${m.pages.length} صفحات</a><a class="btn sm ${r&&!d?'pri':''}" href="#mq-${m.key}" data-lock="${op?'':'1'}">${ti('trophy',16,2)} اختبار الوحدة${sc!=null?' · '+sc+'%':''}</a>${op?tvModBtn(m.key):''}</div></div></li>`}).join('')}</ol></div>`}
+ <div class="row">${op?tvModBtn(m.key,m.pages):''}<a class="btn sm ${r?'':'pri'}" href="#mr-${m.key}" data-lock="${op?'':'1'}">${ti('book',16,2)} ${r?'راجع':'اقرأ'} · ${m.pages.length} صفحات</a><a class="btn sm ${r&&!d?'pri':''}" href="#mq-${m.key}" data-lock="${op?'':'1'}">${ti('trophy',16,2)} اختبار الوحدة${sc!=null?' · '+sc+'%':''}</a></div></div></li>`}).join('')}</ol></div>`}
 
 // ================= محرك الاختبارات =================
 let Q=null;
@@ -187,7 +193,7 @@ const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5
 const cleanIn=v=>v.trim().replace(/\s+/g,' ').replace(/^\$\s*/,'').toLowerCase();
 const rightText=x=>x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
 const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات'};
-function qByKey(k){const [t,id,i]=k.split(':');if(t==='m')return MODMAP[id]?.bank[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
+function qByKey(k){const [t,id,i]=k.split(':');if(t==='m')return MODMAP[id]?.bank[i];if(t==='n')return MODMAP[id]?.pages[i]?.q;if(t==='g')return LESSONS[id]?.gq?.[i];if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
 function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&a.ok;
  let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق</button>':''}</form>`;
  else if(x.t==='ord')body=`<ol class="ordpick">${x.pick.map(j=>`<li class="${a!=null?(x.items[x.pick.indexOf(j)]===x.pool[j].s?'ok':'bad'):''}">${x.pool[j].s}</li>`).join('')||'<li class="ph">اضغط على العناصر بالترتيب الصحيح</li>'}</ol>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.pick.includes(j)?'':`<button class="chip" data-ord="${j}">${p.s}</button>`).join('')}</div><div class="row center">${x.pick.length?'<button class="btn" data-ordclr>مسح</button>':''}${x.pick.length===x.items.length?'<button class="btn pri" data-ordok>تحقق</button>':''}</div>`:''}`;
@@ -243,6 +249,9 @@ function profile(){const r=rank(P.xp);const days=[...Array(7)].map((_,i)=>{const
  ${settings()}</section>`}
 function settings(){return `<h2>الإعدادات</h2><div class="card"><h3>الهدف اليومي</h3><div class="seg">${[20,30,50,80].map(g=>`<button data-setgoal="${g}" class="${P.goal===g?'on':''}">${g}</button>`).join('')}</div>
  <h3>الأصوات</h3><div class="seg"><button data-snd="1" class="${P.sound?'on':''}">تشغيل</button><button data-snd="0" class="${P.sound?'':'on'}">إيقاف</button></div>
+ <h3>حجم الخط</h3><div class="seg">${[['s','صغير'],['m','عادي'],['l','كبير'],['xl','كبير جداً']].map(o=>`<button data-pref="fs:${o[0]}" class="${prefGet('fs','m')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
+ <h3>المظهر</h3><div class="seg">${[['auto','حسب الهاتف'],['light','فاتح'],['dark','داكن']].map(o=>`<button data-pref="th:${o[0]}" class="${prefGet('th','auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
+ <h3>سرعة صوت الشرح المتحرك</h3><div class="seg">${[['0.8','بطيء'],['1','عادي'],['1.2','سريع']].map(o=>`<button data-pref="tvrate:${o[0]}" class="${(localStorage.getItem('tvrate')||'1')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
  <h3>اختبار تحديد المستوى</h3><p>أعد الاختبار إذا تطور مستواك.</p><a class="btn" href="#place">ابدأ الاختبار</a></div>
  <div class="card"><h3>انقل تقدمك إلى جهاز آخر</h3><p>انسخ الرمز والصقه في التطبيق على جهازك الآخر.</p><textarea id="bk" dir="ltr" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(P))))}</textarea><div class="row"><button class="btn pri" data-copybk>نسخ الرمز</button></div>
  <textarea id="imp" dir="ltr" data-grow placeholder="الصق رمز التقدم هنا"></textarea><div class="row"><button class="btn" data-imp>استيراد</button></div></div>
@@ -271,7 +280,7 @@ function modRead(key){const m=MODMAP[key];if(!m)return home();if(!modOpen(m)){to
 function readView(){const pg=RD.pages,n=pg.length,p=pg[RD.i],s=LESSONS[RD.id];const a=RD.ans[RD.i];const m=RD.mod&&MODMAP[RD.mod];
  const chk=p.q?`<div class="qcheck"><b>${ti('bulb',20,2.2)} تحقق سريع</b><p>${p.q[0]}</p><div class="opts">${p.q[1].map((o,i)=>`<button class="opt ${a!=null?(i===p.q[2]?'ok':a===i?'bad':'dim'):''}" data-rq="${i}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="hint">${a===p.q[2]?'صحيح! ':'ليست هذه. '}${p.q[3]}</p>`:''}</div>`:'';
  return `<section class="reader u-${s.level.id}"><div class="qbar"><a class="x" href="#lesson-${RD.id}" aria-label="خروج">✕</a>${bar(Math.round((RD.i+1)/n*100),'q')}<span class="qn">${RD.i+1}/${n}</span></div>
- <small class="qt">${m?`${s.title} · الوحدة ${m.n+1}: ${m.t}`:s.title}</small>${RD.i===0?'<p class="sayhint">🔊 اضغط على أي مصطلح إنجليزي لتسمع نطقه، واضغط مرة ثانية لنطق أبطأ.</p>':''}<h1>${p.h}</h1>${RD.mod?tvBtn(RD.mod,RD.i):''}<div class="prose rd">${p.b}</div>${chk}
+ <small class="qt">${m?`${s.title} · الوحدة ${m.n+1}: ${m.t}`:s.title}</small>${RD.i===0?'<p class="sayhint">🔊 اضغط على أي مصطلح إنجليزي لتسمع نطقه، واضغط مرة ثانية لنطق أبطأ.</p>':''}${(()=>{const k=RD.mod||('read~'+RD.id);try{tvEnsure(k,RD.pages,m?m.t:s.title)}catch(e){}return tvPoster(k,RD.i)})()}<h1>${p.h}</h1><div class="prose rd">${p.b}</div>${chk}
  <div class="rnav">${RD.i>0?'<button class="btn" data-rp="-1">→ السابق</button>':'<span></span>'}${RD.i<n-1?`<button class="btn pri" data-rp="1" ${p.q&&a==null?'disabled title="أجب عن سؤال التحقق أولاً"':''}>التالي ←</button>`:`<button class="btn pri" data-rdone ${p.q&&a==null?'disabled':''}>أنهيت الدرس</button>`}</div></section>`}
 
 // ----- الطرفية -----
@@ -298,12 +307,16 @@ function labRun(raw){const x=LB.x,st=x.steps[LB.i];const v=cmdNorm(raw);if(!v)re
 
 // ----- اكشف التصيد -----
 let PH=null;
-function phishStart(){PH={o:shuffle(PHISH.map((_,i)=>i)),i:0,ans:null,right:0,gain:0};return phishView()}
+const PHK={sms:['phone','رسالة SMS'],wa:['phone','واتساب'],mail:['mail','بريد إلكتروني'],url:['globe','رابط'],web:['globe','صفحة موقع'],call:['phone','مكالمة هاتفية']};
+function phishHome(){const seen=PHISH.filter((_,i)=>P.xpQ['ph:'+i]).length;const c=d=>PHISH.filter(m=>!d||m.d===d).length;return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>اكشف التصيد</h1><p class="lead">التصيد (Phishing) هو خداعك لتضغط رابطاً أو تعطي كلمة مرور أو رمزاً أو مالاً. في كل جولة 12 رسالة عشوائية من بنك فيه ${PHISH.length} رسالة: بريد، SMS، واتساب، روابط، صفحات مواقع ومكالمات. كشفت حتى الآن ${seen} رسالة مختلفة.</p>
+ ${tvBtn('phish~intro',0)}<div class="card"><h2>${ti('bulb',22,2.2)} قبل أن تبدأ: 5 أسئلة تكشف أغلب الخدع</h2><ul class="tips"><li><b>من المرسل حقاً؟</b> اقرأ النطاق بعد علامة @ أو قبل أول / في الرابط، حرفاً حرفاً.</li><li><b>هل يستعجلني أو يخيفني؟</b> «خلال 24 ساعة» و«سيُقفل حسابك» أدوات ضغط.</li><li><b>هل يطلب سراً؟</b> كلمة مرور، رمز تحقق، رقم بطاقة، صورة هوية.</li><li><b>هل العرض أجمل من الحقيقة؟</b> جوائز وهدايا ووظائف سهلة.</li><li><b>هل توقعت هذه الرسالة؟</b> إذا شككت، افتح التطبيق الرسمي بنفسك ولا تضغط الرابط.</li></ul></div>
+ <div class="opts">${[[0,'🎲 مختلط (كل المستويات)'],[1,'🟢 سهل'],[2,'🟡 متوسط'],[3,'🔴 صعب: خدع ذكية']].map(([d,t])=>`<a class="opt" href="#phish-${d}">${t} <small class="hint">· ${c(d)} رسالة</small></a>`).join('')}</div></section>`}
+function phishStart(d){d=+d||0;const ids=PHISH.map((_,i)=>i).filter(i=>!d||PHISH[i].d===d);const un=shuffle(ids.filter(i=>!P.xpQ['ph:'+i])),old=shuffle(ids.filter(i=>P.xpQ['ph:'+i]));PH={d,o:shuffle([...un,...old].slice(0,12)),i:0,ans:null,right:0,gain:0};return phishView()}
 function phishView(){if(PH.i>=PH.o.length){const p=Math.round(PH.right/PH.o.length*100);return `<section class="onb">${mascot(p>=70?'happy':'sad',110)}<h1>${PH.right} من ${PH.o.length}</h1><p class="lead">${p>=90?'عين صقر! يصعب خداعك.':p>=70?'جيد جداً، انتبه أكثر للنطاقات المتشابهة.':'لا بأس، راجع العلامات الحمراء وحاول مرة أخرى.'}${PH.gain?` +${PH.gain} نقطة.`:''}</p><div class="row center"><button class="btn pri" data-phre>العب مرة أخرى</button><a class="btn" href="#play">الساحة</a></div></section>`}
  const k=PH.o[PH.i],m=PHISH[k],a=PH.ans,ok=a!=null&&a===m.p;
  return `<section class="quiz"><div class="qbar"><a class="x" href="#play" aria-label="خروج">✕</a>${bar(Math.round((PH.i+(a!=null?1:0))/PH.o.length*100),'q')}<span class="qn">${PH.i+1}/${PH.o.length}</span></div>
  <div class="qbody"><small class="qt">اكشف التصيد</small><h2>هل هذه الرسالة آمنة أم تصيد؟</h2>
- <div class="msg ${m.k}"><div class="mh">${ti(m.k==='sms'?'phone':'mail',20,2)}<b dir="ltr">${esc(m.f)}</b></div>${m.s?`<div class="ms">${esc(m.s)}</div>`:''}<p>${esc(m.b)}</p></div>
+ <div class="msg ${m.k}"><span class="mk">${(PHK[m.k]||PHK.sms)[1]}${'⭐'.repeat(m.d||2)}</span><div class="mh">${ti((PHK[m.k]||PHK.sms)[0],20,2)}<b dir="auto" class="nosay">${esc(m.f)}</b></div>${m.s?`<div class="ms">${esc(m.s)}</div>`:''}<p ${m.k==='url'?'dir="ltr" class="murl nosay"':m.k==='web'?'class="nosay"':''}>${esc(m.b)}</p></div>
  <div class="opts tf"><button class="opt ${a!=null?(m.p===false?'ok':a===false?'bad':'dim'):''}" data-ph="0" ${a!=null?'disabled':''}>✅ آمنة</button><button class="opt ${a!=null?(m.p?'ok':a===true?'bad':'dim'):''}" data-ph="1" ${a!=null?'disabled':''}>🎣 تصيد</button></div></div>
  ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?'أحسنت!':'انتبه!'} ${m.p?'هذه رسالة تصيد.':'هذه رسالة سليمة.'}</b><ul class="flags">${m.w.map(w=>`<li>${w}</li>`).join('')}</ul></div><button class="btn ${ok?'pri':'red'}" data-phnext>متابعة</button></div>`:''}</section>`}
 
@@ -329,12 +342,28 @@ function glossList(all,q){q=q.trim().toLowerCase();const f=all.filter(g=>!q||(g[
 
 // ----- تحديات CTF -----
 const ctfPts=()=>CTF.filter(c=>P.ctf[c.id]).reduce((a,c)=>a+c.pts,0);
-function ctfList(){const tot=CTF.reduce((a,c)=>a+c.pts,0);return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>تحديات CTF</h1><p class="lead">في كل تحدٍّ «علم» مخفي بالشكل <code dir="ltr">flag{...}</code>. استخدم عقلك وأداة فك الترميز المدمجة لتجده.</p>
+const ctfOpen=c=>!c.need||(LESSONS[c.need]&&lessonDone(LESSONS[c.need]));
+const ctfCard=c=>{const o=ctfOpen(c),d=P.ctf[c.id];return `<a class="ctfc ${d?'done':''} ${o?'':'lk'}" href="#ctf-${c.id}"><small>${c.c} · ${'⭐'.repeat(c.d||2)}</small><b>${c.title}</b><span>${d?'✓ محلول':o?c.pts+' نقطة':'🔒 يحتاج: '+(LESSONS[c.need]?.title||c.need)}</span></a>`};
+function ctfList(){const tot=CTF.reduce((a,c)=>a+c.pts,0),op=CTF.filter(ctfOpen).sort((a,b)=>(a.d||2)-(b.d||2)),lk=CTF.filter(c=>!ctfOpen(c));const by={};lk.forEach(c=>(by[c.need]=by[c.need]||[]).push(c));
+ return `<section class="band"><a class="back" href="#play">→ الساحة</a><h1>تحديات CTF</h1>
+ <div class="ctfintro"><p><b>CTF</b> تعني «التقط العلم». هي ألغاز أمنية صغيرة: في كل لغز كلمة سرية مخفية اسمها <b>العلم</b> وشكلها <code dir="ltr">flag{...}</code>. مهمتك أن تجدها وتكتبها. لا تحتاج مستوى معيناً للبداية: التحديات السهلة مفتوحة الآن، وكل تحدٍّ أصعب يُفتح عندما تنهي الدرس الذي يعلّمك ما يحتاجه.</p>
+ ${tvBtn('ctf~intro',0)}<a class="btn pri big" href="#ctf-guide">👣 حلّ أول تحدٍّ معي خطوة بخطوة</a></div>
  <div class="ctfscore"><b>${ctfPts()}</b><span>من ${tot} نقطة · ${CTF.filter(c=>P.ctf[c.id]).length}/${CTF.length} محلول</span></div>
- <div class="ctfgrid">${CTF.map(c=>`<a class="ctfc ${P.ctf[c.id]?'done':''}" href="#ctf-${c.id}"><small>${c.c}</small><b>${c.title}</b><span>${P.ctf[c.id]?'✓ محلول':c.pts+' نقطة'}</span></a>`).join('')}</div></section>`}
-let CT=null;
-function ctfStart(id){const c=CTF.find(x=>x.id===id);if(!c)return ctfList();CT={c,h:0,msg:null};return ctfView()}
-function ctfView(){const c=CT.c,d=P.ctf[c.id];return `<section class="band"><a class="back" href="#ctf">→ التحديات</a><small class="qt" style="display:block">${c.c} · ${c.pts} نقطة</small><h1>${c.title}</h1><p class="lead">${c.story}</p>
+ <h2>مفتوح لك الآن (${op.length})</h2><div class="ctfgrid">${op.map(ctfCard).join('')}</div>
+ ${Object.keys(by).map(n=>`<h2>🔒 بعد درس «${LESSONS[n]?.title||n}» (${by[n].length})</h2><p class="hint">أنهِ اختبار هذه الحلقة لتفتح تحدياتها. <a href="#lesson-${n}">اذهب للدرس</a></p><div class="ctfgrid">${by[n].map(ctfCard).join('')}</div>`).join('')}</section>`}
+let GS=0;const GSTEPS=[
+['اقرأ القصة','كل تحدٍّ يبدأ بقصة صغيرة. قصة التحدي الأول: «وجدت هذا النص في تعليق داخل كود صفحة ويب. ينتهي بعلامة = وهذه علامة مشهورة.»'],
+['انظر إلى البيانات','هذا هو النص الغريب: <code dir="ltr">ZmxhZ3t3ZWxjb21lX3RvX2N0Zn0=</code>. لا تخف من شكله! إنه مجرد كلام عادي مكتوب بطريقة أخرى تسمى <b>ترميز</b>.'],
+['ما هو الترميز؟','الترميز يشبه كتابة رقم الهاتف بالكلمات بدل الأرقام: نفس المعلومة بشكل مختلف. <b>Base64</b> نوع ترميز مشهور، ومن علاماته أن النص ينتهي غالباً بعلامة <b>=</b>. لاحظت العلامة في آخر النص؟ إذن هو Base64.'],
+['استخدم الأداة','في الأسفل أداة فك الترميز وفيها النص جاهز. اضغط زر <b>«فك Base64»</b> وانظر للناتج.'],
+['وجدت العلم!','الناتج: <code dir="ltr">flag{welcome_to_ctf}</code>. هذا هو العلم. كل الأعلام شكلها هكذا: كلمة flag ثم قوسان { } وبينهما كلمات.'],
+['أدخل العلم','افتح التحدي الأول، الصق العلم في الخانة واضغط «تحقق». مبروك، أنت الآن لاعب CTF! وإذا علقت في أي تحدٍّ اضغط «اعرض تلميحاً».']];
+function ctfGuide(){return `<section class="band"><a class="back" href="#ctf">→ التحديات</a><h1>أول تحدٍّ معي خطوة بخطوة</h1>
+ <ol class="gsteps">${GSTEPS.slice(0,GS+1).map((x,i)=>`<li class="${i===GS?'on':''}"><b>${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ol>
+ ${GS<GSTEPS.length-1?`<button class="btn pri big" data-gs>فهمت، الخطوة التالية (${GS+2}/${GSTEPS.length})</button>`:`<a class="btn pri big" href="#ctf-c1">افتح التحدي الأول وأدخل العلم</a>`}
+ ${GS>=3?decoder('ZmxhZ3t3ZWxjb21lX3RvX2N0Zn0='):''}</section>`}
+function ctfStart(id){if(id==='guide'){GS=0;return ctfGuide()}const c=CTF.find(x=>x.id===id);if(!c)return ctfList();if(!ctfOpen(c))return `<section class="band"><a class="back" href="#ctf">→ التحديات</a><h1>🔒 ${c.title}</h1><p class="lead">هذا التحدي يحتاج معلومات من درس «${LESSONS[c.need]?.title||c.need}». أنهِ اختبار هذه الحلقة أولاً ثم ارجع، وسيكون سهلاً عليك.</p><a class="btn pri big" href="#lesson-${c.need}">اذهب إلى الدرس</a></section>`;CT={c,h:0,msg:null};return ctfView()}
+function ctfView(){const c=CT.c,d=P.ctf[c.id];return `<section class="band"><a class="back" href="#ctf">→ التحديات</a><small class="qt" style="display:block">${c.c} · ${c.pts} نقطة · الصعوبة ${'⭐'.repeat(c.d||2)}</small><h1>${c.title}</h1><p class="lead">${c.story}</p>
  <div class="ctfdata"><pre dir="ltr">${esc(c.data)}</pre><button class="btn sm" data-cp="${esc(c.data)}">نسخ</button></div>
  ${d?`<div class="note good">${ti('check',20,3)} حللته! ${c.learn}</div>`:`<form class="qin" data-flagf><input id="flag" class="ltr" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="flag{...}"><button class="btn pri" type="submit">تحقق</button></form>${CT.msg?`<p class="hint bad">${CT.msg}</p>`:''}`}
  <div class="hints">${c.hints.slice(0,CT.h).map((h,i)=>`<p class="note">💡 تلميح ${i+1}: ${h}</p>`).join('')}${!d&&CT.h<c.hints.length?`<button class="btn" data-ctfh>اعرض تلميحاً (${CT.h+1}/${c.hints.length})</button>`:''}</div>
@@ -387,13 +416,15 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h==='review')html=review();
  else if(h==='play')html=play();
  else if(h==='ctf')html=ctfList();
+ else if(h.startsWith('pl-'))html=plView(h.slice(3),sessionStorage.getItem('plt'));
  else if(h.startsWith('ctf-'))html=ctfStart(h.slice(4));
  else if(h.startsWith('cert-'))html=certPage(h.slice(5));
  else if(h.startsWith('read-'))html=readStart(h.slice(5));
  else if(h.startsWith('mr-'))html=modRead(h.slice(3));
  else if(h.startsWith('mq-'))html=startQuiz('mq',h.slice(3));
  else if(h.startsWith('lab-'))html=labStart(h);
- else if(h==='phish')html=phishStart();
+ else if(h==='phish')html=phishHome();
+ else if(h.startsWith('phish-'))html=phishStart(h.slice(6));
  else if(h==='pass')html=passLab();
  else if(h==='gloss')html=gloss();
  else if(h==='me')html=profile();
@@ -427,6 +458,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.rp&&RD){RD.i=Math.max(0,Math.min(RD.pages.length-1,RD.i+ +t.dataset.rp));app.innerHTML=readView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-rdone')&&RD&&RD.mod){const k=RD.mod;if(!P.mread[k]){P.mread[k]=1;addXP(XP.read);toast('+'+XP.read+' نقطة! الآن اختبار الوحدة')}save();checkBadges();beep('win');location.hash='#mq-'+k;return}
  if(t.hasAttribute('data-rdone')&&RD){const id=RD.id;if(!P.read[id]){P.read[id]=1;addXP(XP.read);toast('+'+XP.read+' نقطة! الآن اختبر نفسك')}save();checkBadges();beep('win');location.hash='#lesson-'+id;setTimeout(()=>document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'}),250);return}
+ if(t.hasAttribute('data-gs')){GS++;app.innerHTML=ctfGuide();const l=app.querySelector('.gsteps li.on');l&&l.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(t.hasAttribute('data-ctfh')&&CT){CT.h++;app.innerHTML=ctfView();return}
  if(t.dataset.dec){const o=$('#dout');if(o)o.textContent=decOp(t.dataset.dec,$('#din').value);return}
  if(t.hasAttribute('data-decuse')){const o=$('#dout'),i=$('#din');if(o&&i&&!o.textContent.startsWith('الناتج')){i.value=o.textContent}return}
@@ -434,7 +466,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-labre')&&LB){app.innerHTML=labStart(LB.x.id);return}
  if(t.dataset.ph!=null&&PH&&PH.ans==null){const m=PHISH[PH.o[PH.i]];PH.ans=t.dataset.ph==='1';const ok=PH.ans===m.p;if(ok){PH.right++;const k='ph:'+PH.o[PH.i];if(!P.xpQ[k]){P.xpQ[k]=1;PH.gain+=XP.phish;addXP(XP.phish)}beep('ok')}else{beep('bad');vib(80)}save();checkBadges();app.innerHTML=phishView();return}
  if(t.hasAttribute('data-phnext')&&PH){PH.i++;PH.ans=null;app.innerHTML=phishView();window.scrollTo(0,0);return}
- if(t.hasAttribute('data-phre')){app.innerHTML=phishStart();return}
+ if(t.hasAttribute('data-phre')){app.innerHTML=phishStart(PH&&PH.d);return}
  if(t.hasAttribute('data-srs')){location.hash='#srs';return}
  if(t.hasAttribute('data-next')){Q.i++;Q.ans=null;const end=Q.i>=Q.qs.length||(Q.max&&Q.hearts<=0);app.innerHTML=end?finish():quizView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-retry')){e.preventDefault();route();return}
