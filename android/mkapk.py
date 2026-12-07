@@ -5,7 +5,7 @@ import struct, sys, os, zipfile, hashlib, io, datetime
 
 PKG = 'com.qursan.dir3'
 LABEL = 'درع'
-VERSION_CODE, VERSION_NAME = 10, "1.9"
+VERSION_CODE, VERSION_NAME = 11, "2.0"
 MIN_SDK, TARGET_SDK = 24, 34
 ICON_ID = 0x7f010000
 ANDROID_NS = 'http://schemas.android.com/apk/res/android'
@@ -43,6 +43,7 @@ def manifest():
     tree = ('manifest', [(None, 'package', T_STR, PKG), ('a', 'versionCode', T_DEC, VERSION_CODE), ('a', 'versionName', T_STR, VERSION_NAME)], [
         ('uses-sdk', [('a', 'minSdkVersion', T_DEC, MIN_SDK), ('a', 'targetSdkVersion', T_DEC, TARGET_SDK)], []),
         ('uses-permission', [('a', 'name', T_STR, 'android.permission.INTERNET')], []),
+        ('queries', [], [('intent', [], [('action', [('a', 'name', T_STR, 'android.intent.action.TTS_SERVICE')], [])])]),
         ('application', [('a', 'label', T_STR, LABEL), ('a', 'icon', T_REF, ICON_ID), ('a', 'roundIcon', T_REF, ICON_ID),
                          ('a', 'allowBackup', T_BOOL, True), ('a', 'hardwareAccelerated', T_BOOL, True)], [
             ('activity', [('a', 'name', T_STR, PKG + '.MainActivity'), ('a', 'exported', T_BOOL, True),

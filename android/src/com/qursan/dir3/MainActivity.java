@@ -6,6 +6,8 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -25,10 +27,18 @@ public class MainActivity extends Activity {
     private WebView web;
     private SharedPreferences prefs;
     private boolean fellBack = false;
+    private TextToSpeech tts;
+    private boolean ttsOk = false;
 
     public class Bridge {
         @JavascriptInterface public String get() { return prefs.getString("progress", ""); }
         @JavascriptInterface public void set(String v) { prefs.edit().putString("progress", v == null ? "" : v).apply(); }
+        @JavascriptInterface public boolean canSpeak() { return ttsOk; }
+        @JavascriptInterface public void speak(String text, float rate) {
+            if (tts == null || !ttsOk || text == null) return;
+            tts.setSpeechRate(rate <= 0 ? 0.9f : rate);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null);
+        }
         @JavascriptInterface public void goLive() {
             prefs.edit().putBoolean("migrated", true).apply();
             web.post(new Runnable() { public void run() { web.loadUrl(LIVE); } });
@@ -44,6 +54,14 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         prefs = getSharedPreferences("dir3", MODE_PRIVATE);
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+            public void onInit(int st) {
+                if (st == TextToSpeech.SUCCESS) {
+                    int r = tts.setLanguage(Locale.US);
+                    ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+                }
+            }
+        });
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0xee, 0xf5, 0xf3));
         WebSettings s = web.getSettings();
@@ -77,6 +95,12 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
     }
 
     @Override
