@@ -43,9 +43,12 @@ const TTSHAS=typeof TTSSET!=='undefined'?new Set(TTSSET):new Set();let TVAU=null
 function tvSpeak(x,done){tvStopVoice();const id='u'+(++TVN);TV.uid=id;const fin=()=>{if(TV&&TV.uid===id){TV.uid=null;clearTimeout(TV.safe);done()}};
  TV.safe=setTimeout(fin,tvEst(x)*2.2+4000);
  const m=TV.muted?'text':tvMode();
- if(!TV.muted&&TTSHAS.has(ttsId(x))){try{TVAU=TVAU||new Audio();TVAU.onended=fin;TVAU.onerror=()=>{TV.tm=setTimeout(fin,tvEst(x))};TVAU.src='tts/'+ttsId(x)+'.mp3?g=3';TVAU.playbackRate=TV.rate;const pr=TVAU.play();if(pr&&pr.catch)pr.catch(()=>{TV.tm=setTimeout(fin,tvEst(x))});return}catch(e){}}
+ if(!TV.muted&&TTSHAS.has(ttsId(x))){try{TVAU=TVAU||new Audio();TVAU.onended=fin;TVAU.onerror=()=>{if(TV&&TV.uid===id)tvSpeakAlt(x,m,id,fin)};TVAU.src='tts/'+ttsId(x)+'.mp3?g=3';TVAU.playbackRate=TV.rate;const pr=TVAU.play();if(pr&&pr.catch)pr.catch(()=>{if(TV&&TV.uid===id)tvSpeakAlt(x,m,id,fin)});return}catch(e){}}
+ tvSpeakAlt(x,m,id,fin)}
+// بديل عند غياب ملف الصوت أو فشله: صوت الجهاز ثم صوت المتصفح، ولا صمت إلا عند كتم الصوت
+function tvSpeakAlt(x,m,id,fin){if(TV.muted){TV.tm=setTimeout(fin,tvEst(x));return}
  if(m==='native'){window.__ttsDone=d=>{if(d===id)fin()};try{tvNat().speakAr(x,TV.rate,id);return}catch(e){}}
- if(m==='web'){const u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';u.voice=tvArVoice();u.rate=TV.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
+ if(m==='web'||(window.speechSynthesis&&m!=='native')){try{const u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';u.voice=tvArVoice();u.rate=TV.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}catch(e){}}
  TV.tm=setTimeout(fin,tvEst(x))}
 // ===== المصطلحات: قاموس من مفاهيم الدروس والمعجم =====
 let TVDICT=null;
