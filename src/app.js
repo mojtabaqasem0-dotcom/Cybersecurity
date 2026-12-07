@@ -73,8 +73,8 @@ function checkBadges(){BADGES.forEach(b=>{if(!P.badges[b[0]]&&b[3]()){P.badges[b
 // ================= التقدم والقفل =================
 const lessonDone=s=>(P.quiz[s.id]||0)>=PASS;
 const resDone=s=>s.res.filter(r=>P.res[r.u]).length;
-function levelOpen(l){if(l.free)return true;const i=CORE.indexOf(l);if(i<=0)return true;return !!P.skip[l.id]||(P.exam[CORE[i-1].id]||0)>=PASS||!!P.skip[CORE[i-1].id+'+']}
-function lessonOpen(s){const l=s.level;if(l.free)return true;if(!levelOpen(l))return false;if(P.skip[l.id]||(P.exam[l.id]||0)>=PASS)return true;const i=l.lessons.indexOf(s);return i===0||lessonDone(l.lessons[i-1])}
+function levelOpen(l){if(l.free)return levelOpen(L_INTER);const i=CORE.indexOf(l);if(i<=0)return true;return !!P.skip[l.id]||(P.exam[CORE[i-1].id]||0)>=PASS||!!P.skip[CORE[i-1].id+'+']}
+function lessonOpen(s){const l=s.level;if(!levelOpen(l))return false;if(P.skip[l.id]||(P.exam[l.id]||0)>=PASS)return true;const i=l.lessons.indexOf(s);return i===0||lessonDone(l.lessons[i-1])}
 function examOpen(l){return levelOpen(l)}
 function levelStats(l){const done=l.lessons.filter(lessonDone).length;const ex=(P.exam[l.id]||0)>=PASS;const total=l.lessons.length+1;return {done,ex,total,pct:Math.round((done+(ex?1:0))/total*100)}}
 function overall(){let a=0,b=0;LEVELS.forEach(l=>{const s=levelStats(l);a+=s.done+(s.ex?1:0);b+=s.total});return Math.round(a/b*100)}
@@ -107,7 +107,7 @@ function home(){const [nh,nt]=nextStep();const s=streak();const o=overall();
  <div class="hstats"><div>${bar(Math.min(100,Math.round(todayXP()/P.goal*100)),'gold')}<small>هدف اليوم ${todayXP()}/${P.goal} نقطة</small></div><div>${bar(o)}<small>التقدم الكلي ${o}%</small></div></div></section>
  <section class="band map">${LEVELS.map(l=>unitMap(l)).join('')}</section>${footer()}`}
 function unitMap(l){const st=levelStats(l);const open=levelOpen(l);
- const nodes=l.lessons.map((s,i)=>{const d=lessonDone(s),op=lessonOpen(s);const cur=op&&!d&&(i===0||lessonDone(l.lessons[i-1]))&&!l.free;
+ const nodes=l.lessons.map((s,i)=>{const d=lessonDone(s),op=lessonOpen(s);const cur=op&&!d&&(i===0||lessonDone(l.lessons[i-1]));
   return `<li style="--x:${[0,1,0,-1][i%4]}"><a class="node ${d?'done':op?'open':'locked'} ${cur?'cur':''}" href="#lesson-${s.id}" data-lock="${op?'':'1'}" aria-label="${s.title}">${d?ti('check',34,3.2):op?ti(TOPIC[s.id],34,2.2):ti('padlock',28,2)}${cur?'<span class="go">ابدأ</span>':''}</a><span class="nl">${s.title}</span></li>`}).join('');
  const ex=`<li style="--x:0"><a class="node exam ${st.ex?'done':examOpen(l)?'open':'locked'}" href="#exam-${l.id}" data-lock="${examOpen(l)?'':'1'}" aria-label="الاختبار الشامل">${ti('trophy',36,2.2)}</a><span class="nl">الاختبار الشامل ${P.exam[l.id]!=null?'· '+P.exam[l.id]+'%':''}</span></li>`;
  return `<div class="unit u-${l.id} ${open?'':'ulock'}"><a class="uhead" href="#level-${l.id}"><span class="uic">${ti(UNITICON[l.id],30,2.2)}</span><div class="ut"><small>${l.tag} · ${l.lessons.length} حلقات</small><h2>${l.title}</h2><div class="ubar"><i style="width:${st.pct}%"></i></div></div><div class="upct"><b>${st.pct}%</b>${open?'':ti('padlock',18,2)}</div><span class="udeco">${ti(UNITICON[l.id],120,1.4)}</span></a><ol class="nodes">${nodes}${ex}</ol></div>`}
