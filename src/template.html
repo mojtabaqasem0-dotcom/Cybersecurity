@@ -355,6 +355,7 @@ html.tvon{overflow:hidden}
 .tvsub{min-height:80px;max-height:30vh;overflow:auto;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:4px 2px}
 .tvsub p{margin:0;max-width:640px;font-size:19px;line-height:1.75}
 .tvsub .ts{opacity:.35;transition:opacity .3s}.tvsub .ts.past{opacity:.6}.tvsub .ts.now{opacity:1}
+.tvsub .ts:not(.now){display:none}
 .tvsub .ts.now i{font-style:normal;opacity:.35;animation:tvword .25s forwards}
 @keyframes tvword{to{opacity:1}}
 .tvctl{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:6px}
@@ -462,7 +463,7 @@ ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:
 .plbar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin:8px 0 12px}.plbar i{display:block;height:100%;background:#ff3b3b}
 
 /* 2.5.1: إصلاحات الفحص البصري */
-.tvon #toast{top:calc(70px + env(safe-area-inset-top));bottom:auto}
+.tvon #toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));white-space:nowrap}
 .tv.ended .tvsub,.tv.ended .tvnote{display:none}
 .tv.ended .tvstage{align-items:flex-start;overflow:auto}
 .tv.ended .tvcard.end{max-height:none;overflow:visible}
@@ -476,6 +477,58 @@ ol.pl li.seen a{border-color:#17b890}ol.pl li.seen .pn{background:#17b890;color:
 .tvposter{aspect-ratio:auto;min-height:200px;max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:20px 16px 14px}
 .tvposter .tvpp{position:relative;top:auto;left:auto;transform:none;flex:none;margin:auto 0 0}
 .tvposter .tvpt{position:relative;bottom:auto;right:auto;left:auto;width:100%}
+
+/* ===== v2.6 مشاهد متحركة ===== */
+.tvanim{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.ansvg{width:100%;max-height:100%;height:auto;max-width:560px;border-radius:18px;font-family:inherit}
+.ansvg .lb{fill:#fff;font-size:13px;font-weight:700}.ansvg .lb2{fill:#bfe3dc;font-size:11px}
+.ansvg g,.ansvg circle,.ansvg rect,.ansvg text{transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .6s,fill .4s,filter .4s;transform-box:view-box}
+/* المكتب */
+.an-office .an-p1,.an-office .an-p2{opacity:0;transform:translate(32px,104px)}
+.an-office .an-pwr{opacity:0;pointer-events:none}
+.an-office .an-mantag{opacity:0}
+.an-office.st0 .an-man{filter:drop-shadow(0 0 8px #ffd166)}
+.an-office.st1 .an-p1,.an-office.st1 .an-p2{opacity:1}
+.an-office.st1 .an-in{filter:drop-shadow(0 0 10px #2f80ed)}
+.an-office.st2 .an-p1,.an-office.st2 .an-p2{transform:translate(150px,114px)}
+.an-office.st2 .an-desk{filter:drop-shadow(0 0 8px #ffd166)}
+.an-office.st3 .an-p1{transform:translate(301px,124px) scale(.8)}
+.an-office.st3 .an-p2{transform:translate(305px,28px) scale(.6)}
+.an-office.st3 .an-out,.an-office.st3 .an-cab{filter:drop-shadow(0 0 10px #ffd166)}
+.an-office.m-cpu .an-mantag{opacity:1;fill:#ffd166}
+.an-office.m-cpu .an-p1,.an-office.m-cpu .an-p2{opacity:1;transform:translate(150px,114px)}
+.an-office.m-cpu.st1 .an-man{animation:anwork .35s ease-in-out infinite alternate}
+.an-office.m-cpu.st1 .an-p2{animation:anflip .5s linear infinite}
+@keyframes anwork{to{transform:translateY(-4px)}}
+@keyframes anflip{0%{transform:translate(150px,114px)}50%{transform:translate(176px,106px)}100%{transform:translate(150px,114px)}}
+/* الإدخال والمعالجة والإخراج */
+.an-ipo .an-bit,.an-ipo .an-A{opacity:0}
+.an-ipo.st1 .an-kb{filter:drop-shadow(0 0 10px #2f80ed)}
+.an-ipo.st1 .an-key{animation:anpress .6s ease-in-out 2}
+@keyframes anpress{50%{transform:translateY(3px);fill:#ffd166}}
+.an-ipo.st2 .b1{opacity:1;animation:anb1 1.4s ease-in-out forwards}
+@keyframes anb1{from{transform:translateX(0)}to{transform:translateX(74px)}}
+.an-ipo.st2 .an-cpu{filter:drop-shadow(0 0 12px #17b890)}
+.an-ipo.st3 .b1{opacity:0}
+.an-ipo.st3 .b2{opacity:1;animation:anb2 1.2s ease-in-out forwards}
+@keyframes anb2{to{transform:translateX(70px);opacity:0}}
+.an-ipo.st3 .an-A{opacity:1;transition-delay:1s}
+.an-ipo.st3 .an-scr{filter:drop-shadow(0 0 12px #f2994a)}
+.an-ipo.st4 .b3{opacity:1;animation:anb3 1.2s ease-in-out forwards}
+@keyframes anb3{to{transform:translateY(-58px);opacity:0}}
+.an-ipo.st4 .an-dsk{filter:drop-shadow(0 0 12px #7b61ff)}
+/* الذاكرة والتخزين */
+.an-ramssd .an-f,.an-ramssd .an-s{opacity:0}
+.an-ramssd .f0{transform:translate(36px,22px)}.an-ramssd .f1{transform:translate(76px,22px)}.an-ramssd .f2{transform:translate(116px,22px)}
+.an-ramssd .s0{transform:translate(208px,22px)}.an-ramssd .s1{transform:translate(248px,22px)}.an-ramssd .s2{transform:translate(288px,22px)}
+.an-ramssd.st0 .an-f{opacity:1}.an-ramssd.st0 .an-ram{filter:drop-shadow(0 0 10px #17b890)}
+.an-ramssd.st1 .an-s{opacity:1}.an-ramssd.st1 .an-ssd{filter:drop-shadow(0 0 10px #7b61ff)}.an-ramssd.st1 .an-ram{filter:none}
+.an-ramssd .an-off{opacity:0}.an-ramssd.st2 .an-off{opacity:1}.an-ramssd.st2 .an-on{opacity:0}
+.an-ramssd.st2 .an-knob{transform:translateX(-26px);fill:#e5485d}
+.an-ramssd.st2 .an-ram rect,.an-ramssd.st2 .an-ssd rect{filter:brightness(.6)}
+.an-ramssd.st3 .an-f{opacity:0;transform:translate(76px,60px) scale(.2)}
+.an-ramssd.st4 .an-s{filter:drop-shadow(0 0 8px #ffd166)}
+@media (prefers-reduced-motion:reduce){.ansvg *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body translate="no" class="notranslate">

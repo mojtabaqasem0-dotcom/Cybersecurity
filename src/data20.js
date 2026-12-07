@@ -35,11 +35,15 @@ function tvBtn(k,i){return k&&tvHas(k,i)?`<button class="tvbtn" data-tv="${k}|${
 function tvModBtn(k,pages){if(pages&&!(SHOWS[k]&&Object.keys(SHOWS[k]).length>=pages.length))try{tvEnsure(k,pages)}catch(e){}const s=SHOWS[k];return s?`<a class="btn sm tvb" href="javascript:void 0" data-tv="${k}|${Object.keys(s)[0]}">${ti('film',18)} شاهد الشرح أولاً</a>`:''}
 function tvArVoice(){try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}}
 function tvMode(){const N=tvNat();if(N&&typeof N.speakAr==='function'){try{if(N.canSpeakAr())return 'native'}catch(e){}}if(N&&typeof N.speakAr!=='function')return 'oldapk';if('speechSynthesis' in window&&tvArVoice())return 'web';return 'text'}
-function tvStopVoice(){if(!TV)return;clearTimeout(TV.tm);clearTimeout(TV.safe);TV.uid=null;const N=tvNat();try{N&&N.stopSpeak&&N.stopSpeak()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function tvStopVoice(){if(!TV)return;clearTimeout(TV.tm);clearTimeout(TV.safe);TV.uid=null;try{if(TVAU){TVAU.onended=null;TVAU.onerror=null;TVAU.pause()}}catch(e){}const N=tvNat();try{N&&N.stopSpeak&&N.stopSpeak()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function tvEst(x){return Math.max(1800,x.split(/\s+/).length*430/((TV&&TV.rate)||1))}
+// صوت طبيعي مسجّل مسبقاً (Piper) لكل جملة: tts/<id>.mp3
+function ttsId(x){x=tvFix(x);let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+x.length.toString(36)}
+const TTSHAS=typeof TTSSET!=='undefined'?new Set(TTSSET):new Set();let TVAU=null;
 function tvSpeak(x,done){tvStopVoice();const id='u'+(++TVN);TV.uid=id;const fin=()=>{if(TV&&TV.uid===id){TV.uid=null;clearTimeout(TV.safe);done()}};
  TV.safe=setTimeout(fin,tvEst(x)*2.2+4000);
  const m=TV.muted?'text':tvMode();
+ if(!TV.muted&&TTSHAS.has(ttsId(x))){try{TVAU=TVAU||new Audio();TVAU.onended=fin;TVAU.onerror=()=>{TV.tm=setTimeout(fin,tvEst(x))};TVAU.src='tts/'+ttsId(x)+'.mp3';TVAU.playbackRate=TV.rate;const pr=TVAU.play();if(pr&&pr.catch)pr.catch(()=>{TV.tm=setTimeout(fin,tvEst(x))});return}catch(e){}}
  if(m==='native'){window.__ttsDone=d=>{if(d===id)fin()};try{tvNat().speakAr(x,TV.rate,id);return}catch(e){}}
  if(m==='web'){const u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';u.voice=tvArVoice();u.rate=TV.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
  TV.tm=setTimeout(fin,tvEst(x))}
@@ -61,12 +65,14 @@ function tvVisual(v,c){if(!v)return '';const chips=`<div class="tvpts" aria-hidd
  if(v.s)return `<div class="tvsvg">${v.s}</div>`;
  if(v.u)return `<div class="tvimg"><img class="bg" src="${imgSrc(v.u)}" alt="" referrerpolicy="no-referrer"><img class="fg" src="${imgSrc(v.u)}" alt="" referrerpolicy="no-referrer" onerror="tvImgErr(this)">${chipsE}</div>`;
  if(v.h)return `<div class="tvhtml">${v.h}</div>`;
+ if(v.an&&typeof ANIM!=='undefined'&&ANIM[v.an])return `<div class="tvanim an-${v.an}${v.m?' m-'+v.m:''}">${ANIM[v.an]}</div>`;
  if(v.a)return `<div class="tvana"><div data-sd="0"><i>${v.a[0]}</i><b>${v.a[1]}</b></div><em>=</em><div data-sd="1"><i>${v.a[2]}</i><b>${v.a[3]}</b></div></div>`;
  if(v.k)return `<ul class="tvlist">${v.k.map(t=>`<li>${t}</li>`).join('')}</ul>`;
  const ic=v.ic||tvTopic((v.l||v.n||'')+' '+(c?c.x:''));
  return `<div class="tvboard"><div class="tvico">${v.e?`<i class="em">${v.e}</i>`:ti(ic,96,1.6)}</div>${(v.l||v.n)?`<b class="tvbl">${v.l||v.n}</b>`:''}${v.e?chipsE:chips}</div>`}
 // المرئي يتفاعل مع الجملة التي تُقال الآن
 function tvReact(n){const st=document.querySelector('#tv .tvsc');if(!st||!TV)return;const s=TV.ss[n],N=TV.ss.length;
+ const an=st.querySelector('.tvanim');if(an){for(let j=0;j<=n;j++)an.classList.add('st'+j);if(n>0)tvSfx('pop')}
  const li=[...st.querySelectorAll('.tvlist li')];if(li.length){let best=-1,bs=0;li.forEach((e,j)=>{const o=tvOverlap(e.textContent,s);if(o>bs){bs=o;best=j}});if(best<0)best=Math.min(li.length-1,Math.floor(n*li.length/N));TV.hi=Math.max(TV.hi||0,best);
   li.forEach((e,j)=>{e.classList.toggle('now',j===best);e.classList.toggle('seen',j<=TV.hi&&j!==best)});const cur=li[best];if(cur){cur.scrollIntoView({block:'nearest',behavior:'smooth'})}if(TV.lastHi!==best){TV.lastHi=best;tvSfx('pop')}}
  const sd=[...st.querySelectorAll('.tvana [data-sd]')];if(sd.length){const o0=tvOverlap(sd[0].textContent,s),o1=tvOverlap(sd[1].textContent,s);let w=o1>o0?1:o0>o1?0:(n>=N/2&&N>1?1:0);if(w===0&&n>0&&TV.side===1&&o0===o1)w=1;TV.side=w;sd.forEach((e,j)=>{e.classList.toggle('now',j===w);e.classList.toggle('seen',j<w)});st.querySelector('.tvana').classList.toggle('eq',w===1||n===N-1)}
@@ -81,7 +87,7 @@ function tvCtl(){const c=document.querySelector('#tv .tvctl');if(!c)return;c.cla
 function tvPI(){const b=document.querySelector('#tv [data-tvp]');if(b)b.innerHTML=ti(TV.playing?'pause':'playf',30)}
 function tvSegs(){const ch=SHOWS[TV.k][TV.i];document.querySelector('#tv .tvseg').innerHTML=ch.sc.map((_,j)=>`<i class="${j<TV.s?'done':j===TV.s?'on':''}"><b></b></i>`).join('')}
 function tvSegBar(n,N,ms){const b=document.querySelector('#tv .tvseg i.on b');if(!b)return;b.style.transition='none';b.style.width=(n/N*100)+'%';void b.offsetWidth;if(ms){b.style.transition=`width ${ms}ms linear`;b.style.width=((n+1)/N*100)+'%'}}
-function tvNote(){const m=tvMode(),n=document.querySelector('#tv .tvnote');if(!n)return;
+function tvNote(){const m0=tvMode(),n=document.querySelector('#tv .tvnote');if(!n)return;const hasRec=TV&&SHOWS[TV.k][TV.i].sc.some(c=>tvSents(c.x).every(z=>TTSHAS.has(ttsId(z))));const m=hasRec?'native':m0;
  n.innerHTML=TV.muted?'الصوت مكتوم. اضغط زر الصوت في الأعلى لتشغيله':m==='oldapk'?'نسخة التطبيق المثبتة عندك قديمة ولا تنطق العربية. <a href="https://mojtabaqasem0-dotcom.github.io/Cybersecurity/Dir3-Cyber.apk">نزّل النسخة الجديدة</a> وثبّتها فوقها (تقدّمك محفوظ)':m==='text'?'لا يوجد صوت عربي في جهازك، فالشرح يعمل بالنص. لتفعيل الصوت ثبّت اللغة العربية في إعدادات «تحويل النص إلى كلام»':'';
  document.querySelector('#tv [data-tvm]').innerHTML=ti(TV.muted?'mute':'vol',22)}
 function tvIntro(){const ch=SHOWS[TV.k][TV.i],m=tvMod(TV.k)||{t:TVT[TV.k]||''};tvStopVoice();document.getElementById('tv').classList.remove('ended');TV.s=-1;TV.p=0;tvCtl();tvNote();
@@ -97,8 +103,8 @@ function tvStep(){if(!TV)return;const n=TV.p,N=TV.ss.length;if(n>=N){tvSegBar(N-
  if(TV.lastReact!==TV.s+':'+n){TV.lastReact=TV.s+':'+n;tvReact(n)}
  if(!TV.playing)return tvHold();tvRun();tvSegBar(n,N,est);
  tvSpeak(TV.ss[n],()=>{TV.p++;tvStep()})}
-function tvRun(){document.querySelectorAll('#tv .tvstage *,#tv .tvsub i').forEach(e=>e.style.animationPlayState='')}
-function tvHold(){tvStopVoice();document.querySelectorAll('#tv .tvstage *,#tv .tvsub i').forEach(e=>e.style.animationPlayState='paused');const b=document.querySelector('#tv .tvseg i.on b');if(b){const w=getComputedStyle(b).width;b.style.transition='none';b.style.width=w}}
+function tvRun(){document.querySelectorAll('#tv .ansvg *,#tv .tvimg .fg,#tv .tvico,#tv .tvsub i').forEach(e=>e.style.animationPlayState='')}
+function tvHold(){tvStopVoice();document.querySelectorAll('#tv .ansvg *,#tv .tvimg .fg,#tv .tvico,#tv .tvsub i').forEach(e=>e.style.animationPlayState='paused');const b=document.querySelector('#tv .tvseg i.on b');if(b){const w=getComputedStyle(b).width;b.style.transition='none';b.style.width=w}}
 function tvEnd(){tvStopVoice();const ch=SHOWS[TV.k][TV.i];TV.s=ch.sc.length;document.getElementById('tv').classList.add('ended');
  document.querySelector('#tv .tvsub').innerHTML='';document.querySelector('#tv .tvseg').innerHTML=ch.sc.map(()=>'<i class="done"><b></b></i>').join('');
  tvSfx('end');document.querySelector('#tv .tvstage').innerHTML=`<div class="tvcard end"><span>${ti('okc',18)} انتهى الجزء ${TV.i+1}</span><h2>${ch.t}</h2>${cpHTML(TV.k,TV.i,1)}</div>`;tvEndCtl()}
