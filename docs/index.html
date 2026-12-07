@@ -143,6 +143,23 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .qbody{flex:1;padding:22px 0 180px}.qt{font-weight:600}.qbody h2{font-size:clamp(20px,4.6vw,25px);margin:10px 0 20px}
 .combo{color:var(--acc);font-weight:700}.combo svg{width:16px;height:16px;vertical-align:-2px}
 .opts{display:grid;gap:12px}
+.qtype{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--u);background:color-mix(in srgb,var(--u) 14%,transparent);border-radius:999px;padding:2px 10px}
+.opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{justify-content:center;font-weight:700;font-size:18px}
+.qin{display:flex;gap:10px;flex-wrap:wrap}.qin input{flex:1 1 200px;min-width:0;font:500 17px "JetBrains Mono",monospace;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
+.qin input:placeholder-shown{direction:rtl;font-family:"Readex Pro",sans-serif}
+.qin input:focus{outline:none;border-color:var(--u)}.qin input.ok{border-color:#17b890;background:color-mix(in srgb,#17b890 12%,var(--sf))}.qin input.bad{border-color:#ff4d6d;background:color-mix(in srgb,#ff4d6d 10%,var(--sf))}
+.ordpick{list-style:none;counter-reset:o;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.ordpick li{counter-increment:o;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--sf);border:2px solid var(--line)}
+.ordpick li::before{content:counter(o);display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--u);color:#fff;font-weight:700;font-size:13px}
+.ordpick li.ph{color:var(--mut);border-style:dashed;justify-content:center}.ordpick li.ph::before{display:none}
+.ordpick li.ok{border-color:#17b890}.ordpick li.bad{border-color:#ff4d6d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 15px "Readex Pro",sans-serif;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.chip:active{transform:translateY(2px);box-shadow:none}
+.exs{display:grid;gap:12px}.exm{background:var(--bg);border-radius:14px;padding:12px 14px;border-inline-start:6px solid var(--u)}
+.exm h3{margin:0 0 4px;font-size:16px}.exm p{margin:4px 0;color:var(--ink)}.exm .lesson-l{color:var(--mut);font-size:14.5px}
+.subh{font-size:19px;margin:24px 0 4px}
+
 .opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 16.5px/1.5 "Readex Pro",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .08s}
 .opt:active{transform:translateY(3px)}.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mut)}
 .opt.ok{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 16%,var(--sf));box-shadow:0 4px 0 var(--pri-d);animation:pop .3s}
@@ -189,7 +206,7 @@ textarea{display:block;width:100%;resize:none;height:64px;min-height:64px;max-he
 <nav class="tabs"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>التعلم</a><a href="#review" data-k="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="16" rx="3" fill="currentColor" opacity=".45"/><rect x="7" y="3" width="14" height="16" rx="3" fill="currentColor"/></svg>المراجعة</a><a href="#me" data-k="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8Z" fill="currentColor"/></svg>إنجازاتي</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const APPVER='1.4';
+const APPVER='1.5';
 const TOOLS=[{"name": "Nmap", "desc": "أداة فحص المنافذ والخدمات الأقوى والأكثر استخداماً في العالم.", "cmds": ["nmap -sV <target>", "nmap -A <target>", "nmap -sC <target>", "nmap -p- <target>", "nmap --script vuln <target>"], "url": "https://nmap.org/"}, {"name": "Masscan", "desc": "أسرع أداة لفحص المنافذ على نطاق واسع.", "cmds": ["masscan -p1-65535 <target> --rate=1000", "masscan -p80,443 0.0.0.0/0 --rate=10000"], "url": "https://github.com/robertdavidgraham/masscan"}, {"name": "Netcat", "desc": "سكين الجيش السويسري للشبكات - نقل البيانات والاتصالات.", "cmds": ["nc -lvnp 4444", "nc <target> 80", "nc -e /bin/bash <target> 4444"], "url": "https://nc110.sourceforge.io/"}, {"name": "Metasploit Framework", "desc": "أشهر إطار عمل لاختبار الاختراق واستغلال الثغرات.", "cmds": ["msfconsole", "use exploit/...", "set RHOSTS <target>", "exploit"], "url": "https://www.metasploit.com/"}, {"name": "Responder", "desc": "أداة لالتقاط كلمات المرور عبر بروتوكولات LLMNR, NBT-NS, MDNS.", "cmds": ["responder -I eth0", "responder -I eth0 -wrf"], "url": "https://github.com/lgandx/Responder"}, {"name": "Impacket", "desc": "مجموعة أدوات Python للتعامل مع بروتوكولات الشبكة.", "cmds": ["psexec.py user:pass@<target>", "secretsdump.py user:pass@<target>", "smbclient.py user:pass@<target>"], "url": "https://github.com/SecureAuthCorp/impacket"}, {"name": "CrackMapExec", "desc": "أداة قوية لاختبار اختراق Active Directory والشبكات.", "cmds": ["crackmapexec smb <target> -u user -p pass", "crackmapexec smb <target> --shares", "crackmapexec smb <target> --sam"], "url": "https://github.com/byt3bl33d3r/CrackMapExec"}, {"name": "Enum4linux", "desc": "أداة لجمع المعلومات من أنظمة Windows عبر SMB.", "cmds": ["enum4linux -a <target>", "enum4linux -U <target>", "enum4linux -S <target>"], "url": "https://github.com/CiscoCXSecurity/enum4linux"}, {"name": "Burp Suite", "desc": "أشهر Suite لاختبار اختراق الويب - Proxy, Scanner, Intruder.", "cmds": ["Proxy: اعتراض وتعديل الطلبات", "Repeater: إعادة إرسال الطلبات", "Intruder: هجمات التخمين والحقن", "Scanner: فحص الثغرات التلقائي"], "url": "https://portswigger.net/burp"}, {"name": "OWASP ZAP", "desc": "أداة مفتوحة المصدر لاختبار أمان تطبيقات الويب.", "cmds": ["zap.sh -daemon -port 8080", "Active Scan للفحص التلقائي", "Spider لاكتشاف الروابط"], "url": "https://www.zaproxy.org/"}, {"name": "SQLmap", "desc": "أداة آلية لاكتشاف واستغلال ثغرات SQL Injection.", "cmds": ["sqlmap -u \"http://target.com?id=1\"", "sqlmap -u URL --dbs", "sqlmap -u URL -D dbname --tables", "sqlmap -u URL --dump"], "url": "https://sqlmap.org/"}, {"name": "Gobuster", "desc": "أداة سريعة لاكتشاف المسارات والملفات المخفية.", "cmds": ["gobuster dir -u URL -w wordlist.txt", "gobuster dns -d domain.com -w wordlist.txt", "gobuster vhost -u URL -w wordlist.txt"], "url": "https://github.com/OJ/gobuster"}, {"name": "Dirsearch", "desc": "أداة Python لاكتشاف المسارات والملفات.", "cmds": ["dirsearch -u https://target.com -e php,html", "dirsearch -u URL -w wordlist.txt", "dirsearch -u URL --recursive"], "url": "https://github.com/maurosoria/dirsearch"}, {"name": "Nikto", "desc": "ماسح ثغرات الويب الكلاسيكي.", "cmds": ["nikto -h https://target.com", "nikto -h URL -p 8080", "nikto -h URL -ssl"], "url": "https://cirt.net/Nikto2"}, {"name": "WFuzz", "desc": "أداة مرنة للـ Fuzzing واختبار الويب.", "cmds": ["wfuzz -c -w wordlist.txt URL/FUZZ", "wfuzz -c -z file,wordlist.txt -d \"user=FUZZ\" URL"], "url": "https://wfuzz.readthedocs.io/"}, {"name": "FFuf", "desc": "أداة Fuzzing سريعة جداً مكتوبة بـ Go.", "cmds": ["ffuf -u URL/FUZZ -w wordlist.txt", "ffuf -u URL -H \"Host: FUZZ.target.com\" -w wordlist.txt"], "url": "https://github.com/ffuf/ffuf"}, {"name": "Nuclei", "desc": "ماسح ثغرات سريع وقابل للتخصيص بالقوالب.", "cmds": ["nuclei -u https://target.com", "nuclei -l urls.txt -t cves/", "nuclei -u URL -severity critical,high"], "url": "https://nuclei.projectdiscovery.io/"}, {"name": "XSSStrike", "desc": "أداة متقدمة لاكتشاف ثغرات XSS.", "cmds": ["python xsstrike.py -u \"URL?param=value\"", "python xsstrike.py -u URL --crawl"], "url": "https://github.com/s0md3v/XSStrike"}, {"name": "Wireshark", "desc": "أداة قوية لتحليل حزم البيانات والتقاطها.", "cmds": ["http.request (فلتر HTTP)", "tcp.flags.syn==1 (اتصالات جديدة)", "ip.addr == 192.168.1.1", "dns (فلتر DNS)", "tcp.port == 80"], "url": "https://www.wireshark.org/"}, {"name": "Tcpdump", "desc": "أداة سطر أوامر لالتقاط حزم الشبكة.", "cmds": ["tcpdump -i eth0", "tcpdump -i eth0 port 80", "tcpdump -i eth0 host 192.168.1.1", "tcpdump -w capture.pcap", "tcpdump -r capture.pcap"], "url": "https://www.tcpdump.org/"}, {"name": "Tshark", "desc": "نسخة سطر الأوامر من Wireshark.", "cmds": ["tshark -i eth0", "tshark -r file.pcap", "tshark -i eth0 -f \"port 80\"", "tshark -Y \"http.request\""], "url": "https://www.wireshark.org/docs/man-pages/tshark.html"}, {"name": "NetworkMiner", "desc": "أداة تحليل جنائي للشبكات واستخراج الملفات.", "cmds": ["تحليل ملفات PCAP", "استخراج الصور والملفات", "اكتشاف أنظمة التشغيل", "تتبع الجلسات"], "url": "https://www.netresec.com/index.ashx?page=NetworkMiner"}, {"name": "Ettercap", "desc": "أداة لهجمات Man-in-the-Middle وتحليل الشبكة.", "cmds": ["ettercap -T -q -i eth0", "ettercap -G (واجهة رسومية)", "ettercap -T -M arp:remote /target1/ /target2/"], "url": "https://www.ettercap-project.org/"}, {"name": "Bettercap", "desc": "أداة حديثة للهجمات على الشبكة والمراقبة.", "cmds": ["bettercap -iface eth0", "net.probe on", "net.sniff on", "arp.spoof on"], "url": "https://www.bettercap.org/"}, {"name": "Shodan", "desc": "محرك بحث للأجهزة المتصلة بالإنترنت.", "cmds": ["shodan search \"apache\"", "shodan host 1.1.1.1", "port:22 country:SA", "org:\"company name\""], "url": "https://www.shodan.io/"}, {"name": "Censys", "desc": "منصة بحث عن الأجهزة والشهادات.", "cmds": ["services.port: 443", "location.country: \"Saudi Arabia\"", "services.software.product: \"nginx\""], "url": "https://censys.io/"}, {"name": "Amass", "desc": "أداة قوية لاكتشاف النطاقات الفرعية.", "cmds": ["amass enum -d target.com", "amass enum -passive -d target.com", "amass intel -whois -d target.com"], "url": "https://github.com/owasp-amass/amass"}, {"name": "Subfinder", "desc": "أداة سريعة لاكتشاف النطاقات الفرعية.", "cmds": ["subfinder -d target.com", "subfinder -d target.com -o output.txt", "subfinder -dL domains.txt"], "url": "https://github.com/projectdiscovery/subfinder"}, {"name": "theHarvester", "desc": "أداة لجمع البريد الإلكتروني والنطاقات.", "cmds": ["theHarvester -d target.com -b google", "theHarvester -d target.com -b all", "theHarvester -d target.com -l 500"], "url": "https://github.com/laramies/theHarvester"}, {"name": "DNSRecon", "desc": "أداة لجمع معلومات DNS.", "cmds": ["dnsrecon -d target.com", "dnsrecon -d target.com -t axfr", "dnsrecon -d target.com -D wordlist.txt -t brt"], "url": "https://github.com/darkoperator/dnsrecon"}, {"name": "Fierce", "desc": "أداة لاكتشاف DNS والنطاقات.", "cmds": ["fierce --domain target.com", "fierce --domain target.com --subdomains"], "url": "https://github.com/mschwager/fierce"}, {"name": "Recon-ng", "desc": "إطار عمل كامل للاستطلاع.", "cmds": ["recon-ng", "workspaces create target", "modules load recon/domains-hosts/hackertarget", "run"], "url": "https://github.com/lanmaster53/recon-ng"}, {"name": "Ghidra", "desc": "أداة هندسة عكسية مجانية من NSA.", "cmds": ["تحليل الملفات التنفيذية", "Decompiler قوي", "دعم معماريات متعددة", "سكربتات Python/Java"], "url": "https://ghidra-sre.org/"}, {"name": "IDA Pro / IDA Free", "desc": "المعيار الذهبي في الهندسة العكسية.", "cmds": ["Disassembler متقدم", "تحليل الرسم البياني", "سكربتات Python (IDAPython)", "دعم الإضافات"], "url": "https://hex-rays.com/ida-free/"}, {"name": "Radare2", "desc": "إطار عمل مفتوح المصدر للهندسة العكسية.", "cmds": ["r2 binary_file", "aaa (تحليل كامل)", "pdf (طباعة الدالة)", "V (الوضع المرئي)"], "url": "https://rada.re/"}, {"name": "Binary Ninja", "desc": "منصة تحليل ثنائي حديثة.", "cmds": ["واجهة مستخدم حديثة", "تحليل آلي متقدم", "سكربتات Python", "دعم الإضافات"], "url": "https://binary.ninja/"}, {"name": "x64dbg", "desc": "مصحح أخطاء مفتوح المصدر لـ Windows.", "cmds": ["تصحيح أخطاء x86/x64", "تحليل ديناميكي", "نقاط توقف متقدمة", "تتبع البرامج"], "url": "https://x64dbg.com/"}, {"name": "OllyDbg", "desc": "مصحح أخطاء كلاسيكي لبرامج Windows 32-bit.", "cmds": ["تصحيح أخطاء x86", "تحليل الكود", "تعديل الذاكرة", "تتبع الاستدعاءات"], "url": "http://www.ollydbg.de/"}, {"name": "Autopsy", "desc": "منصة تحقيق جنائي رقمي شاملة.", "cmds": ["تحليل الأقراص الصلبة", "استرجاع الملفات المحذوفة", "تحليل التايم لاين", "استخراج البيانات الوصفية"], "url": "https://www.autopsy.com/"}, {"name": "Volatility", "desc": "أداة تحليل ذاكرة RAM.", "cmds": ["vol.py -f memdump.raw imageinfo", "vol.py -f memdump.raw --profile=Win10x64 pslist", "vol.py -f memdump.raw --profile=Win10x64 netscan", "vol.py -f memdump.raw --profile=Win10x64 filescan"], "url": "https://www.volatilityfoundation.org/"}, {"name": "FTK Imager", "desc": "أداة إنشاء صور جنائية للأقراص.", "cmds": ["إنشاء صور E01/DD", "استعراض الأدلة", "تصدير الملفات", "حساب الـ Hash"], "url": "https://www.exterro.com/ftk-imager"}, {"name": "Sleuth Kit", "desc": "مجموعة أدوات تحليل جنائي للأنظمة.", "cmds": ["mmls disk.img", "fls -r -o 2048 disk.img", "icat -o 2048 disk.img 12345", "tsk_recover -o 2048 disk.img output/"], "url": "https://www.sleuthkit.org/"}, {"name": "Foremost", "desc": "أداة استرجاع الملفات بناءً على التوقيعات.", "cmds": ["foremost -i disk.img", "foremost -t jpg,png -i disk.img", "foremost -i disk.img -o output/"], "url": "http://foremost.sourceforge.net/"}, {"name": "Plaso / Log2Timeline", "desc": "أداة إنشاء تايم لاين من مصادر متعددة.", "cmds": ["log2timeline.py timeline.plaso disk.img", "psort.py -o l2tcsv timeline.plaso", "pinfo.py timeline.plaso"], "url": "https://plaso.readthedocs.io/"}, {"name": "Maltego", "desc": "أداة تحليل العلاقات والروابط بين البيانات.", "cmds": ["تحليل الشبكات الاجتماعية", "ربط البيانات تلقائياً", "استخراج العلاقات", "تصور البيانات"], "url": "https://www.maltego.com/"}, {"name": "SpiderFoot", "desc": "أداة OSINT آلية شاملة.", "cmds": ["spiderfoot -l 127.0.0.1:5001", "فحص تلقائي للنطاقات", "جمع معلومات من 100+ مصدر", "تقارير مفصلة"], "url": "https://www.spiderfoot.net/"}, {"name": "Sherlock", "desc": "البحث عن أسماء المستخدمين عبر المنصات.", "cmds": ["sherlock username", "sherlock user1 user2 user3", "sherlock -o results.txt username"], "url": "https://github.com/sherlock-project/sherlock"}, {"name": "Holehe", "desc": "التحقق من البريد الإلكتروني عبر المنصات.", "cmds": ["holehe email@example.com", "التحقق من 120+ موقع", "اكتشاف الحسابات المرتبطة"], "url": "https://github.com/megadose/holehe"}, {"name": "GHunt", "desc": "أداة OSINT لحسابات Google.", "cmds": ["ghunt email email@gmail.com", "ghunt doc URL", "استخراج معلومات من Gmail"], "url": "https://github.com/mxrch/GHunt"}, {"name": "ExifTool", "desc": "استخراج البيانات الوصفية من الملفات.", "cmds": ["exiftool image.jpg", "exiftool -gps:all image.jpg", "exiftool -all= image.jpg"], "url": "https://exiftool.org/"}, {"name": "Creepy", "desc": "تتبع المواقع الجغرافية من الصور.", "cmds": ["تحليل الصور", "استخراج إحداثيات GPS", "عرض على الخريطة"], "url": "https://www.geocreepy.com/"}, {"name": "FOCA", "desc": "استخراج البيانات الوصفية من المستندات.", "cmds": ["تحليل PDF, DOC, XLS", "اكتشاف المستخدمين", "معلومات الخوادم", "البيانات المخفية"], "url": "https://github.com/ElevenPaths/FOCA"}, {"name": "Aircrack-ng", "desc": "مجموعة أدوات كاملة لاختبار أمان الشبكات اللاسلكية.", "cmds": ["airmon-ng start wlan0", "airodump-ng wlan0mon", "airodump-ng -c 6 --bssid XX:XX:XX:XX:XX:XX -w capture wlan0mon", "aircrack-ng -w wordlist.txt capture.cap"], "url": "https://www.aircrack-ng.org/"}, {"name": "Wifite", "desc": "أداة آلية لاختراق شبكات WiFi.", "cmds": ["wifite", "wifite --wpa --dict wordlist.txt", "wifite -e \"network_name\""], "url": "https://github.com/derv82/wifite2"}, {"name": "Reaver", "desc": "أداة لاستغلال ثغرات WPS.", "cmds": ["reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX", "reaver -i wlan0mon -b XX:XX:XX:XX:XX:XX -vv"], "url": "https://github.com/t6x/reaver-wps-fork-t6x"}, {"name": "Kismet", "desc": "نظام كشف الشبكات اللاسلكية والتنصت.", "cmds": ["kismet", "كشف الشبكات المخفية", "تحليل حركة الشبكة", "دعم GPS"], "url": "https://www.kismetwireless.net/"}, {"name": "Fern WiFi Cracker", "desc": "أداة رسومية لاختراق شبكات WiFi.", "cmds": ["واجهة رسومية سهلة", "هجمات WEP/WPA/WPS", "هجمات MITM"], "url": "https://github.com/savio-code/fern-wifi-cracker"}, {"name": "Fluxion", "desc": "أداة هجمات Evil Twin والتصيد.", "cmds": ["هجوم Evil Twin", "التصيد للحصول على كلمة المرور", "واجهة تفاعلية"], "url": "https://github.com/FluxionNetwork/fluxion"}, {"name": "Hydra", "desc": "أداة تخمين كلمات المرور عبر البروتوكولات المختلفة.", "cmds": ["hydra -l admin -P passwords.txt ssh://target", "hydra -L users.txt -P pass.txt ftp://target", "hydra -l admin -P pass.txt http-post-form \"...\"", "hydra -l user -P pass.txt rdp://target"], "url": "https://github.com/vanhauser-thc/thc-hydra"}, {"name": "John the Ripper", "desc": "أداة كسر كلمات المرور الشهيرة.", "cmds": ["john --wordlist=rockyou.txt hashes.txt", "john --format=NT hashes.txt", "john --show hashes.txt", "unshadow passwd shadow > combined.txt"], "url": "https://www.openwall.com/john/"}, {"name": "Hashcat", "desc": "أسرع أداة لكسر الـ Hashes باستخدام GPU.", "cmds": ["hashcat -m 0 hashes.txt wordlist.txt", "hashcat -m 1000 hashes.txt wordlist.txt", "hashcat -m 0 -a 3 hashes.txt ?a?a?a?a", "hashcat --show hashes.txt"], "url": "https://hashcat.net/hashcat/"}, {"name": "Medusa", "desc": "أداة تخمين كلمات المرور بالتوازي.", "cmds": ["medusa -h target -u admin -P pass.txt -M ssh", "medusa -H hosts.txt -U users.txt -P pass.txt -M ftp"], "url": "http://foofus.net/goons/jmk/medusa/medusa.html"}, {"name": "CeWL", "desc": "أداة إنشاء قوائم كلمات من المواقع.", "cmds": ["cewl -d 2 -m 5 https://target.com", "cewl -d 2 -m 5 -w wordlist.txt https://target.com", "cewl -e -a https://target.com"], "url": "https://github.com/digininja/CeWL"}, {"name": "Crunch", "desc": "أداة إنشاء قوائم كلمات مخصصة.", "cmds": ["crunch 8 8 -o wordlist.txt", "crunch 6 8 abc123 -o wordlist.txt", "crunch 8 8 -t pass@@@@"], "url": "https://github.com/jim3ma/crunch"}, {"name": "Nessus", "desc": "أشهر ماسح ثغرات تجاري في العالم.", "cmds": ["فحص شامل للشبكة", "تقارير احترافية", "تحديثات مستمرة للثغرات", "دعم الامتثال"], "url": "https://www.tenable.com/products/nessus"}, {"name": "OpenVAS", "desc": "ماسح ثغرات مفتوح المصدر قوي.", "cmds": ["gvm-setup", "gvm-start", "فحص شامل للشبكات", "تقارير مفصلة"], "url": "https://www.openvas.org/"}, {"name": "Nexpose", "desc": "ماسح ثغرات من Rapid7.", "cmds": ["فحص الشبكة", "تحليل المخاطر", "تكامل مع Metasploit", "تقارير الامتثال"], "url": "https://www.rapid7.com/products/nexpose/"}, {"name": "Qualys", "desc": "منصة سحابية لإدارة الثغرات.", "cmds": ["فحص الأصول", "إدارة الثغرات", "الامتثال المستمر", "تقارير تفصيلية"], "url": "https://www.qualys.com/"}, {"name": "Lynis", "desc": "أداة تدقيق أمان لأنظمة Linux/Unix.", "cmds": ["lynis audit system", "lynis show details", "lynis show suggestions"], "url": "https://cisofy.com/lynis/"}, {"name": "Trivy", "desc": "ماسح ثغرات للـ Containers والـ IaC.", "cmds": ["trivy image nginx:latest", "trivy fs .", "trivy config .", "trivy repo https://github.com/..."], "url": "https://trivy.dev/"}];
 // ===== رسومات المواضيع (أيقونات خطية 24×24) =====
 const TPATH={
@@ -693,6 +710,266 @@ const TOOLS_EXAM=[
 ['تريد رؤية حركة DNS و HTTP على جهازك:',['Wireshark','Hashcat','Ghidra','theHarvester'],0,'تحليل الحزم.'],
 ['تريد استخدام إطار جاهز لاستغلال ثغرة معروفة:',['Metasploit','Lynis','ExifTool','Foremost'],0,'msfconsole.'],
 ['تريد معرفة أين ظهر اسم مستخدم معين على الإنترنت:',['Sherlock','Masscan','x64dbg','Trivy'],0,'OSINT.']];
+// ================= محتوى إضافي: أمثلة وبنك أسئلة متنوع (المستوى المبتدئ) =================
+// أنواع الأسئلة: [سؤال,[خيارات],رقم الصحيح,شرح] | {t:'tf',q,a:true/false,e} | {t:'in',q,a:[إجابات مقبولة],ph,e} | {t:'ord',q,o:[بالترتيب الصحيح],e} | {sc:1,q,o:[خيارات],a:رقم,e}
+const EXTRA={};
+EXTRA['cyber-basics']={
+ex:[
+{t:'رسالة «البنك» المستعجلة',d:'تصلك رسالة SMS تقول إن حسابك سيُغلق خلال ساعة ما لم تضغط الرابط وتدخل بياناتك. الرابط يشبه اسم البنك لكن فيه حرف زائد.',l:'هذا تصيّد (Phishing) يستغل الاستعجال والخوف. لا تضغط، وادخل لتطبيق البنك بنفسك أو اتصل بالرقم الرسمي.'},
+{t:'فدية تشل مستشفى',d:'موظف يفتح مرفقاً باسم «فاتورة.pdf.exe»، فتُشفَّر ملفات المستشفى ويطلب المهاجم مبلغاً بالعملات الرقمية.',l:'برامج الفدية تضرب «التوافر». الوقاية: نسخ احتياطية منفصلة عن الشبكة، تحديثات، وتوعية الموظفين، وإظهار امتدادات الملفات.'},
+{t:'تعديل الدرجات',d:'طالب يخترق نظام الجامعة ويغيّر درجته من 55 إلى 95 دون أن يلاحظ أحد.',l:'هذا خرق «السلامة» (Integrity). الحماية: صلاحيات محدودة، سجلات تدقيق، وتواقيع رقمية أو بصمات Hash للبيانات المهمة.'}],
+bank:[
+{t:'tf',q:'كلمة المرور الطويلة البسيطة (جملة من 4 كلمات) غالباً أقوى من كلمة قصيرة معقدة مثل P@1x.',a:true,e:'الطول يرفع عدد الاحتمالات بشكل هائل، لذا عبارة المرور الطويلة أصعب في التخمين وأسهل في التذكر.'},
+{t:'tf',q:'إذا كان الموقع يبدأ بـ https فهو بالتأكيد موقع آمن وليس احتيالياً.',a:false,e:'القفل يعني أن الاتصال مشفر فقط، والمحتالون يحصلون على شهادات HTTPS بسهولة. تحقّق من اسم النطاق نفسه.'},
+{t:'tf',q:'التحقق بخطوتين (2FA) يحمي حسابك حتى لو سُرقت كلمة المرور.',a:true,e:'يحتاج المهاجم عاملاً ثانياً (رمز أو تطبيق أو مفتاح) لا يملكه، فتفشل أغلب محاولات الاستيلاء.'},
+{t:'tf',q:'المخترق ذو القبعة البيضاء يعمل بإذن صاحب النظام وهدفه إصلاح الثغرات.',a:true,e:'القبعة البيضاء = مختبر اختراق أخلاقي بتصريح مكتوب. السوداء = بدون إذن وبهدف الأذى.'},
+{sc:1,q:'اتصل بك شخص يقول إنه من الدعم الفني ويطلب رمز التحقق الذي وصلك للتو «لإصلاح حسابك». ما هذا؟',o:['هندسة اجتماعية','هجوم حجب خدمة','ثغرة SQL Injection','تحديث أمني رسمي'],a:0,e:'الهندسة الاجتماعية تخدع الإنسان بدل النظام. لا جهة رسمية تطلب رمز التحقق منك أبداً.'},
+{sc:1,q:'موقع متجر توقف عن العمل لساعات بسبب سيل ضخم من الطلبات الوهمية من آلاف الأجهزة. أي ركن من CIA تضرر؟',o:['السرية','السلامة','التوافر','عدم الإنكار'],a:2,e:'هجوم DDoS يمنع المستخدمين الشرعيين من الوصول، وهذا ضرب مباشر للتوافر (Availability).'},
+{sc:1,q:'تسربت قاعدة بيانات فيها أرقام هواتف وعناوين العملاء ونُشرت على الإنترنت. ما الركن المخترَق؟',o:['السرية','التوافر','السلامة','المصادقة'],a:0,e:'وصول غير المصرح لهم للبيانات = خرق السرية (Confidentiality).'},
+['أي مما يلي يُعد «عاملاً» من نوع «شيء تملكه» في المصادقة؟',['كلمة المرور','بصمة الإصبع','مفتاح أمان USB أو هاتفك','تاريخ ميلادك'],2,'عوامل المصادقة: شيء تعرفه (كلمة مرور)، شيء تملكه (هاتف/مفتاح)، شيء أنت عليه (بصمة).'],
+['ما الفرق بين الثغرة (Vulnerability) والتهديد (Threat)؟',['لا فرق بينهما','الثغرة نقطة ضعف، والتهديد جهة أو حدث قد يستغلها','التهديد نقطة ضعف، والثغرة هي المهاجم','الثغرة هي برنامج الحماية'],1,'الخطر (Risk) ينشأ عند اجتماع تهديد مع ثغرة. أغلق الثغرة يقلّ الخطر.'],
+['ما أفضل طريقة لحفظ كلمات مرور كثيرة ومختلفة؟',['كتابتها في ملف على سطح المكتب','استخدام نفس الكلمة لكل المواقع','مدير كلمات مرور موثوق','حفظها في رسائل الهاتف'],2,'مدير كلمات المرور يولّد كلمات قوية فريدة ويحفظها مشفرة، فتحتاج أن تتذكر كلمة رئيسية واحدة فقط.'],
+{t:'ord',q:'رتّب مراحل الهجوم السيبراني بشكل عام:',o:['الاستطلاع وجمع المعلومات','البحث عن ثغرة','استغلال الثغرة','البقاء والتوسع داخل النظام','إخفاء الآثار'],e:'هذه السلسلة تساعد المدافع أيضاً: كلما أوقفت المهاجم في مرحلة أبكر كان الضرر أقل.'},
+{t:'in',q:'ما الاختصار الإنجليزي لثالوث الأمن (السرية، السلامة، التوافر)؟',a:['CIA','C.I.A'],ph:'ثلاثة أحرف',e:'Confidentiality, Integrity, Availability.'},
+{t:'in',q:'ما اسم الهجوم الذي يغمر الخادم بطلبات من آلاف الأجهزة لإيقافه؟ (اكتب الاختصار)',a:['DDoS','DDOS'],ph:'مثال: XSS',e:'Distributed Denial of Service: حجب الخدمة الموزع.'},
+['لماذا تُعد التحديثات الأمنية مهمة؟',['لأنها تغيّر شكل البرنامج فقط','لأنها تسد ثغرات معروفة يستغلها المهاجمون','لأنها تزيد سرعة الإنترنت','ليست مهمة'],1,'أغلب الاختراقات تستغل ثغرات قديمة لها تحديث متوفر لكن لم يُثبَّت.']]};
+
+EXTRA['linux']={
+ex:[
+{t:'أين ذهبت مساحة القرص؟',d:'الخادم امتلأ فجأة. تريد معرفة أكبر المجلدات داخل /var.',c:'du -sh /var/* | sort -h | tail -5',l:'du يحسب حجم المجلدات و sort -h يرتبها حسب الحجم المقروء، و tail يعرض الأكبر. غالباً تجد ملفات السجلات (logs) هي السبب.'},
+{t:'من يحاول الدخول لخادمي؟',d:'تشك أن أحداً يجرّب كلمات مرور على SSH.',c:'grep "Failed password" /var/log/auth.log | tail -20',l:'grep يبحث عن النص داخل ملف السجل. كثرة المحاولات من نفس الـ IP علامة هجوم تخمين (Brute Force).'},
+{t:'سكربت لا يعمل',d:'كتبت backup.sh وعند تشغيله يظهر Permission denied.',c:'ls -l backup.sh\nchmod +x backup.sh\n./backup.sh',l:'الملف يحتاج صلاحية التنفيذ x. chmod +x يضيفها، ثم تشغله بـ ./'}],
+bank:[
+{t:'in',q:'ما الأمر الذي يعرض المجلد الحالي الذي تقف فيه؟',a:['pwd'],ph:'أمر من 3 أحرف',e:'pwd = Print Working Directory.'},
+{t:'in',q:'اكتب الأمر الذي يعرض كل الملفات بما فيها المخفية مع التفاصيل.',a:['ls -la','ls -al','ls -l -a','ls -a -l'],ph:'ls ...',e:'الخيار -l للتفاصيل و -a لإظهار الملفات المخفية التي تبدأ بنقطة.'},
+{t:'in',q:'اكتب الأمر الذي ينشئ مجلداً اسمه lab',a:['mkdir lab'],ph:'...',e:'mkdir = make directory.'},
+{t:'in',q:'اكتب الأمر الذي يبحث عن كلمة root داخل الملف /etc/passwd',a:['grep root /etc/passwd','grep "root" /etc/passwd',"grep 'root' /etc/passwd"],ph:'grep ...',e:'grep أداة البحث داخل النصوص، وستستخدمها يومياً في تحليل السجلات.'},
+{t:'in',q:'ما الأمر الذي يجعل الملف run.sh قابلاً للتنفيذ؟',a:['chmod +x run.sh','chmod u+x run.sh','chmod 755 run.sh','chmod 700 run.sh'],ph:'chmod ...',e:'chmod يغيّر الصلاحيات، و +x تضيف صلاحية التنفيذ.'},
+{t:'tf',q:'المستخدم root في لينكس هو صاحب أعلى صلاحيات في النظام.',a:true,e:'root يستطيع فعل أي شيء، لذلك نعمل بمستخدم عادي ونستخدم sudo عند الحاجة فقط.'},
+{t:'tf',q:'الأوامر في لينكس لا تفرّق بين الأحرف الكبيرة والصغيرة.',a:false,e:'لينكس حساس لحالة الأحرف: File.txt و file.txt ملفان مختلفان.'},
+{t:'tf',q:'الصلاحية 777 على ملف مهم ممارسة آمنة.',a:false,e:'777 تعني أن أي مستخدم يستطيع القراءة والكتابة والتنفيذ، وهذه ثغرة شائعة في الخوادم.'},
+['في الصلاحيات rwxr-x---، ماذا يستطيع «الآخرون» (others)؟',['كل شيء','القراءة فقط','القراءة والتنفيذ','لا شيء'],3,'آخر ثلاث خانات (---) للآخرين: لا قراءة ولا كتابة ولا تنفيذ.'],
+['الرقم 7 في chmod يعني:',['قراءة فقط','قراءة وكتابة','قراءة وكتابة وتنفيذ','تنفيذ فقط'],2,'r=4 و w=2 و x=1، والمجموع 7.'],
+['ماذا يفعل الرمز | (Pipe) في الطرفية؟',['يحذف الملف','يرسل مخرجات أمر ليكون مدخلاً لأمر آخر','يشغل الأمر كـ root','يحفظ المخرجات في ملف'],1,'مثال: cat log | grep error. وهي من أقوى أدوات لينكس.'],
+['أي مجلد يحتوي ملفات إعدادات النظام عادة؟',['/home','/etc','/tmp','/bin'],1,'/etc فيه إعدادات النظام والخدمات مثل passwd و ssh.'],
+{sc:1,q:'وجدت في خادم ملفاً اسمه .hidden_miner داخل /tmp يستهلك المعالج 100%. أي أمر يساعدك أولاً على رؤية العمليات التي تستهلك الموارد؟',o:['top أو htop','mkdir','cd /tmp','echo hello'],a:0,e:'top يعرض العمليات وما تستهلكه لحظياً، فتعرف رقم العملية (PID) ثم توقفها وتحقق من مصدرها.'},
+{t:'ord',q:'رتّب خطوات تثبيت أداة على أوبنتو بالطريقة الصحيحة:',o:['sudo apt update','sudo apt install nmap','nmap --version'],e:'حدّث قائمة الحزم أولاً، ثم ثبّت، ثم تحقق أن الأداة تعمل.'},
+{t:'in',q:'ما الأمر الذي ينقلك إلى مجلدك الشخصي مباشرة؟ (أقصر صيغة)',a:['cd','cd ~'],ph:'...',e:'cd وحدها أو cd ~ تعيدك إلى /home/اسمك.'}]};
+
+EXTRA['programming']={
+ex:[
+{t:'فاحص منافذ صغير',d:'بايثون تكفي لكتابة أداة تتحقق إن كان منفذ مفتوحاً على جهازك.',c:'import socket\ns = socket.socket()\ns.settimeout(1)\nprint("open" if s.connect_ex(("127.0.0.1", 22)) == 0 else "closed")',l:'connect_ex تعيد 0 عند نجاح الاتصال. هذه فكرة أدوات مثل Nmap لكن بشكل مبسط. جرّبها على أجهزتك فقط.'},
+{t:'أتمتة قراءة السجلات',d:'تريد عدّ محاولات الدخول الفاشلة لكل IP.',c:'from collections import Counter\nips = Counter()\nfor line in open("auth.log"):\n    if "Failed password" in line:\n        ips[line.split()[-4]] += 1\nprint(ips.most_common(5))',l:'البرمجة توفر عليك ساعات. سطور قليلة تكشف أكثر المهاجمين نشاطاً.'}],
+bank:[
+{t:'tf',q:'بايثون من أشهر اللغات في الأمن السيبراني لسهولتها وكثرة مكتباتها.',a:true,e:'تُستخدم لكتابة أدوات الفحص والأتمتة وتحليل البيانات والاستغلال.'},
+{t:'tf',q:'لا تحتاج البرمجة أبداً لتعمل في الأمن السيبراني.',a:false,e:'يمكنك البدء بدونها، لكن فهم الكود ضروري لفهم الثغرات وكتابة أدواتك وقراءة الاستغلالات.'},
+{t:'in',q:'اكتب أمر بايثون الذي يطبع النص hello',a:['print("hello")',"print('hello')"],ph:'print(...)',e:'print تعرض المخرجات على الشاشة.'},
+{t:'in',q:'ما اسم المكتبة في بايثون للاتصال بالشبكة (المنافذ والاتصالات)؟',a:['socket'],ph:'import ...',e:'socket أساس أدوات الشبكات، وعليها بُنيت أدوات كثيرة.'},
+['ما ناتج: len("cyber")؟',['4','5','6','خطأ'],1,'len تعيد عدد الأحرف، وكلمة cyber فيها 5 أحرف.'],
+['أي هيكل في بايثون يخزّن أزواج «مفتاح: قيمة»؟',['list','tuple','dict','str'],2,'القاموس dict مثل {"port":22, "service":"ssh"}.'],
+['لماذا يتعلم مختبر اختراق الويب JavaScript؟',['لتصميم الشعارات','لأن ثغرات مثل XSS تعتمد عليها في المتصفح','لأنها لغة قواعد البيانات','لتسريع الإنترنت'],1,'JavaScript تعمل في متصفح الضحية، وفهمها ضروري لاكتشاف واستغلال XSS.'],
+['ما فائدة لغة Bash لمختص الأمن؟',['أتمتة أوامر لينكس في سكربتات','تصميم واجهات','لا فائدة','تحرير الصور'],0,'Bash تربط الأوامر معاً وتؤتمت المهام المتكررة على الخوادم.'],
+{sc:1,q:'تريد تجربة 1000 اسم مجلد على موقعك (بإذن) لمعرفة الموجود منها. ما الطريقة الأذكى؟',o:['تجربتها يدوياً واحداً واحداً','حلقة for في بايثون أو أداة جاهزة مثل ffuf','إرسال إيميل للمطور','لا يمكن ذلك'],a:1,e:'الحلقات والأدوات تؤتمت المهام المتكررة، وهذه هي قوة البرمجة في الأمن.'},
+{t:'ord',q:'رتّب خطوات كتابة أداة بايثون بسيطة:',o:['حدد المشكلة التي تحلها','اكتب الكود','جرّبه في مختبرك','أصلح الأخطاء وحسّنه'],e:'ابدأ صغيراً وجرّب في بيئة آمنة، ثم طوّر.'},
+['ما الذي يطبعه: for i in range(3): print(i)',['1 2 3','0 1 2','0 1 2 3','3'],1,'range(3) تبدأ من 0 وتنتهي قبل 3.']]};
+
+EXTRA['networking']={
+ex:[
+{t:'ماذا يحدث عندما تكتب google.com؟',d:'المتصفح يسأل DNS عن عنوان IP، ثم يفتح اتصال TCP (مصافحة ثلاثية) على المنفذ 443، ثم يتفق مع الخادم على التشفير TLS، وبعدها يطلب الصفحة عبر HTTP.',l:'كل خطوة هنا طبقة من نموذج OSI، وكل طبقة لها هجماتها: تزوير DNS، اعتراض الاتصال، شهادات مزيفة...'},
+{t:'اعرف عنوانك',d:'أوامر سريعة لمعرفة إعدادات شبكتك.',c:'ip a          # عناوين الجهاز (لينكس)\nip route      # البوابة الافتراضية\nnslookup example.com   # سؤال DNS\nping -c 3 8.8.8.8      # هل يوجد اتصال؟',l:'قبل أي فحص اعرف شبكتك: عنوانك، البوابة، ومدى الشبكة.'},
+{t:'شبكة المقهى',d:'في شبكة واي فاي عامة يستطيع أي شخص في نفس الشبكة محاولة التنصت أو هجوم الرجل في المنتصف.',l:'استخدم مواقع HTTPS فقط، وتجنب إدخال بيانات حساسة، واستخدم VPN موثوقاً.'}],
+bank:[
+{t:'in',q:'ما رقم المنفذ الافتراضي لخدمة SSH؟',a:['22'],ph:'رقم',e:'SSH للدخول الآمن عن بعد على المنفذ 22.'},
+{t:'in',q:'ما رقم المنفذ الافتراضي لـ HTTPS؟',a:['443'],ph:'رقم',e:'HTTP على 80 و HTTPS على 443.'},
+{t:'in',q:'ما رقم منفذ DNS؟',a:['53'],ph:'رقم',e:'DNS يستخدم المنفذ 53 (UDP غالباً و TCP أحياناً).'},
+{t:'in',q:'اكتب الأمر الذي يرسل 4 حزم اختبار إلى 8.8.8.8 في لينكس.',a:['ping -c 4 8.8.8.8'],ph:'ping ...',e:'-c يحدد عدد الحزم، وبدونه يستمر ping حتى توقفه.'},
+{t:'tf',q:'بروتوكول UDP يضمن وصول كل الحزم بالترتيب.',a:false,e:'هذا TCP. أما UDP فسريع بلا ضمانات، ويناسب البث والألعاب و DNS.'},
+{t:'tf',q:'العنوان 192.168.1.10 عنوان خاص لا يُستخدم مباشرة على الإنترنت.',a:true,e:'النطاقات الخاصة: 10.x و 172.16-31.x و 192.168.x، وتخرج للإنترنت عبر NAT.'},
+{t:'tf',q:'عنوان MAC مرتبط ببطاقة الشبكة ويُستخدم داخل الشبكة المحلية.',a:true,e:'IP للتوجيه بين الشبكات، و MAC للتسليم داخل الشبكة المحلية (الطبقة الثانية).'},
+{t:'ord',q:'رتّب خطوات المصافحة الثلاثية في TCP:',o:['SYN','SYN-ACK','ACK'],e:'العميل يرسل SYN، الخادم يرد SYN-ACK، العميل يؤكد بـ ACK. وأداة Nmap تستغل هذا في فحص المنافذ.'},
+{t:'ord',q:'رتّب طبقات TCP/IP من الأسفل إلى الأعلى:',o:['الوصول للشبكة (Network Access)','الإنترنت (IP)','النقل (TCP/UDP)','التطبيقات (HTTP, DNS)'],e:'كل طبقة تخدم الطبقة التي فوقها.'},
+['أي جهاز يربط شبكتك المنزلية بالإنترنت ويوجه الحزم بين الشبكات؟',['Switch','Router','Hub','Repeater'],1,'الراوتر يعمل في طبقة الشبكة ويوجه بين الشبكات، أما السويتش فداخل الشبكة نفسها.'],
+['ما وظيفة DHCP؟',['ترجمة الأسماء إلى عناوين','توزيع عناوين IP تلقائياً على الأجهزة','تشفير الاتصال','حجب المواقع'],1,'DHCP يعطي كل جهاز عنوان IP والبوابة و DNS تلقائياً.'],
+['كم عدد عناوين الأجهزة المتاحة في الشبكة 192.168.1.0/24؟',['256','254','255','24'],1,'/24 = 256 عنواناً، ناقص عنوان الشبكة وعنوان البث = 254.'],
+{sc:1,q:'في شبكة عامة، شخص يوهم الأجهزة أن جهازه هو الراوتر ليمر كل الاتصال عبره. ما اسم هذا الهجوم؟',o:['ARP Spoofing (رجل في المنتصف)','SQL Injection','Phishing','Brute Force'],a:0,e:'تزوير ARP يربط عنوان IP البوابة بـ MAC المهاجم، فيمر الاتصال عبره.'},
+{sc:1,q:'كتبت اسم موقع البنك فظهر لك موقع مزيف بنفس الشكل رغم أن العنوان صحيح. ما الهجوم المحتمل؟',o:['DNS Spoofing / تسميم DNS','XSS','DDoS','Keylogger'],a:0,e:'تزوير إجابات DNS يحول الاسم الصحيح إلى IP المهاجم. HTTPS والتحقق من الشهادة يكشفان ذلك غالباً.'}]};
+// ================= محتوى إضافي: المستوى المتوسط و Blue Team =================
+EXTRA['pentest-basics']={
+ex:[
+{t:'عقد قبل أي ضغطة زر',d:'شركة تطلب اختبار موقعها. قبل البدء توقعون وثيقة «نطاق العمل» تحدد: العناوين المسموحة، الأوقات، الأساليب الممنوعة (مثل حجب الخدمة)، وجهة الاتصال عند الطوارئ.',l:'بدون تصريح مكتوب يصبح الاختبار جريمة حتى لو كانت نيتك جيدة.'},
+{t:'من فحص إلى تقرير',d:'وجدت بـ Nmap منفذ 21 (FTP) يسمح بالدخول المجهول anonymous، وفيه ملف نسخة احتياطية لقاعدة البيانات.',c:'nmap -sV -p21 10.10.10.5\nftp 10.10.10.5   # user: anonymous',l:'في التقرير اكتب: الوصف، الخطورة (عالية)، الأثر (تسرب بيانات)، خطوات إعادة الإنتاج، والإصلاح (تعطيل الدخول المجهول).'}],
+bank:[
+{t:'ord',q:'رتّب مراحل اختبار الاختراق:',o:['الاتفاق وتحديد النطاق','جمع المعلومات (Recon)','الفحص والتعداد','الاستغلال','ما بعد الاستغلال','كتابة التقرير'],e:'التقرير هو المنتج الحقيقي الذي يدفع العميل ثمنه.'},
+{t:'tf',q:'يجوز فحص أي موقع على الإنترنت ما دمت لا تسرق بيانات.',a:false,e:'الفحص بدون إذن غير قانوني في أغلب الدول. تدرّب على منصات مثل TryHackMe و HackTheBox أو مختبرك.'},
+{t:'tf',q:'الاختبار من نوع Black Box يعني أن المختبر لا يملك معلومات مسبقة عن النظام.',a:true,e:'Black: بدون معلومات، Grey: معلومات جزئية، White: وصول كامل للكود والتوثيق.'},
+{t:'in',q:'اكتب أمر Nmap لاكتشاف إصدارات الخدمات على الهدف 10.0.0.5',a:['nmap -sV 10.0.0.5'],ph:'nmap ...',e:'-sV يكشف اسم الخدمة وإصدارها، وهي أهم معلومة للبحث عن ثغرات معروفة.'},
+{t:'in',q:'اكتب أمر Nmap لفحص كل المنافذ (65535) على 10.0.0.5',a:['nmap -p- 10.0.0.5','nmap -p 1-65535 10.0.0.5','nmap -p1-65535 10.0.0.5'],ph:'nmap ...',e:'افتراضياً يفحص Nmap أشهر 1000 منفذ فقط، و -p- يفحصها كلها.'},
+{t:'in',q:'ما الاختصار المستخدم لقاعدة بيانات الثغرات المعروفة عالمياً (مثل CVE-2021-44228)؟',a:['CVE'],ph:'3 أحرف',e:'Common Vulnerabilities and Exposures: رقم فريد لكل ثغرة معلنة.'},
+['ما الفرق بين فحص الثغرات واختبار الاختراق؟',['لا فرق','الفحص آلي يجد الثغرات المحتملة، والاختبار يثبت استغلالها وأثرها يدوياً','الاختبار أسرع دائماً','الفحص غير قانوني'],1,'الفاحص يعطيك قائمة، والمختبر يتحقق ويربط الثغرات ليبين الخطر الحقيقي.'],
+['ما معنى «Reverse Shell»؟',['الهدف يتصل بجهاز المهاجم ويعطيه سطر أوامر','حذف الملفات','نسخة احتياطية','جدار حماية'],0,'يُستخدم لأن الجدران النارية تمنع الاتصالات الواردة غالباً وتسمح بالصادرة.'],
+['ما مقياس CVSS؟',['لغة برمجة','نظام لتقييم خطورة الثغرات من 0 إلى 10','أداة فحص','نوع تشفير'],1,'CVSS يساعد على ترتيب أولويات الإصلاح: 9 فما فوق حرجة.'],
+{sc:1,q:'أثناء الاختبار وجدت ملفاً فيه بيانات بطاقات عملاء حقيقية. ماذا تفعل؟',o:['تحمّله لتثبت الثغرة','توقف وتبلغ جهة الاتصال فوراً حسب الاتفاق، ولا تحتفظ بالبيانات','تنشره لتحذير الناس','تتجاهله'],a:1,e:'الأخلاقيات أولاً: أثبت الوصول بأقل قدر ممكن وأبلغ فوراً عن البيانات الحساسة.'},
+{sc:1,q:'وجدت خدمة vsftpd 2.3.4 على الهدف. ما خطوتك التالية المنطقية؟',o:['البحث عن ثغرات معروفة لهذا الإصدار (searchsploit / CVE)','إعادة تشغيل الخادم','تغيير كلمة مرور المدير','حذف الخدمة'],a:0,e:'الإصدار القديم مفتاح: هذا الإصدار تحديداً معروف بباب خلفي. ابحث بـ searchsploit vsftpd.'}]};
+
+EXTRA['web-programming']={
+ex:[
+{t:'كيف تبدو طلبات HTTP',d:'كل ما تفعله في الموقع يتحول إلى طلبات نصية يمكنك قراءتها وتعديلها بـ Burp.',c:'POST /login HTTP/1.1\nHost: shop.local\nCookie: session=abc123\nContent-Type: application/x-www-form-urlencoded\n\nuser=ali&pass=12345',l:'إذا فهمت شكل الطلب تفهم أين يمكن حقن المدخلات: الرابط، الهيدرات، الكوكيز، والجسم.'},
+{t:'كود يقرأ المدخلات بأمان',d:'الفرق بين كود ضعيف وكود آمن في استعلام قاعدة البيانات.',c:'# ضعيف\nq = "SELECT * FROM users WHERE name=\'" + name + "\'"\n# آمن (استعلام مُهيّأ)\ncur.execute("SELECT * FROM users WHERE name=%s", (name,))',l:'لا تبنِ الاستعلام بلصق مدخلات المستخدم. الاستعلامات المهيأة تمنع SQL Injection.'}],
+bank:[
+{t:'in',q:'ما طريقة HTTP المستخدمة عادة لإرسال بيانات نموذج تسجيل الدخول؟',a:['POST'],ph:'GET أو ...',e:'GET لجلب البيانات وتظهر معاملاته في الرابط، و POST يرسلها في جسم الطلب.'},
+{t:'in',q:'ما رمز حالة HTTP الذي يعني «غير موجود»؟',a:['404'],ph:'رقم',e:'200 نجاح، 301/302 تحويل، 403 ممنوع، 404 غير موجود، 500 خطأ في الخادم.'},
+{t:'in',q:'ما رمز حالة HTTP الذي يعني «ممنوع» (Forbidden)؟',a:['403'],ph:'رقم',e:'403 يعني أن المورد موجود لكن ليس لديك صلاحية.'},
+{t:'tf',q:'الكوكيز (Cookies) تُستخدم غالباً لحفظ جلسة تسجيل الدخول.',a:true,e:'لذلك سرقة كوكي الجلسة (مثلاً عبر XSS) قد تعني الدخول لحساب الضحية.'},
+{t:'tf',q:'التحقق من المدخلات في JavaScript داخل المتصفح يكفي لحماية الخادم.',a:false,e:'المهاجم يتجاوز المتصفح ويرسل الطلب مباشرة (بـ Burp مثلاً). التحقق يجب أن يكون في الخادم.'},
+{t:'tf',q:'الخيار HttpOnly في الكوكي يمنع JavaScript من قراءتها.',a:true,e:'هذا يقلل أثر XSS على سرقة الجلسة.'},
+['ما اللغة التي تحدد بنية صفحة الويب؟',['CSS','HTML','SQL','Python'],1,'HTML للبنية، CSS للتنسيق، JavaScript للتفاعل.'],
+['أي لغة تُستخدم للاستعلام من قواعد البيانات العلائقية؟',['PHP','SQL','HTML','CSS'],1,'SQL، وفهمها أساسي لاستغلال ومنع SQL Injection.'],
+['ما وظيفة الهيدر Host في طلب HTTP؟',['يحدد الموقع (النطاق) المطلوب على الخادم','يحدد كلمة المرور','يشفّر الطلب','يحدد المتصفح'],0,'خادم واحد قد يستضيف مواقع كثيرة، و Host يحدد أيها تقصد.'],
+{t:'ord',q:'رتّب ما يحدث عند تسجيل الدخول:',o:['المستخدم يرسل اسم المستخدم وكلمة المرور','الخادم يتحقق منها في قاعدة البيانات','الخادم ينشئ جلسة ويرسل كوكي','المتصفح يرسل الكوكي مع كل طلب لاحق'],e:'كل خطوة هنا نقطة اختبار: التخمين، الحقن، قوة رقم الجلسة، وحماية الكوكي.'}]};
+
+EXTRA['web-pentest']={
+ex:[
+{t:'IDOR: غيّر رقماً واحداً',d:'رابط فاتورتك هو <code dir="ltr">/invoice?id=1052<\/code>. غيّرته إلى <code dir="ltr">1051<\/code> فظهرت فاتورة شخص آخر.',l:'هذه ثغرة IDOR (مرجع كائن مباشر غير آمن). الإصلاح: الخادم يتحقق أن الفاتورة تخص المستخدم المسجل.'},
+{t:'XSS في خانة البحث',d:'كتبت في البحث نصاً فيه وسم script فنُفِّذ في الصفحة.',c:'<script>alert(document.domain)<\/script>',l:'الموقع يعرض مدخلاتك دون ترميز. الإصلاح: ترميز المخرجات (Output Encoding) وسياسة CSP.'},
+{t:'تسجيل دخول يتجاوز كلمة المرور',d:'في نموذج دخول ضعيف، وضع المختبر في خانة المستخدم:',c:"admin' -- ",l:'علامة -- تجعل بقية الاستعلام تعليقاً فيُتجاوز فحص كلمة المرور. الإصلاح: استعلامات مهيأة.'}],
+bank:[
+{t:'in',q:'ما اسم المشروع المفتوح الذي ينشر قائمة أخطر 10 ثغرات ويب؟',a:['OWASP','OWASP Top 10'],ph:'5 أحرف',e:'OWASP Top 10 مرجع أساسي لكل مختبر ويب.'},
+{t:'in',q:'اكتب أمر sqlmap الأساسي لفحص الرابط http://test.local/item?id=1',a:['sqlmap -u "http://test.local/item?id=1"','sqlmap -u http://test.local/item?id=1',"sqlmap -u 'http://test.local/item?id=1'"],ph:'sqlmap ...',e:'-u يحدد الرابط، ثم يجرب sqlmap أنواع الحقن تلقائياً. على أهداف مصرح بها فقط.'},
+{t:'in',q:'اكتب أمر gobuster لتخمين المجلدات على http://test.local بالقائمة words.txt',a:['gobuster dir -u http://test.local -w words.txt'],ph:'gobuster dir ...',e:'dir لوضع المجلدات، -u للرابط، -w لقائمة الكلمات.'},
+{t:'tf',q:'ثغرة SSRF تجعل الخادم يرسل طلبات إلى عناوين يختارها المهاجم، حتى الداخلية منها.',a:true,e:'خطيرة في السحابة لأنها قد تصل إلى خدمات البيانات الوصفية الداخلية وتسرق مفاتيح.'},
+{t:'tf',q:'CSRF تجبر متصفح الضحية المسجل على تنفيذ طلب لم يقصده.',a:true,e:'الحماية: رموز CSRF عشوائية وخاصية SameSite في الكوكيز.'},
+{t:'tf',q:'Stored XSS أخطر عادة من Reflected XSS لأنه يُخزَّن ويصيب كل من يزور الصفحة.',a:true,e:'مثل تعليق خبيث يُنفذ عند كل زائر.'},
+{sc:1,q:'موقع يعرض ملفات بالرابط /view?file=report.pdf. جربت file=../../../../etc/passwd فظهر محتوى الملف. ما الثغرة؟',o:['Path Traversal / LFI','XSS','CSRF','DDoS'],a:0,e:'التنقل بين المجلدات بـ ../ للوصول لملفات خارج المسموح. الإصلاح: قائمة ملفات مسموحة وعدم تمرير المسار مباشرة.'},
+{sc:1,q:'نموذج رفع صورة يقبل ملف shell.php ويمكنك فتحه من /uploads/shell.php فيُنفَّذ. ما الثغرة؟',o:['رفع ملفات غير مقيد (File Upload) يؤدي لتنفيذ أوامر','IDOR','Open Redirect','Clickjacking'],a:0,e:'الإصلاح: التحقق من النوع الحقيقي، إعادة تسمية الملفات، ومنع التنفيذ في مجلد الرفع.'},
+{sc:1,q:'غيّرت في طلب الشراء السعر price=500 إلى price=1 فقبله الخادم. ما المشكلة؟',o:['الخادم يثق بقيم يرسلها العميل (منطق الأعمال)','XSS','SQL Injection','مشكلة في DNS'],a:0,e:'ثغرات منطق الأعمال: السعر يجب أن يُحسب في الخادم لا أن يُقبل من الطلب.'},
+['ما الأداة الأشهر لاعتراض طلبات الويب وتعديلها؟',['Wireshark','Burp Suite','Nmap','John'],1,'Burp يقف بين المتصفح والموقع ويتيح لك تعديل كل طلب.'],
+['ما أفضل حماية من SQL Injection؟',['إخفاء رسائل الخطأ فقط','الاستعلامات المهيأة (Prepared Statements)','تغيير اسم قاعدة البيانات','HTTPS'],1,'إخفاء الأخطاء لا يمنع الحقن الأعمى. الاستعلام المهيأ يفصل الكود عن البيانات.'],
+{t:'ord',q:'رتّب منهجية اختبار تطبيق ويب:',o:['استكشاف الموقع وفهم وظائفه','تحديد نقاط الإدخال','تجربة الثغرات على كل نقطة','إثبات الأثر','كتابة التقرير والإصلاح'],e:'افهم التطبيق قبل أن تهاجمه، فأخطر الثغرات منطقية وليست آلية.'}]};
+
+EXTRA['active-directory']={
+ex:[
+{t:'Kerberoasting باختصار',d:'أي مستخدم عادي في الدومين يطلب تذكرة خدمة لحساب خدمة (SPN)، والتذكرة مشفرة بكلمة مرور ذلك الحساب، فيكسرها المهاجم دون اتصال.',c:'GetUserSPNs.py corp.local/ali:Pass123 -request\nhashcat -m 13100 hashes.txt rockyou.txt',l:'الحماية: كلمات مرور طويلة جداً لحسابات الخدمة أو gMSA، ومراقبة طلبات التذاكر غير المعتادة.'},
+{t:'كلمة مرور في ملف مشترك',d:'وجد المختبر سكربت في مجلد SYSVOL فيه كلمة مرور مدير محلية.',l:'المجلدات المشتركة كنز للمهاجم. راجعها دورياً ولا تضع أسراراً في السكربتات.'}],
+bank:[
+{t:'tf',q:'متحكم الدومين (Domain Controller) هو الخادم الذي يدير المصادقة في Active Directory.',a:true,e:'لذلك السيطرة عليه تعني غالباً السيطرة على الشبكة كلها.'},
+{t:'tf',q:'Kerberos يرسل كلمة المرور نصاً واضحاً عبر الشبكة.',a:false,e:'Kerberos يعتمد على التذاكر والتشفير، لكن له هجمات خاصة مثل Kerberoasting و Golden Ticket.'},
+{t:'tf',q:'هجوم Pass-the-Hash يستخدم بصمة كلمة المرور (NTLM Hash) للدخول دون معرفة كلمة المرور نفسها.',a:true,e:'لذلك حماية الـ Hashes مهمة مثل حماية كلمات المرور.'},
+{t:'in',q:'ما اسم الأداة التي ترسم علاقات AD وتكشف أقصر طريق لـ Domain Admin؟',a:['BloodHound','Bloodhound'],ph:'اسم الأداة',e:'BloodHound يحول آلاف العلاقات إلى خريطة رسومية للمسارات الخطيرة.'},
+{t:'in',q:'ما اسم المجموعة الأعلى صلاحية في الدومين؟ (بالإنجليزية)',a:['Domain Admins','Domain Admin','Enterprise Admins'],ph:'... Admins',e:'Domain Admins تملك التحكم الكامل في الدومين.'},
+{t:'in',q:'ما رقم المنفذ الافتراضي لـ Kerberos؟',a:['88'],ph:'رقم',e:'Kerberos على المنفذ 88، و LDAP على 389، و SMB على 445.'},
+['ما وظيفة LDAP في Active Directory؟',['تشفير القرص','الاستعلام عن الكائنات (المستخدمين والمجموعات والأجهزة)','تصفح الإنترنت','إرسال البريد'],1,'المهاجم يستخدم LDAP لتعداد المستخدمين والمجموعات بعد دخوله.'],
+['ماذا تفعل أداة Responder في الشبكة المحلية؟',['تفحص المواقع','تنتحل ردود LLMNR/NBT-NS لالتقاط بصمات كلمات المرور','تحلل البرمجيات الخبيثة','تنشئ تقارير'],1,'الحماية: تعطيل LLMNR و NBT-NS وتفعيل توقيع SMB.'],
+{sc:1,q:'حصلت على حساب مستخدم عادي في الدومين. ما الخطوة الأولى المنطقية؟',o:['تعداد الدومين: المستخدمين والمجموعات والصلاحيات (BloodHound / LDAP)','حذف المستخدمين','إطفاء متحكم الدومين','تغيير خلفية الأجهزة'],a:0,e:'الاستطلاع الداخلي يكشف المسار نحو الصلاحيات العليا.'},
+{t:'ord',q:'رتّب مسار هجوم نموذجي في AD:',o:['الحصول على حساب أولي','تعداد الدومين','الحصول على بيانات اعتماد إضافية','التنقل الجانبي بين الأجهزة','الوصول إلى Domain Admin'],e:'المدافع يكسر هذه السلسلة بأقل الصلاحيات، وتقسيم الشبكة، والمراقبة.'}]};
+
+EXTRA['malware-analysis']={
+ex:[
+{t:'تحليل ثابت أولي',d:'وصلك ملف مشبوه. قبل تشغيله اجمع معلومات عنه.',c:'sha256sum sample.exe\nstrings -n 8 sample.exe | less\nfile sample.exe',l:'البصمة تبحث بها في VirusTotal، و strings قد تكشف روابط أو عناوين IP أو أوامر داخل الملف.'},
+{t:'تحليل ديناميكي آمن',d:'شغّل العينة في جهاز افتراضي معزول عن الشبكة الحقيقية، مع لقطة (Snapshot) للرجوع، وراقب العمليات والملفات والاتصالات.',l:'لا تحلل أبداً على جهازك الأساسي. استخدم بيئة مثل FLARE-VM أو REMnux.'}],
+bank:[
+{t:'tf',q:'التحليل الثابت يعني فحص الملف دون تشغيله.',a:true,e:'الثابت: strings، الهيدرات، التفكيك. الديناميكي: تشغيله في بيئة معزولة ومراقبة سلوكه.'},
+{t:'tf',q:'يمكن تحليل البرمجيات الخبيثة بأمان على جهازك الشخصي ما دام مضاد الفيروسات يعمل.',a:false,e:'استخدم دائماً جهازاً افتراضياً معزولاً مع لقطة للاستعادة.'},
+{t:'tf',q:'البرامج المضغوطة أو المشفرة (Packed) تخفي كودها الحقيقي عن التحليل الثابت.',a:true,e:'علامات ذلك: قلة النصوص المقروءة وارتفاع العشوائية (Entropy). أدوات مثل DIE تكشف نوع الضغط.'},
+{t:'in',q:'اكتب الأمر الذي يستخرج النصوص المقروءة من الملف sample.exe في لينكس.',a:['strings sample.exe'],ph:'... sample.exe',e:'strings خطوة أولى سريعة في كل تحليل.'},
+{t:'in',q:'ما اسم الموقع الشهير لفحص الملفات بعشرات مضادات الفيروسات عبر بصمتها؟',a:['VirusTotal','Virus Total','virustotal.com'],ph:'اسم الموقع',e:'ابحث بالبصمة SHA256 بدل رفع ملفات سرية.'},
+{t:'in',q:'ما اسم أداة وكالة NSA المجانية للهندسة العكسية؟',a:['Ghidra'],ph:'اسم الأداة',e:'Ghidra تفكك الملفات التنفيذية وتحولها لكود شبيه بلغة C.'},
+['ما الغرض من قواعد YARA؟',['تشفير الملفات','وصف أنماط تميز عائلات البرمجيات الخبيثة لاكتشافها','تسريع المعالج','حذف السجلات'],1,'YARA تبحث عن نصوص أو بايتات مميزة في الملفات أو الذاكرة.'],
+['ما مؤشرات الاختراق (IOCs)؟',['أسماء المبرمجين','آثار مثل البصمات وعناوين IP والنطاقات تدل على نشاط خبيث','أنواع المعالجات','إعدادات الشاشة'],1,'تُشارك IOCs بين الفرق لاكتشاف نفس الهجوم في أماكن أخرى.'],
+['ما نوع البرمجية الخبيثة التي تنتشر تلقائياً بين الأجهزة دون تدخل المستخدم؟',['Trojan','Worm (دودة)','Adware','Keylogger'],1,'الدودة تنسخ نفسها عبر الشبكة، مثل WannaCry الذي استغل SMB.'],
+{sc:1,q:'عند تشغيل العينة في المختبر لاحظت أنها تتصل كل 60 ثانية بنطاق غريب وترسل بيانات قليلة. ماذا يعني هذا غالباً؟',o:['اتصال بخادم قيادة وتحكم (C2 Beaconing)','تحديث عادي لويندوز','خطأ في الشبكة','لا شيء مهم'],a:0,e:'الاتصال الدوري المنتظم علامة كلاسيكية على C2. سجّل النطاق كمؤشر اختراق.'},
+{t:'ord',q:'رتّب خطوات تحليل عينة مشبوهة:',o:['أخذ البصمة والبحث عنها','التحليل الثابت (strings، الهيدرات)','التشغيل في بيئة معزولة ومراقبة السلوك','الهندسة العكسية للأجزاء المهمة','كتابة التقرير ومؤشرات الاختراق'],e:'ابدأ بالأسرع والأقل خطراً ثم تعمّق حسب الحاجة.'}]};
+// ================= محتوى إضافي: مكتبة الأدوات والتطبيق العملي =================
+EXTRA['tool-network-pentest']={bank:[
+{t:'in',q:'اكتب أمر Nmap لفحص سريع للمنافذ الأشهر مع كشف الإصدارات والسكربتات الافتراضية على 10.0.0.5',a:['nmap -sC -sV 10.0.0.5','nmap -sV -sC 10.0.0.5','nmap -A 10.0.0.5'],ph:'nmap ...',e:'-sC للسكربتات الافتراضية و -sV للإصدارات، والخيار -A يشملهما مع أشياء أخرى.'},
+{t:'in',q:'اكتب أمر Netcat للاستماع على المنفذ 4444',a:['nc -lvnp 4444','nc -lnvp 4444','nc -nlvp 4444','nc -lvp 4444','nc -lp 4444'],ph:'nc ...',e:'-l استماع، -v تفاصيل، -n بدون DNS، -p المنفذ. يُستخدم لاستقبال Reverse Shell.'},
+{t:'in',q:'ما الأمر الذي يفتح واجهة Metasploit؟',a:['msfconsole'],ph:'msf...',e:'msfconsole ثم search و use و set و run.'},
+{t:'ord',q:'رتّب خطوات استخدام وحدة في Metasploit:',o:['search اسم_الثغرة','use رقم_الوحدة','set RHOSTS الهدف','run'],e:'show options قبل run تعرض الإعدادات المطلوبة.'},
+['ما الفرق الأساسي بين Masscan و Nmap؟',['Masscan أسرع جداً لمسح نطاقات ضخمة، و Nmap أدق وأغنى بالتفاصيل','لا فرق','Nmap أسرع دائماً','Masscan لتحليل البرمجيات'],0,'يُستخدم Masscan لإيجاد المنافذ المفتوحة بسرعة ثم Nmap للتعمق فيها.'],
+{t:'tf',q:'الخيار -sS في Nmap يُجري فحص SYN «نصف مفتوح» دون إكمال المصافحة.',a:true,e:'أسرع وأقل ضجيجاً من الفحص الكامل -sT، ويحتاج صلاحيات root.'}]};
+
+EXTRA['tool-web-pentest']={bank:[
+{t:'in',q:'اكتب أمر ffuf لتخمين المسارات على http://t.local باستخدام words.txt',a:['ffuf -u http://t.local/FUZZ -w words.txt','ffuf -w words.txt -u http://t.local/FUZZ'],ph:'ffuf ...',e:'الكلمة FUZZ تُستبدل بكل كلمة من القائمة.'},
+{t:'in',q:'اكتب أمر Nikto لفحص خادم الويب http://t.local',a:['nikto -h http://t.local','nikto -host http://t.local'],ph:'nikto ...',e:'Nikto يكشف إعدادات خاطئة وملفات خطيرة وإصدارات قديمة.'},
+{t:'in',q:'في sqlmap، ما الخيار الذي يعرض قواعد البيانات بعد إيجاد الحقن؟',a:['--dbs'],ph:'--...',e:'--dbs ثم -D اسم_القاعدة --tables ثم --dump.'},
+['أي أداة تعتمد على قوالب جاهزة لفحص آلاف الثغرات المعروفة بسرعة؟',['Nuclei','Wireshark','Ghidra','Hydra'],0,'Nuclei مع قوالب المجتمع مفيد جداً في البحث عن الثغرات (Bug Bounty).'],
+{t:'tf',q:'OWASP ZAP بديل مجاني ومفتوح المصدر لـ Burp Suite.',a:true,e:'يعترض الطلبات ويحتوي فاحصاً آلياً.'},
+{sc:1,q:'تريد إعادة إرسال نفس الطلب مع تعديل معامل واحد عدة مرات يدوياً في Burp. أي أداة داخله تستخدم؟',o:['Repeater','Decoder','Comparer','Extender'],a:0,e:'Repeater للتجربة اليدوية، و Intruder للتجربة الآلية بقوائم.'}]};
+
+EXTRA['tool-network-analysis']={bank:[
+{t:'in',q:'اكتب فلتر Wireshark لعرض حركة HTTP فقط',a:['http'],ph:'فلتر',e:'فلاتر العرض مثل http و dns و ip.addr==10.0.0.5.'},
+{t:'in',q:'اكتب فلتر Wireshark لعرض الحزم من أو إلى العنوان 10.0.0.5',a:['ip.addr==10.0.0.5','ip.addr == 10.0.0.5'],ph:'ip.addr...',e:'ip.src للمصدر و ip.dst للوجهة و ip.addr لأي منهما.'},
+{t:'in',q:'اكتب أمر tcpdump لالتقاط الحزم على الواجهة eth0 وحفظها في cap.pcap',a:['tcpdump -i eth0 -w cap.pcap','sudo tcpdump -i eth0 -w cap.pcap'],ph:'tcpdump ...',e:'-i الواجهة و -w الحفظ في ملف تفتحه لاحقاً في Wireshark.'},
+['لماذا يستطيع Wireshark قراءة كلمات المرور في بروتوكولات مثل FTP و Telnet؟',['لأنها ترسل البيانات دون تشفير','لأنه يكسر أي تشفير','لأنه يملك كلمات المرور','لا يستطيع'],0,'لهذا نستبدلها بـ SFTP و SSH.'],
+{t:'tf',q:'Tshark هو النسخة النصية (سطر الأوامر) من Wireshark.',a:true,e:'مفيد على الخوادم بدون واجهة رسومية وفي الأتمتة.'},
+{sc:1,q:'في ملف التقاط ترى جهازاً داخلياً يرسل آلاف طلبات DNS لنطاقات فرعية عشوائية طويلة. ما الاحتمال الأقوى؟',o:['تسريب بيانات عبر DNS (DNS Tunneling)','تصفح عادي','تحديث للطابعة','خطأ في الكابل'],a:0,e:'البيانات تُشفّر داخل أسماء النطاقات الفرعية لتخرج عبر DNS المسموح عادة.'}]};
+
+EXTRA['tool-recon']={bank:[
+{t:'in',q:'اكتب أمر subfinder لإيجاد النطاقات الفرعية لـ example.com',a:['subfinder -d example.com'],ph:'subfinder ...',e:'-d يحدد النطاق. النطاقات الفرعية المنسية غالباً أضعف.'},
+{t:'in',q:'اكتب أمر theHarvester لجمع الإيميلات والنطاقات عن example.com من كل المصادر',a:['theHarvester -d example.com -b all','theharvester -d example.com -b all'],ph:'theHarvester ...',e:'-d للنطاق و -b للمصادر.'},
+{t:'tf',q:'الاستطلاع السلبي (Passive) لا يتصل مباشرة بأنظمة الهدف.',a:true,e:'يعتمد على مصادر عامة مثل محركات البحث وسجلات الشهادات و Shodan.'},
+['ما الذي يبحث عنه Shodan؟',['الأجهزة والخدمات المتصلة بالإنترنت ومنافذها','الصور','الأغاني','الكتب'],0,'محرك بحث للأجهزة: كاميرات، خوادم، أنظمة تحكم صناعية...'],
+['ما مصدر مفيد لاكتشاف النطاقات الفرعية من شهادات SSL؟',['crt.sh (سجلات الشفافية)','Wikipedia','YouTube','Gmail'],0,'كل شهادة تصدر تُسجل علناً وغالباً تكشف أسماء نطاقات داخلية.'],
+{t:'ord',q:'رتّب خطوات استطلاع هدف (مصرح به):',o:['تحديد النطاقات الرئيسية','إيجاد النطاقات الفرعية','التحقق من الحية منها','فحص المنافذ والخدمات','توثيق النتائج'],e:'كل نطاق فرعي مكتشف = سطح هجوم إضافي.'}]};
+
+EXTRA['tool-reverse-engineering']={bank:[
+{t:'in',q:'اكتب أمر radare2 لفتح الملف bin مع التحليل',a:['r2 -A bin','r2 -AA bin','radare2 -A bin'],ph:'r2 ...',e:'-A يحلل الملف تلقائياً، ثم afl لعرض الدوال و pdf لتفكيك دالة.'},
+{t:'tf',q:'المنقح (Debugger) مثل x64dbg يتيح تشغيل البرنامج خطوة بخطوة ومراقبة الذاكرة والمسجلات.',a:true,e:'التحليل الديناميكي بالمنقح يكشف ما يخفيه التشفير والضغط.'},
+['ما الفرق بين المفكك (Disassembler) والمُعيد للكود (Decompiler)؟',['المفكك يعطي Assembly، والمُعيد يحاول إنتاج كود عالي المستوى شبيه بـ C','لا فرق','المفكك يشغّل البرنامج','المُعيد يحذف الكود'],0,'Ghidra و IDA يقدمان الاثنين.'],
+['أي أداة مفتوحة المصدر من NSA تُستخدم للهندسة العكسية؟',['Ghidra','Burp','Hydra','Kismet'],0,'Ghidra مجانية ومن أقوى الأدوات.'],
+{sc:1,q:'برنامج يطلب رقماً تسلسلياً. في المنقح وجدت مقارنة (cmp) يليها قفز شرطي (jne) إلى رسالة الخطأ. ما الذي يحدد قبول الرقم؟',o:['نتيجة المقارنة قبل القفز','لون الواجهة','حجم الملف','اسم المستخدم في ويندوز'],a:0,e:'فهم المقارنات والقفزات أساس تحليل منطق البرامج والبرمجيات الخبيثة.'}]};
+
+EXTRA['tool-forensics']={bank:[
+{t:'in',q:'اكتب أمر Volatility 3 لعرض العمليات من الذاكرة mem.raw على ويندوز',a:['vol -f mem.raw windows.pslist','vol.py -f mem.raw windows.pslist','python3 vol.py -f mem.raw windows.pslist'],ph:'vol -f ...',e:'windows.pslist للعمليات، و windows.netscan للاتصالات، و windows.malfind للكود المحقون.'},
+{t:'in',q:'اكتب أمر Foremost لاستعادة الملفات المحذوفة من الصورة disk.img',a:['foremost -i disk.img','foremost -i disk.img -o out'],ph:'foremost ...',e:'يعتمد على توقيعات بداية ونهاية الملفات (File Carving).'},
+{t:'tf',q:'في التحقيق الجنائي نعمل على نسخة طبق الأصل من الدليل، لا على الأصل.',a:true,e:'ونوثق بصمة Hash للأصل والنسخة لإثبات عدم التلاعب (سلسلة الحيازة).'},
+{t:'ord',q:'رتّب خطوات التحقيق الجنائي الرقمي:',o:['تحديد الأدلة وتأمينها','أخذ نسخة جنائية مع البصمة','التحليل على النسخة','بناء الخط الزمني للأحداث','كتابة التقرير'],e:'الذاكرة تُلتقط قبل إطفاء الجهاز لأنها تضيع عند الإطفاء.'},
+['أي دليل يضيع أولاً إذا أُطفئ الجهاز؟',['محتوى الذاكرة RAM','القرص الصلب','الفلاشة','النسخة الاحتياطية'],0,'ترتيب التقلب: الذاكرة ثم الاتصالات ثم القرص.']]};
+
+EXTRA['tool-osint']={bank:[
+{t:'in',q:'اكتب أمر Sherlock للبحث عن اسم المستخدم ali_sec في مواقع التواصل',a:['sherlock ali_sec','python3 sherlock ali_sec'],ph:'sherlock ...',e:'يبحث عن الاسم في مئات المواقع.'},
+{t:'in',q:'اكتب أمر ExifTool لقراءة البيانات الوصفية للصورة photo.jpg',a:['exiftool photo.jpg'],ph:'exiftool ...',e:'قد تكشف الصور موقع GPS ونوع الهاتف وتاريخ التصوير.'},
+{t:'tf',q:'حذف بيانات الموقع (EXIF) من الصور قبل نشرها يحمي خصوصيتك.',a:true,e:'معظم المنصات تحذفها، لكن الإرسال كملف قد يبقيها.'},
+['ما مصطلح Google Dorks؟',['استعلامات بحث متقدمة مثل site: و filetype: لإيجاد معلومات مكشوفة','فيروس','لغة برمجة','نوع خادم'],0,'مثال: site:example.com filetype:pdf.'],
+{sc:1,q:'شركة تريد معرفة ما يمكن للمهاجم معرفته عن موظفيها من مصادر عامة. ما الأسلوب؟',o:['OSINT: جمع المعلومات من المصادر المفتوحة','DDoS','SQL Injection','تحليل الذاكرة'],a:0,e:'نتيجته تساعد على التوعية ضد التصيد الموجه.'}]};
+
+EXTRA['tool-wireless']={bank:[
+{t:'in',q:'اكتب أمر airmon-ng لتفعيل وضع المراقبة على الواجهة wlan0',a:['airmon-ng start wlan0','sudo airmon-ng start wlan0'],ph:'airmon-ng ...',e:'وضع المراقبة (Monitor) يسمح بالتقاط كل الحزم في الهواء.'},
+{t:'in',q:'اكتب أمر airodump-ng لعرض الشبكات القريبة باستخدام wlan0mon',a:['airodump-ng wlan0mon','sudo airodump-ng wlan0mon'],ph:'airodump-ng ...',e:'يعرض BSSID والقناة والتشفير والأجهزة المتصلة.'},
+{t:'tf',q:'تشفير WEP قديم ويمكن كسره بسهولة.',a:true,e:'استخدم WPA2 أو WPA3 مع كلمة مرور طويلة.'},
+{t:'tf',q:'ميزة WPS مع رقم PIN آمنة دائماً ويُنصح بتفعيلها.',a:false,e:'WPS ضعيف أمام هجمات مثل Reaver. عطّله من الراوتر.'},
+{t:'ord',q:'رتّب خطوات اختبار شبكة WPA2 تملكها:',o:['تفعيل وضع المراقبة','رصد الشبكة والقناة','التقاط المصافحة الرباعية (Handshake)','محاولة كسرها بقائمة كلمات'],e:'إذا كانت كلمة المرور طويلة وعشوائية تفشل هذه الهجمات عملياً.'}]};
+
+EXTRA['tool-password-attacks']={bank:[
+{t:'in',q:'اكتب أمر Hydra لتخمين كلمة مرور SSH للمستخدم admin على 10.0.0.5 بالقائمة rockyou.txt',a:['hydra -l admin -P rockyou.txt ssh://10.0.0.5','hydra -l admin -P rockyou.txt 10.0.0.5 ssh'],ph:'hydra ...',e:'-l مستخدم واحد، -P قائمة كلمات. على أنظمتك فقط.'},
+{t:'in',q:'اكتب أمر John the Ripper لكسر البصمات في hashes.txt بالقائمة rockyou.txt',a:['john --wordlist=rockyou.txt hashes.txt','john hashes.txt --wordlist=rockyou.txt'],ph:'john ...',e:'ثم john --show hashes.txt لعرض ما كُسر.'},
+{t:'in',q:'في Hashcat، ما رقم الوضع (-m) لبصمات MD5؟',a:['0'],ph:'رقم',e:'0 = MD5، 100 = SHA1، 1000 = NTLM، 1800 = sha512crypt.'},
+{t:'tf',q:'إضافة «ملح» (Salt) عشوائي لكل كلمة مرور قبل التشفير تُضعف هجمات الجداول الجاهزة.',a:true,e:'الملح يجعل البصمة مختلفة حتى لو تطابقت كلمتا المرور.'},
+['ما أفضل حماية من هجمات التخمين على صفحة الدخول؟',['تحديد عدد المحاولات + التحقق بخطوتين + كلمات مرور قوية','إخفاء زر الدخول','تغيير لون الصفحة','لا شيء ينفع'],0,'دفاع متعدد الطبقات.'],
+['ماذا تفعل أداة CeWL؟',['تبني قائمة كلمات من محتوى موقع الهدف','تكسر الواي فاي','تحلل الذاكرة','تفحص المنافذ'],0,'الناس يستخدمون كلمات من بيئتهم في كلمات المرور.']]};
+
+EXTRA['tool-vulnerability-scanners']={bank:[
+{t:'in',q:'اكتب أمر Lynis لتدقيق أمان نظام لينكس',a:['lynis audit system','sudo lynis audit system'],ph:'lynis ...',e:'يعطيك قائمة تحسينات ونقاطاً لصلابة النظام.'},
+{t:'in',q:'اكتب أمر Trivy لفحص صورة الحاوية nginx:latest',a:['trivy image nginx:latest'],ph:'trivy ...',e:'Trivy يفحص الحاويات والمكتبات وملفات البنية التحتية.'},
+{t:'tf',q:'نتيجة فاحص الثغرات دقيقة دائماً ولا تحتاج تحققاً يدوياً.',a:false,e:'توجد إيجابيات كاذبة (False Positives). تحقق يدوياً قبل التقرير.'},
+['ما الفرق بين الفحص المصادق (Authenticated) وغير المصادق؟',['المصادق يدخل للنظام بحساب فيرى الإصدارات والإعدادات الداخلية بدقة أكبر','لا فرق','غير المصادق أدق','المصادق غير قانوني'],0,'الفحص المصادق يكشف تحديثات ناقصة لا تُرى من الخارج.'],
+{sc:1,q:'الفاحص أظهر 300 ثغرة. بماذا تبدأ؟',o:['الحرجة والقابلة للاستغلال على الأنظمة المكشوفة للإنترنت','بالترتيب الأبجدي','بالأقل خطورة','تتجاهل التقرير'],a:0,e:'رتّب حسب الخطورة (CVSS) والتعرض ووجود استغلال معلن.'}]};
+
+EXTRA['labs']={bank:[
+{t:'tf',q:'منصات مثل TryHackMe و HackTheBox توفر بيئة قانونية للتدرب على الاختراق.',a:true,e:'تدرب هناك بدل تجربة أدواتك على أنظمة حقيقية.'},
+['ما معنى CTF؟',['Capture The Flag: مسابقة تحل فيها تحديات لإيجاد «علم» نصي','نوع فيروس','لغة برمجة','شهادة'],0,'التحديات تغطي الويب والتشفير والجنائي والهندسة العكسية.'],
+{t:'ord',q:'رتّب طريقة التعلم الأفضل من غرفة CTF:',o:['حاول بنفسك أولاً','ابحث عن مفهوم ناقص عندك','اقرأ الحل (Write-up) بعد المحاولة','دوّن ما تعلمته'],e:'التدوين يحول التمرين إلى معرفة دائمة.'},
+{sc:1,q:'علقت في تحدٍّ ساعتين. ما الخطوة الأذكى؟',o:['قراءة تلميح أو جزء من الحل ثم المتابعة بنفسك','ترك المجال نهائياً','نسخ الحل كاملاً دون فهم','إعادة تثبيت النظام'],a:0,e:'الهدف التعلم، والتلميح الذكي يوفر الوقت دون أن يسرق الفهم.'}]};
+EXTRA['comprehensive-courses']={bank:[
+{t:'tf',q:'إكمال دورة واحدة كاملة مع التطبيق أفضل من بدء عشر دورات دون إنهائها.',a:true,e:'الاستمرارية والتطبيق أهم من كثرة المصادر.'},
+['ما أفضل طريقة للاستفادة من الدورات؟',['المشاهدة فقط','تطبيق كل درس في مختبرك وتدوين الملاحظات','تسريع الفيديو 3 مرات','تخطي العملي'],1,'المعرفة دون تطبيق تُنسى بسرعة.'],
+{sc:1,q:'أنهيت دورة أساسيات. ما الخطوة التالية المناسبة؟',o:['تحديات عملية على منصات التدريب في نفس الموضوع','دورة أساسيات أخرى مشابهة','التوقف','شراء أدوات غالية'],a:0,e:'ثبت المعرفة بالتطبيق قبل الانتقال.'}]};
+EXTRA['websites']={bank:[
+{t:'tf',q:'متابعة مواقع الأخبار الأمنية تساعدك على معرفة الثغرات والهجمات الجديدة.',a:true,e:'المجال يتغير بسرعة، والقراءة اليومية القصيرة تكفي.'},
+['ما فائدة المنتديات والمجتمعات الأمنية؟',['طرح الأسئلة والتعلم من تجارب الآخرين','نشر بيانات مسروقة','لا فائدة','تحميل برامج مقرصنة'],0,'اختر المجتمعات الأخلاقية وشارك بما تعلمته.'],
+{sc:1,q:'وجدت في منتدى أداة «تخترق أي حساب» برابط تحميل. ماذا تفعل؟',o:['لا تحمّلها، فهي غالباً برمجية خبيثة واستخدامها غير قانوني','تجربتها على حساب صديقك','تشغيلها على جهازك الأساسي','نشرها'],a:0,e:'هذه الأدوات فخ شائع يصيب المبتدئين أنفسهم.'}]};
+EXTRA['youtube-channels']={bank:[
+{t:'tf',q:'مشاهدة الفيديو مع تطبيق الأوامر في نفس الوقت أفضل من المشاهدة فقط.',a:true,e:'افتح المختبر بجانب الفيديو وطبّق.'},
+['كيف تختار قناة تعليمية جيدة؟',['شرح واضح ومحتوى عملي محدّث ونهج أخلاقي','عدد المشاهدات فقط','العناوين المثيرة','طول الفيديو'],0,'الجودة والتطبيق أهم من الشهرة.']]};
 {
 // ================= البيانات =================
 let tix=0;
@@ -705,6 +982,8 @@ L_PRACTICE.free=1;
 const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_TOOLS,L_PRACTICE];
 const CORE=[L_BEGINNER,L_INTER,L_BLUE];
 const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]=s}));
+for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
+const QN=10,EN=20;const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i}))];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
 
@@ -712,7 +991,7 @@ const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -827,34 +1106,54 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
  if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.<\/p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}<\/span><div><h3>${r.t}<\/h3><p>${r.d}<\/p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}<\/a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته<\/span><\/label><span class="tag">${r.k}<\/span><\/div><\/div><\/li>`}).join('')}<\/ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}<\/h3><p>${esc(t.desc)}<\/p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}<\/li>`:`<li><code dir="ltr">${esc(c)}<\/code><button class="cp" data-cp="${esc(c)}">نسخ<\/button><\/li>`).join('')}<\/ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗<\/a><\/div>`).join('')}<\/div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}<\/dt><dd>${c[1]}<\/dd><\/div>`).join('')}<\/dl>`,false);
+ if(s.ex)h+=sec('ex','target','أمثلة من الواقع',s.ex.length,`<div class="exs">${s.ex.map(x=>`<div class="exm"><h3>${x.t}<\/h3><p>${x.d}<\/p>${x.c?`<pre dir="ltr"><code>${esc(x.c)}<\/code><\/pre>`:''}${x.l?`<p class="lesson-l"><b>الدرس:<\/b> ${x.l}<\/p>`:''}<\/div>`).join('')}<\/div>`,false);
  if(s.extra)h+=sec('extra','book','شرح إضافي','',`<div class="prose">${s.extra}<\/div>`,false);
  if(s.distros)h+=sec('distros','layers','أشهر توزيعات لينكس',s.distros.length,`<div class="grid">${s.distros.map(d=>`<div class="mini"><span class="tag">${d[1]}<\/span><h3>${d[0]}<\/h3><p>${d[2]}<\/p><a href="${d[3]}" target="_blank" rel="noopener">الموقع الرسمي ↗<\/a><\/div>`).join('')}<\/div>`,false);
  if(s.cheat)h+=sec('cheat','terminal','أوامر يجب أن تعرفها',s.cheat.length,`<table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}<\/code><\/td><td>${c[1]}<\/td><\/tr>`).join('')}<\/tbody><\/table>`,false);
  if(s.code)h+=sec('code','code','مثال عملي','',`<pre dir="ltr"><code>${esc(s.code)}<\/code><\/pre>`,false);
  if(s.tips)h+=sec('tips','list','نصائح عملية',s.tips.length,`<ul class="tips">${s.tips.map(t=>`<li>${t}<\/li>`).join('')}<\/ul>`,false);
  h+=`<div class="card sumc" id="sum"><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة<\/h2><p>${s.summary}<\/p><p class="hint">راجع الخلاصة ثم اختبر نفسك في الأسفل.<\/p><\/div>
- <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك<\/h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} نقاط لكل إجابة صحيحة.<\/p><\/div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}<\/a><\/div>
+ <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك<\/h2><p>${Math.min(QN,pool(s).length)} أسئلة تُختار عشوائياً من بنك فيه ${pool(s).length} سؤالاً، فكل محاولة مختلفة. 3 قلوب، و+${XP.right} نقاط لكل إجابة صحيحة جديدة.<\/p><\/div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}<\/a><\/div>
  <div class="pager">${nx?`<a class="btn" href="#lesson-${nx.id}" data-lock="${lessonOpen(nx)?'':'1'}">التالي: ${nx.title} ←<\/a>`:`<a class="btn" href="#exam-${l.id}">الاختبار الشامل ←<\/a>`}<\/div><\/section>`;
  return h}
 
 // ================= محرك الاختبارات =================
 let Q=null;
 function startQuiz(kind,id){let qs,title,backH,hearts=3;
- if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}qs=s.quiz.map((q,i)=>({q,key:'q:'+id+':'+i}));title=s.title;backH='#lesson-'+id}
- else if(kind==='exam'){const l=LEVELS.find(x=>x.id===id);if(!l)return home();if(!examOpen(l)){toast('هذا المستوى مقفل');return home()}qs=l.exam.map((q,i)=>({q,key:'e:'+id+':'+i}));title='الاختبار الشامل: '+l.title;backH='#level-'+id;hearts=5}
+ if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}qs=shuffle(pool(s)).slice(0,QN);title=s.title;backH='#lesson-'+id}
+ else if(kind==='exam'){const l=LEVELS.find(x=>x.id===id);if(!l)return home();if(!examOpen(l)){toast('هذا المستوى مقفل');return home()}const ex=shuffle(l.exam.map((q,i)=>({q,key:'e:'+id+':'+i}))).slice(0,8);qs=[...ex,...shuffle(l.lessons.flatMap(pool)).slice(0,EN-ex.length)];title='الاختبار الشامل: '+l.title;backH='#level-'+id;hearts=5}
  else if(kind==='place'){qs=placementQs();title='اختبار تحديد المستوى';backH='#home';hearts=0}
+ else if(kind==='srs'){const t=today();qs=Object.keys(P.srs).filter(k=>P.srs[k][1]<=t).sort((a,b)=>P.srs[a][1]-P.srs[b][1]).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,12);title='المراجعة الذكية';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد مراجعة مستحقة اليوم<\/h1><p class="lead">الأسئلة التي تجيب عليها تعود إليك هنا على فترات متباعدة (يوم، يومين، 4 أيام، أسبوع...) حتى تثبت في ذاكرتك.<\/p><a class="btn pri" href="#review">رجوع<\/a><\/section>`}
  else{qs=Object.keys(P.wrong).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,15);title='مراجعة أخطائي';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد أخطاء محفوظة<\/h1><p class="lead">كل سؤال تخطئ فيه سيظهر هنا لتراجعه.<\/p><a class="btn pri" href="#review">رجوع<\/a><\/section>`}
- if(kind!=='place')qs=shuffle(qs);qs=qs.map(x=>({...x,opts:shuffle(x.q[1].map((t,i)=>({t,ok:i===x.q[2]})))}));
+ if(kind!=='place'&&kind!=='srs')qs=shuffle(qs);qs=qs.map(norm);
  Q={kind,id,title,backH,qs,i:0,right:0,ans:null,hearts,max:hearts,combo:0,best:0,gain:0,marks:[]};return quizView()}
-function qByKey(k){const [t,id,i]=k.split(':');if(t==='q')return LESSONS[id]?.quiz[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
-function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&x.opts[a].ok;
+function norm(x){const q=x.q;if(Array.isArray(q))return {...x,t:'mc',text:q[0],opts:shuffle(q[1].map((t,i)=>({t,ok:i===q[2]}))),e:q[3]};
+ if(q.t==='tf')return {...x,t:'tf',text:q.q,opts:[{t:'صح',ok:!!q.a},{t:'خطأ',ok:!q.a}],e:q.e};
+ if(q.t==='in')return {...x,t:'in',text:q.q,a:q.a,ph:q.ph||'',e:q.e};
+ if(q.t==='ord')return {...x,t:'ord',text:q.q,items:q.o,pool:shuffle(q.o.map((s,i)=>({s,i}))),pick:[],e:q.e};
+ return {...x,t:'mc',sc:q.sc,text:q.q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===q.a}))),e:q.e}}
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const cleanIn=v=>v.trim().replace(/\s+/g,' ').replace(/^\$\s*/,'').toLowerCase();
+const rightText=x=>x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
+const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات'};
+function qByKey(k){const [t,id,i]=k.split(':');if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
+function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&a.ok;
+ let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق<\/button>':''}<\/form>`;
+ else if(x.t==='ord')body=`<ol class="ordpick">${x.pick.map(j=>`<li class="${a!=null?(x.items[x.pick.indexOf(j)]===x.pool[j].s?'ok':'bad'):''}">${x.pool[j].s}<\/li>`).join('')||'<li class="ph">اضغط على العناصر بالترتيب الصحيح<\/li>'}<\/ol>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.pick.includes(j)?'':`<button class="chip" data-ord="${j}">${p.s}<\/button>`).join('')}<\/div><div class="row center">${x.pick.length?'<button class="btn" data-ordclr>مسح<\/button>':''}${x.pick.length===x.items.length?'<button class="btn pri" data-ordok>تحقق<\/button>':''}<\/div>`:''}`;
+ else body=`<div class="opts ${x.t==='tf'?'tf':''}">${x.opts.map((o,i)=>`<button class="opt ${a!=null?(o.ok?'ok':(a.i===i?'bad':'dim')):''}" data-opt="${i}" ${a!=null?'disabled':''}>${x.t==='tf'?'':`<span class="k">${'أبجد'[i]}<\/span>`}${o.t}<\/button>`).join('')}<\/div>`;
  return `<section class="quiz"><div class="qbar"><a class="x" href="${Q.backH}" aria-label="خروج">✕<\/a>${bar(Math.round((Q.i+(a!=null?1:0))/n*100),'q')}${Q.max?`<span class="hearts">${ICON.heart}<b>${Q.hearts}<\/b><\/span>`:`<span class="qn">${Q.i+1}/${n}<\/span>`}<\/div>
- <div class="qbody"><small class="qt">${esc(Q.title)}${Q.combo>=3?` · <span class="combo">${ICON.fire} سلسلة ${Q.combo}!<\/span>`:''}<\/small><h2>${x.q[0]}<\/h2><div class="opts">${x.opts.map((o,i)=>`<button class="opt ${a!=null?(o.ok?'ok':(a===i?'bad':'dim')):''}" data-opt="${i}" ${a!=null?'disabled':''}><span class="k">${'أبجد'[i]}<\/span>${o.t}<\/button>`).join('')}<\/div><\/div>
- ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?['ممتاز!','رائع!','أحسنت!','صح عليك!'][Q.i%4]:'ليست هذه.'}<\/b><p>${ok?'':'الإجابة: '+x.opts.find(o=>o.ok).t+'. '}${x.q[3]}<\/p><\/div><button class="btn ${ok?'pri':'red'}" data-next>${Q.i+1<n&&!(Q.max&&Q.hearts<=0)?'متابعة':'النتيجة'}<\/button><\/div>`:''}<\/section>`}
+ <div class="qbody"><small class="qt">${esc(Q.title)}${Q.combo>=3?` · <span class="combo">${ICON.fire} سلسلة ${Q.combo}!<\/span>`:''}<\/small>${TYPEL[x.t]||x.sc?`<span class="qtype">${x.sc?'سيناريو':TYPEL[x.t]}<\/span>`:''}<h2>${x.text}<\/h2>${body}<\/div>
+ ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?['ممتاز!','رائع!','أحسنت!','صح عليك!'][Q.i%4]:'ليست هذه.'}<\/b><p>${ok?'':'الإجابة: <bdi>'+rightText(x)+'<\/bdi>. '}${x.e||''}<\/p><\/div><button class="btn ${ok?'pri':'red'}" data-next>${Q.i+1<n&&!(Q.max&&Q.hearts<=0)?'متابعة':'النتيجة'}<\/button><\/div>`:''}<\/section>`}
+function grade(r){const x=Q.qs[Q.i];Q.ans=r;Q.marks[Q.i]=r.ok;const rec=Q.kind!=='place';
+ if(r.ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(rec&&!P.xpQ[x.key]){P.xpQ[x.key]=1;let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(rec)delete P.wrong[x.key];beep('ok')}
+ else{Q.combo=0;if(Q.max)Q.hearts--;if(rec)P.wrong[x.key]=1;beep('bad');vib(80)}
+ if(rec){const o=P.srs[x.key]||[0,0];const bx=r.ok?Math.min(o[0]+1,5):0;P.srs[x.key]=[bx,today()+(r.ok?[1,2,4,7,15,30][bx]:1)]}
+ save();app.innerHTML=quizView()}
 function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult();
  const out=Q.max&&Q.hearts<=0;const p=Math.round(Q.right/n*100);const pass=!out&&p>=PASS;let bonus=0;
  if(Q.kind==='quiz'){const was=lessonDone(LESSONS[Q.id]);P.quiz[Q.id]=Math.max(P.quiz[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.quizPass}
  if(Q.kind==='exam'){const was=(P.exam[Q.id]||0)>=PASS;P.exam[Q.id]=Math.max(P.exam[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.exam}
+ if(Q.kind==='srs'&&!P.bonus['srs:'+dkey()]){P.bonus['srs:'+dkey()]=1;bonus+=15}
  if(pass&&p===100&&!P.bonus['100:'+Q.kind+Q.id]){P.bonus['100:'+Q.kind+Q.id]=1;bonus+=XP.perfect}
  P.hist.unshift({t:Q.title,p:out?0:p,d:dkey()});P.hist=P.hist.slice(0,30);save();if(bonus)addXP(bonus);checkBadges();
  if(pass){beep('win');if(Q.kind==='exam'||p===100)confetti();vib(40)}else beep('bad');
@@ -871,8 +1170,9 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
 // ================= المراجعة =================
 let fc={lv:'all',i:0,flip:false,deck:[]};
 function buildDeck(){fc.deck=shuffle(LEVELS.filter(l=>fc.lv==='all'||l.id===fc.lv).flatMap(l=>l.lessons.flatMap(s=>(s.concepts||[]).map(c=>({t:c[0],d:c[1],s:s.title})))));fc.i=0;fc.flip=false}
-function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=Object.keys(P.wrong).length;
- return `<section class="band"><h1>المراجعة<\/h1><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.<\/p>
+function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=Object.keys(P.wrong).length;const td=today();const due=Object.keys(P.srs).filter(k=>P.srs[k][1]<=td&&qByKey(k)).length;const learned=Object.values(P.srs).filter(v=>v[0]>=3).length;
+ return `<section class="band"><h1>المراجعة<\/h1><div class="examcard srs">${ti('bulb',30,2)}<div><h2>المراجعة الذكية<\/h2><p>${due?`${due} سؤالاً حان وقت مراجعتها اليوم.`:'لا شيء مستحق الآن. ارجع غداً.'} كل سؤال تجيبه يعود إليك بعد يوم ثم يومين ثم 4 أيام ثم أسبوع... وإذا أخطأت يعود غداً. ثبّتَّ حتى الآن ${learned} سؤالاً في ذاكرتك.${P.bonus['srs:'+dkey()]?'':' +15 نقطة عند إكمال مراجعة اليوم.'}<\/p><\/div>${due?'<a class="btn pri" href="#srs">راجع الآن<\/a>':''}<\/div>
+ <h2 class="subh">بطاقات المصطلحات<\/h2><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.<\/p>
  <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل<\/button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}<\/button>`).join('')}<\/div>
  <div class="flash ${fc.flip?'flip':''}" data-flip tabindex="0" role="button" aria-label="اقلب البطاقة"><small>${c.s} · ${fc.i+1}/${fc.deck.length}<\/small>${fc.flip?`<h2>${c.t}<\/h2><p>${c.d}<\/p>`:`<h2 class="big">${c.t}<\/h2><p class="hint">اضغط لرؤية الشرح<\/p>`}<\/div>
  <div class="row center"><button class="btn" data-fc="-1">→ السابقة<\/button><button class="btn" data-shuf>خلط<\/button><button class="btn pri" data-fc="1">التالية ←<\/button><\/div>
@@ -904,6 +1204,7 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h.startsWith('quiz-'))html=startQuiz('quiz',h.slice(5));
  else if(h.startsWith('exam-'))html=startQuiz('exam',h.slice(5));
  else if(h==='wrong')html=startQuiz('wrong');
+ else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
  else if(h==='me')html=profile();
  else html=home();
@@ -916,10 +1217,11 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.onb){const v=t.dataset.onb;if(v==='goal')location.hash='#onb-goal';else if(v==='level')location.hash='#onb-level';else if(v==='new'){P.onboard=1;P.placed='beginner';save();checkBadges();location.hash='#level-beginner'}else if(v==='test')location.hash='#place';return}
  if(t.dataset.goal){P.goal=+t.dataset.goal;save();app.innerHTML=welcome('goal');return}
  if(t.dataset.go){e.preventDefault();document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
- if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;Q.ans=i;const x=Q.qs[Q.i];Q.marks[Q.i]=x.opts[i].ok;
-  if(x.opts[i].ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(Q.kind!=='place'&&!P.xpQ[x.key]){P.xpQ[x.key]=1;let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(Q.kind!=='place')delete P.wrong[x.key];beep('ok')}
-  else{Q.combo=0;if(Q.max)Q.hearts--;if(Q.kind!=='place')P.wrong[x.key]=1;beep('bad');vib(80)}
-  save();app.innerHTML=quizView();return}
+ if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;const x=Q.qs[Q.i];grade({ok:x.opts[i].ok,i});return}
+ if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
+ if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
+ if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
+ if(t.hasAttribute('data-srs')){location.hash='#srs';return}
  if(t.hasAttribute('data-next')){Q.i++;Q.ans=null;const end=Q.i>=Q.qs.length||(Q.max&&Q.hearts<=0);app.innerHTML=end?finish():quizView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-retry')){e.preventDefault();route();return}
  if(t.dataset.cp){navigator.clipboard?.writeText(t.dataset.cp).then(()=>toast('تم النسخ'),()=>toast('انسخ الأمر يدوياً'));return}
@@ -934,6 +1236,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}try{NB&&NB.set('')}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
 app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
+app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
 app.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}

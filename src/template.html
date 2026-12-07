@@ -143,6 +143,23 @@ pre{background:light-dark(#0f2626,#0a1416);color:#bff5e3;border-radius:16px;padd
 .qbody{flex:1;padding:22px 0 180px}.qt{font-weight:600}.qbody h2{font-size:clamp(20px,4.6vw,25px);margin:10px 0 20px}
 .combo{color:var(--acc);font-weight:700}.combo svg{width:16px;height:16px;vertical-align:-2px}
 .opts{display:grid;gap:12px}
+.qtype{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--u);background:color-mix(in srgb,var(--u) 14%,transparent);border-radius:999px;padding:2px 10px}
+.opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{justify-content:center;font-weight:700;font-size:18px}
+.qin{display:flex;gap:10px;flex-wrap:wrap}.qin input{flex:1 1 200px;min-width:0;font:500 17px "JetBrains Mono",monospace;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
+.qin input:placeholder-shown{direction:rtl;font-family:"Readex Pro",sans-serif}
+.qin input:focus{outline:none;border-color:var(--u)}.qin input.ok{border-color:#17b890;background:color-mix(in srgb,#17b890 12%,var(--sf))}.qin input.bad{border-color:#ff4d6d;background:color-mix(in srgb,#ff4d6d 10%,var(--sf))}
+.ordpick{list-style:none;counter-reset:o;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.ordpick li{counter-increment:o;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--sf);border:2px solid var(--line)}
+.ordpick li::before{content:counter(o);display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--u);color:#fff;font-weight:700;font-size:13px}
+.ordpick li.ph{color:var(--mut);border-style:dashed;justify-content:center}.ordpick li.ph::before{display:none}
+.ordpick li.ok{border-color:#17b890}.ordpick li.bad{border-color:#ff4d6d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 15px "Readex Pro",sans-serif;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.chip:active{transform:translateY(2px);box-shadow:none}
+.exs{display:grid;gap:12px}.exm{background:var(--bg);border-radius:14px;padding:12px 14px;border-inline-start:6px solid var(--u)}
+.exm h3{margin:0 0 4px;font-size:16px}.exm p{margin:4px 0;color:var(--ink)}.exm .lesson-l{color:var(--mut);font-size:14.5px}
+.subh{font-size:19px;margin:24px 0 4px}
+
 .opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:500 16.5px/1.5 "Readex Pro",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .08s}
 .opt:active{transform:translateY(3px)}.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mut)}
 .opt.ok{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 16%,var(--sf));box-shadow:0 4px 0 var(--pri-d);animation:pop .3s}

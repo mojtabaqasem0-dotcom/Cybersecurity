@@ -10,6 +10,8 @@ L_PRACTICE.free=1;
 const LEVELS=[L_BEGINNER,L_INTER,L_BLUE,L_TOOLS,L_PRACTICE];
 const CORE=[L_BEGINNER,L_INTER,L_BLUE];
 const LESSONS={};LEVELS.forEach(l=>l.lessons.forEach(s=>{s.level=l;LESSONS[s.id]=s}));
+for(const id in EXTRA){const s=LESSONS[id];if(s){s.bank=EXTRA[id].bank||[];if(EXTRA[id].ex)s.ex=EXTRA[id].ex}}
+const QN=10,EN=20;const pool=s=>[...s.quiz.map((q,i)=>({q,key:'q:'+s.id+':'+i})),...(s.bank||[]).map((q,i)=>({q,key:'b:'+s.id+':'+i}))];
 const PASS=70;
 const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
 
@@ -17,7 +19,7 @@ const XP={right:10,quizPass:20,perfect:15,exam:50,res:5,combo:5};
 const KEY='qursan_progress_v1';let P;
 const NB=window.Dir3Native||null;
 function load(){let raw=null;try{raw=NB&&NB.get()}catch(e){}if(!raw)raw=localStorage.getItem(KEY);try{P=JSON.parse(raw)||{}}catch(e){P={}}
- for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
+ for(const k of ['res','quiz','exam','wrong','days','skip','badges','xpRes','xpQ','bonus','srs'])P[k]=P[k]||{};for(const u in P.res)P.xpRes[u]=1;P.hist=P.hist||[];P.xp=P.xp||0;if(P.goal==null)P.goal=30;if(P.sound==null)P.sound=1}
 function save(){const j=JSON.stringify(P);try{localStorage.setItem(KEY,j)}catch(e){}try{NB&&NB.set(j)}catch(e){}}
 load();
 
@@ -132,34 +134,54 @@ function lesson(id){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){t
  if(s.res.length)h+=sec('res','play','المصادر والفيديوهات',`${rd}/${s.res.length}`,`<p class="hint">علّم كل مصدر بعد إنهائه لتحصل على +${XP.res} نقاط.</p><ul class="res">${s.res.map(r=>{const yt=/youtube/.test(r.u);return `<li class="${P.res[r.u]?'done':''}"><span class="rk ${yt?'yt':''}">${ti(yt?'play':'globe',22,2)}</span><div><h3>${r.t}</h3><p>${r.d}</p><div class="row"><a class="btn sm ${yt?'yt':''}" href="${r.u}" target="_blank" rel="noopener">${yt?'مشاهدة على يوتيوب':'فتح المصدر'}</a><label class="chk"><input type="checkbox" data-res="${esc(r.u)}" ${P.res[r.u]?'checked':''}><span>أنهيته</span></label><span class="tag">${r.k}</span></div></div></li>`}).join('')}</ul>`,true);
  if(s.tools)h+=sec('tools','toolbox','الأدوات وأوامرها',s.tools.length,`<div class="grid">${s.tools.map(t=>`<div class="mini tool"><h3 dir="ltr">${esc(t.name)}</h3><p>${esc(t.desc)}</p><ul class="cmds">${t.cmds.map(c=>/[؀-ۿ]/.test(c)?`<li class="feat">${esc(c)}</li>`:`<li><code dir="ltr">${esc(c)}</code><button class="cp" data-cp="${esc(c)}">نسخ</button></li>`).join('')}</ul><a href="${esc(t.url)}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,true);
  if(s.concepts)h+=sec('con','bulb','المفاهيم الأساسية',s.concepts.length,`<dl class="concepts">${s.concepts.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl>`,false);
+ if(s.ex)h+=sec('ex','target','أمثلة من الواقع',s.ex.length,`<div class="exs">${s.ex.map(x=>`<div class="exm"><h3>${x.t}</h3><p>${x.d}</p>${x.c?`<pre dir="ltr"><code>${esc(x.c)}</code></pre>`:''}${x.l?`<p class="lesson-l"><b>الدرس:</b> ${x.l}</p>`:''}</div>`).join('')}</div>`,false);
  if(s.extra)h+=sec('extra','book','شرح إضافي','',`<div class="prose">${s.extra}</div>`,false);
  if(s.distros)h+=sec('distros','layers','أشهر توزيعات لينكس',s.distros.length,`<div class="grid">${s.distros.map(d=>`<div class="mini"><span class="tag">${d[1]}</span><h3>${d[0]}</h3><p>${d[2]}</p><a href="${d[3]}" target="_blank" rel="noopener">الموقع الرسمي ↗</a></div>`).join('')}</div>`,false);
  if(s.cheat)h+=sec('cheat','terminal','أوامر يجب أن تعرفها',s.cheat.length,`<table class="cheat"><tbody>${s.cheat.map(c=>`<tr><td><code dir="ltr">${esc(c[0])}</code></td><td>${c[1]}</td></tr>`).join('')}</tbody></table>`,false);
  if(s.code)h+=sec('code','code','مثال عملي','',`<pre dir="ltr"><code>${esc(s.code)}</code></pre>`,false);
  if(s.tips)h+=sec('tips','list','نصائح عملية',s.tips.length,`<ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`,false);
  h+=`<div class="card sumc" id="sum"><h2>${ti('bulb',22,2.2)} الخلاصة ببساطة</h2><p>${s.summary}</p><p class="hint">راجع الخلاصة ثم اختبر نفسك في الأسفل.</p></div>
- <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${s.quiz.length} أسئلة و3 قلوب. +${XP.right} نقاط لكل إجابة صحيحة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
+ <div id="quiz" class="examcard ${lessonDone(s)?'done':''}">${ti('trophy',30,2)}<div><h2>اختبر نفسك</h2><p>${Math.min(QN,pool(s).length)} أسئلة تُختار عشوائياً من بنك فيه ${pool(s).length} سؤالاً، فكل محاولة مختلفة. 3 قلوب، و+${XP.right} نقاط لكل إجابة صحيحة جديدة.</p></div><a class="btn pri" href="#quiz-${id}">${q!=null?'أعد':'ابدأ'}</a></div>
  <div class="pager">${nx?`<a class="btn" href="#lesson-${nx.id}" data-lock="${lessonOpen(nx)?'':'1'}">التالي: ${nx.title} ←</a>`:`<a class="btn" href="#exam-${l.id}">الاختبار الشامل ←</a>`}</div></section>`;
  return h}
 
 // ================= محرك الاختبارات =================
 let Q=null;
 function startQuiz(kind,id){let qs,title,backH,hearts=3;
- if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}qs=s.quiz.map((q,i)=>({q,key:'q:'+id+':'+i}));title=s.title;backH='#lesson-'+id}
- else if(kind==='exam'){const l=LEVELS.find(x=>x.id===id);if(!l)return home();if(!examOpen(l)){toast('هذا المستوى مقفل');return home()}qs=l.exam.map((q,i)=>({q,key:'e:'+id+':'+i}));title='الاختبار الشامل: '+l.title;backH='#level-'+id;hearts=5}
+ if(kind==='quiz'){const s=LESSONS[id];if(!s)return home();if(!lessonOpen(s)){toast('هذه الحلقة مقفلة');return home()}qs=shuffle(pool(s)).slice(0,QN);title=s.title;backH='#lesson-'+id}
+ else if(kind==='exam'){const l=LEVELS.find(x=>x.id===id);if(!l)return home();if(!examOpen(l)){toast('هذا المستوى مقفل');return home()}const ex=shuffle(l.exam.map((q,i)=>({q,key:'e:'+id+':'+i}))).slice(0,8);qs=[...ex,...shuffle(l.lessons.flatMap(pool)).slice(0,EN-ex.length)];title='الاختبار الشامل: '+l.title;backH='#level-'+id;hearts=5}
  else if(kind==='place'){qs=placementQs();title='اختبار تحديد المستوى';backH='#home';hearts=0}
+ else if(kind==='srs'){const t=today();qs=Object.keys(P.srs).filter(k=>P.srs[k][1]<=t).sort((a,b)=>P.srs[a][1]-P.srs[b][1]).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,12);title='المراجعة الذكية';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد مراجعة مستحقة اليوم</h1><p class="lead">الأسئلة التي تجيب عليها تعود إليك هنا على فترات متباعدة (يوم، يومين، 4 أيام، أسبوع...) حتى تثبت في ذاكرتك.</p><a class="btn pri" href="#review">رجوع</a></section>`}
  else{qs=Object.keys(P.wrong).map(k=>({q:qByKey(k),key:k})).filter(x=>x.q).slice(0,15);title='مراجعة أخطائي';backH='#review';hearts=0;if(!qs.length)return `<section class="onb">${mascot('happy',110)}<h1>لا توجد أخطاء محفوظة</h1><p class="lead">كل سؤال تخطئ فيه سيظهر هنا لتراجعه.</p><a class="btn pri" href="#review">رجوع</a></section>`}
- if(kind!=='place')qs=shuffle(qs);qs=qs.map(x=>({...x,opts:shuffle(x.q[1].map((t,i)=>({t,ok:i===x.q[2]})))}));
+ if(kind!=='place'&&kind!=='srs')qs=shuffle(qs);qs=qs.map(norm);
  Q={kind,id,title,backH,qs,i:0,right:0,ans:null,hearts,max:hearts,combo:0,best:0,gain:0,marks:[]};return quizView()}
-function qByKey(k){const [t,id,i]=k.split(':');if(t==='q')return LESSONS[id]?.quiz[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
-function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&x.opts[a].ok;
+function norm(x){const q=x.q;if(Array.isArray(q))return {...x,t:'mc',text:q[0],opts:shuffle(q[1].map((t,i)=>({t,ok:i===q[2]}))),e:q[3]};
+ if(q.t==='tf')return {...x,t:'tf',text:q.q,opts:[{t:'صح',ok:!!q.a},{t:'خطأ',ok:!q.a}],e:q.e};
+ if(q.t==='in')return {...x,t:'in',text:q.q,a:q.a,ph:q.ph||'',e:q.e};
+ if(q.t==='ord')return {...x,t:'ord',text:q.q,items:q.o,pool:shuffle(q.o.map((s,i)=>({s,i}))),pick:[],e:q.e};
+ return {...x,t:'mc',sc:q.sc,text:q.q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===q.a}))),e:q.e}}
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const cleanIn=v=>v.trim().replace(/\s+/g,' ').replace(/^\$\s*/,'').toLowerCase();
+const rightText=x=>x.t==='in'?x.a[0]:x.t==='ord'?x.items.map((s,i)=>(i+1)+'. '+s).join('، '):x.opts.find(o=>o.ok).t;
+const TYPEL={tf:'صح أم خطأ؟',in:'اكتب الإجابة',ord:'رتّب الخطوات'};
+function qByKey(k){const [t,id,i]=k.split(':');if(t==='q')return LESSONS[id]?.quiz[i];if(t==='b')return LESSONS[id]?.bank?.[i];if(t==='e')return LEVELS.find(x=>x.id===id)?.exam[i]}
+function quizView(){const x=Q.qs[Q.i];const n=Q.qs.length;const a=Q.ans;const ok=a!=null&&a.ok;
+ let body;if(x.t==='in')body=`<form class="qin" data-inform><input id="qin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.ph||'اكتب هنا')}" ${a!=null?`disabled value="${esc(a.v)}" class="${ok?'ok':'bad'}"`:''}>${a==null?'<button class="btn pri" type="submit">تحقق</button>':''}</form>`;
+ else if(x.t==='ord')body=`<ol class="ordpick">${x.pick.map(j=>`<li class="${a!=null?(x.items[x.pick.indexOf(j)]===x.pool[j].s?'ok':'bad'):''}">${x.pool[j].s}</li>`).join('')||'<li class="ph">اضغط على العناصر بالترتيب الصحيح</li>'}</ol>${a==null?`<div class="chips">${x.pool.map((p,j)=>x.pick.includes(j)?'':`<button class="chip" data-ord="${j}">${p.s}</button>`).join('')}</div><div class="row center">${x.pick.length?'<button class="btn" data-ordclr>مسح</button>':''}${x.pick.length===x.items.length?'<button class="btn pri" data-ordok>تحقق</button>':''}</div>`:''}`;
+ else body=`<div class="opts ${x.t==='tf'?'tf':''}">${x.opts.map((o,i)=>`<button class="opt ${a!=null?(o.ok?'ok':(a.i===i?'bad':'dim')):''}" data-opt="${i}" ${a!=null?'disabled':''}>${x.t==='tf'?'':`<span class="k">${'أبجد'[i]}</span>`}${o.t}</button>`).join('')}</div>`;
  return `<section class="quiz"><div class="qbar"><a class="x" href="${Q.backH}" aria-label="خروج">✕</a>${bar(Math.round((Q.i+(a!=null?1:0))/n*100),'q')}${Q.max?`<span class="hearts">${ICON.heart}<b>${Q.hearts}</b></span>`:`<span class="qn">${Q.i+1}/${n}</span>`}</div>
- <div class="qbody"><small class="qt">${esc(Q.title)}${Q.combo>=3?` · <span class="combo">${ICON.fire} سلسلة ${Q.combo}!</span>`:''}</small><h2>${x.q[0]}</h2><div class="opts">${x.opts.map((o,i)=>`<button class="opt ${a!=null?(o.ok?'ok':(a===i?'bad':'dim')):''}" data-opt="${i}" ${a!=null?'disabled':''}><span class="k">${'أبجد'[i]}</span>${o.t}</button>`).join('')}</div></div>
- ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?['ممتاز!','رائع!','أحسنت!','صح عليك!'][Q.i%4]:'ليست هذه.'}</b><p>${ok?'':'الإجابة: '+x.opts.find(o=>o.ok).t+'. '}${x.q[3]}</p></div><button class="btn ${ok?'pri':'red'}" data-next>${Q.i+1<n&&!(Q.max&&Q.hearts<=0)?'متابعة':'النتيجة'}</button></div>`:''}</section>`}
+ <div class="qbody"><small class="qt">${esc(Q.title)}${Q.combo>=3?` · <span class="combo">${ICON.fire} سلسلة ${Q.combo}!</span>`:''}</small>${TYPEL[x.t]||x.sc?`<span class="qtype">${x.sc?'سيناريو':TYPEL[x.t]}</span>`:''}<h2>${x.text}</h2>${body}</div>
+ ${a!=null?`<div class="sheet ${ok?'g':'r'}">${mascot(ok?'happy':'sad',58)}<div><b>${ok?['ممتاز!','رائع!','أحسنت!','صح عليك!'][Q.i%4]:'ليست هذه.'}</b><p>${ok?'':'الإجابة: <bdi>'+rightText(x)+'</bdi>. '}${x.e||''}</p></div><button class="btn ${ok?'pri':'red'}" data-next>${Q.i+1<n&&!(Q.max&&Q.hearts<=0)?'متابعة':'النتيجة'}</button></div>`:''}</section>`}
+function grade(r){const x=Q.qs[Q.i];Q.ans=r;Q.marks[Q.i]=r.ok;const rec=Q.kind!=='place';
+ if(r.ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(rec&&!P.xpQ[x.key]){P.xpQ[x.key]=1;let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(rec)delete P.wrong[x.key];beep('ok')}
+ else{Q.combo=0;if(Q.max)Q.hearts--;if(rec)P.wrong[x.key]=1;beep('bad');vib(80)}
+ if(rec){const o=P.srs[x.key]||[0,0];const bx=r.ok?Math.min(o[0]+1,5):0;P.srs[x.key]=[bx,today()+(r.ok?[1,2,4,7,15,30][bx]:1)]}
+ save();app.innerHTML=quizView()}
 function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult();
  const out=Q.max&&Q.hearts<=0;const p=Math.round(Q.right/n*100);const pass=!out&&p>=PASS;let bonus=0;
  if(Q.kind==='quiz'){const was=lessonDone(LESSONS[Q.id]);P.quiz[Q.id]=Math.max(P.quiz[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.quizPass}
  if(Q.kind==='exam'){const was=(P.exam[Q.id]||0)>=PASS;P.exam[Q.id]=Math.max(P.exam[Q.id]||0,out?0:p);if(pass&&!was)bonus+=XP.exam}
+ if(Q.kind==='srs'&&!P.bonus['srs:'+dkey()]){P.bonus['srs:'+dkey()]=1;bonus+=15}
  if(pass&&p===100&&!P.bonus['100:'+Q.kind+Q.id]){P.bonus['100:'+Q.kind+Q.id]=1;bonus+=XP.perfect}
  P.hist.unshift({t:Q.title,p:out?0:p,d:dkey()});P.hist=P.hist.slice(0,30);save();if(bonus)addXP(bonus);checkBadges();
  if(pass){beep('win');if(Q.kind==='exam'||p===100)confetti();vib(40)}else beep('bad');
@@ -176,8 +198,9 @@ function finish(){const n=Q.qs.length;if(Q.kind==='place')return placementResult
 // ================= المراجعة =================
 let fc={lv:'all',i:0,flip:false,deck:[]};
 function buildDeck(){fc.deck=shuffle(LEVELS.filter(l=>fc.lv==='all'||l.id===fc.lv).flatMap(l=>l.lessons.flatMap(s=>(s.concepts||[]).map(c=>({t:c[0],d:c[1],s:s.title})))));fc.i=0;fc.flip=false}
-function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=Object.keys(P.wrong).length;
- return `<section class="band"><h1>المراجعة</h1><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.</p>
+function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=Object.keys(P.wrong).length;const td=today();const due=Object.keys(P.srs).filter(k=>P.srs[k][1]<=td&&qByKey(k)).length;const learned=Object.values(P.srs).filter(v=>v[0]>=3).length;
+ return `<section class="band"><h1>المراجعة</h1><div class="examcard srs">${ti('bulb',30,2)}<div><h2>المراجعة الذكية</h2><p>${due?`${due} سؤالاً حان وقت مراجعتها اليوم.`:'لا شيء مستحق الآن. ارجع غداً.'} كل سؤال تجيبه يعود إليك بعد يوم ثم يومين ثم 4 أيام ثم أسبوع... وإذا أخطأت يعود غداً. ثبّتَّ حتى الآن ${learned} سؤالاً في ذاكرتك.${P.bonus['srs:'+dkey()]?'':' +15 نقطة عند إكمال مراجعة اليوم.'}</p></div>${due?'<a class="btn pri" href="#srs">راجع الآن</a>':''}</div>
+ <h2 class="subh">بطاقات المصطلحات</h2><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.</p>
  <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل</button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}</button>`).join('')}</div>
  <div class="flash ${fc.flip?'flip':''}" data-flip tabindex="0" role="button" aria-label="اقلب البطاقة"><small>${c.s} · ${fc.i+1}/${fc.deck.length}</small>${fc.flip?`<h2>${c.t}</h2><p>${c.d}</p>`:`<h2 class="big">${c.t}</h2><p class="hint">اضغط لرؤية الشرح</p>`}</div>
  <div class="row center"><button class="btn" data-fc="-1">→ السابقة</button><button class="btn" data-shuf>خلط</button><button class="btn pri" data-fc="1">التالية ←</button></div>
@@ -209,6 +232,7 @@ function route(){const h=location.hash.slice(1)||'home';let html;
  else if(h.startsWith('quiz-'))html=startQuiz('quiz',h.slice(5));
  else if(h.startsWith('exam-'))html=startQuiz('exam',h.slice(5));
  else if(h==='wrong')html=startQuiz('wrong');
+ else if(h==='srs')html=startQuiz('srs');
  else if(h==='review')html=review();
  else if(h==='me')html=profile();
  else html=home();
@@ -221,10 +245,11 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.dataset.onb){const v=t.dataset.onb;if(v==='goal')location.hash='#onb-goal';else if(v==='level')location.hash='#onb-level';else if(v==='new'){P.onboard=1;P.placed='beginner';save();checkBadges();location.hash='#level-beginner'}else if(v==='test')location.hash='#place';return}
  if(t.dataset.goal){P.goal=+t.dataset.goal;save();app.innerHTML=welcome('goal');return}
  if(t.dataset.go){e.preventDefault();document.getElementById(t.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
- if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;Q.ans=i;const x=Q.qs[Q.i];Q.marks[Q.i]=x.opts[i].ok;
-  if(x.opts[i].ok){Q.right++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);if(Q.kind!=='place'&&!P.xpQ[x.key]){P.xpQ[x.key]=1;let g=XP.right+(Q.combo>0&&Q.combo%3===0?XP.combo:0);Q.gain+=g;addXP(g)}if(Q.kind!=='place')delete P.wrong[x.key];beep('ok')}
-  else{Q.combo=0;if(Q.max)Q.hearts--;if(Q.kind!=='place')P.wrong[x.key]=1;beep('bad');vib(80)}
-  save();app.innerHTML=quizView();return}
+ if(t.dataset.opt!=null&&Q&&Q.ans==null){const i=+t.dataset.opt;const x=Q.qs[Q.i];grade({ok:x.opts[i].ok,i});return}
+ if(t.dataset.ord!=null&&Q&&Q.ans==null){Q.qs[Q.i].pick.push(+t.dataset.ord);app.innerHTML=quizView();return}
+ if(t.hasAttribute('data-ordclr')){Q.qs[Q.i].pick=[];app.innerHTML=quizView();return}
+ if(t.hasAttribute('data-ordok')&&Q&&Q.ans==null){const x=Q.qs[Q.i];grade({ok:x.pick.every((j,k)=>x.pool[j].s===x.items[k])});return}
+ if(t.hasAttribute('data-srs')){location.hash='#srs';return}
  if(t.hasAttribute('data-next')){Q.i++;Q.ans=null;const end=Q.i>=Q.qs.length||(Q.max&&Q.hearts<=0);app.innerHTML=end?finish():quizView();window.scrollTo(0,0);return}
  if(t.hasAttribute('data-retry')){e.preventDefault();route();return}
  if(t.dataset.cp){navigator.clipboard?.writeText(t.dataset.cp).then(()=>toast('تم النسخ'),()=>toast('انسخ الأمر يدوياً'));return}
@@ -239,6 +264,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-flip]'
  if(t.hasAttribute('data-reset')){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}try{NB&&NB.set('')}catch(_){}load();toast('تم مسح التقدم');location.hash='#';route()}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}
 });
 app.addEventListener('change',e=>{const c=e.target;if(c.dataset.res){if(c.checked){P.res[c.dataset.res]=1;if(!P.xpRes[c.dataset.res]){P.xpRes[c.dataset.res]=1;addXP(XP.res);beep('ok');toast('+'+XP.res+' نقاط! أحسنت')}else toast('تم التعليم كمنتهٍ')}else{delete P.res[c.dataset.res];if(P.xpRes[c.dataset.res]){delete P.xpRes[c.dataset.res];addXP(-Math.min(XP.res,P.xp));toast('أُلغي التعليم، وسُحبت '+XP.res+' نقاط')}}save();c.closest('li').classList.toggle('done',c.checked);checkBadges();const s=LESSONS[P.last];const sm=document.querySelector('#res summary em');if(s&&sm)sm.textContent=`${resDone(s)}/${s.res.length}`}});
+app.addEventListener('submit',e=>{if(e.target.hasAttribute('data-inform')){e.preventDefault();if(!Q||Q.ans!=null)return;const v=$('#qin').value;if(!v.trim())return;const x=Q.qs[Q.i];grade({ok:x.a.some(a=>cleanIn(a)===cleanIn(v)),v})}});
 app.addEventListener('input',e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute('data-grow')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,150)+'px'}});
 app.addEventListener('keydown',e=>{if(e.target.hasAttribute&&e.target.hasAttribute('data-flip')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fc.flip=!fc.flip;app.innerHTML=review();document.querySelector('[data-flip]')?.focus()}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
