@@ -74,9 +74,9 @@ def prosody(sent,idx):
     """نبرة الجملة: السؤال أعلى، والتعجب والتنبيه أقوى، والجمل العادية تتناوب قليلاً حتى لا يبدو الكلام آلياً."""
     if not LIVELY:return dict(rate=AR_RATE,pitch='+0Hz',volume='+0%')
     s=sent.strip()
-    if s.endswith(('؟','?')):return dict(rate='+2%',pitch='+14Hz',volume='+5%')
-    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل)',s):return dict(rate='+0%',pitch='+9Hz',volume='+10%')
-    return dict(rate=['+6%','+2%','+8%'][idx%3],pitch=['+3Hz','-2Hz','+6Hz'][idx%3],volume='+0%')
+    if s.endswith(('؟','?')):return dict(rate='+0%',pitch='+2Hz',volume='+4%')
+    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل)',s):return dict(rate='-2%',pitch='+1Hz',volume='+8%')
+    return dict(rate=['+6%','+2%','+9%'][idx%3],pitch='+0Hz',volume='+0%')
 async def edge(text,voice,rate,pitch='+0Hz',volume='+0%'):
     for t in range(5):
         try:
