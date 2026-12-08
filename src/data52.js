@@ -1,13 +1,13 @@
 // ================= v3.8: التشفير والهوية — شرح يفهّم قبل السؤال =================
 ANIM.algos=AROWS([['AES','متماثل: مفتاح واحد، سريع جداً','#17b890','key'],['RSA','غير متماثل: عام وخاص','#2f80ed','lock'],['ECC','غير متماثل بمفاتيح أقصر','#9b5de5','phone'],['Diffie-Hellman','اتفاق على مفتاح سري','#ffd166','wave']]);
-ANIM.hashalg=AROWS([['MD5','قديم: لا تعتمد عليه','#e5485d','stop'],['SHA-256 و SHA-3','قوي للتحقق من الملفات','#17b890','check'],['bcrypt و Argon2','بطيء عمداً لكلمات المرور','#2f80ed','hourglass']]);
+ANIM.hashalg=AROWS([['MD5','قديم: لا تعتمد عليه','#e5485d','stop'],['SHA-256 / SHA-3','قوي للتحقق من الملفات','#17b890','check'],['bcrypt / Argon2','بطيء عمداً لكلمات المرور','#2f80ed','hourglass']]);
 ANIM.b64=ACARDS([['Base64','ترميز، لا تشفير','#ffd166','doc'],['يُعكس فوراً','بلا مفتاح: لا تحمِ به سراً','#e5485d','stop']]);
-ANIM.hsm=ACARDS([['HSM','خزنة عتادية للمفاتيح','#17b890','lock'],['UPS و KVM','طاقة احتياطية، وتحكم بعدة أجهزة','#9fb3b1','bolt']]);
+ANIM.hsm=ACARDS([['HSM','خزنة عتادية للمفاتيح','#17b890','lock'],['UPS / KVM','طاقة احتياطية، وتحكم بعدة أجهزة','#9fb3b1','bolt']]);
 ANIM.certsteps=ASTEPS(['زوج مفاتيح','CSR','تحقق CA','إصدار','تثبيت'],3);
 ANIM.certkinds=ACARDS([['Wildcard','نجمة: كل الأسماء الفرعية','#2f80ed','globe'],['Self-signed','موقّعة ذاتياً: لا ثقة','#e5485d','stop'],['Root','الجهة الجذرية: أول السلسلة','#ffd166','crown']]);
 ANIM.biom=ACARDS([['FAR','يقبل غريباً: الأخطر','#e5485d','stop'],['FRR','يرفضك أنت: مزعج','#ffd166','person'],['CER','نقطة التساوي: الأقل أدق','#17b890','target']]);
 ANIM.rainbow=ACARDS([['Rainbow table','جدول هاش جاهز','#9b5de5','doc'],['Salt','يهزمه: هاش مختلف للجميع','#17b890','shield']]);
-ANIM.adntp=ACARDS([['Active Directory','يجمع المستخدمين في Windows','#2f80ed','person'],['NTP','زامن الساعات وإلا رُفضت التذاكر','#ffd166','clock'],['SMTP و SNMP','بريد، ومراقبة أجهزة','#9fb3b1','mail']]);
+ANIM.adntp=ACARDS([['Active Directory','يجمع المستخدمين في Windows','#2f80ed','person'],['NTP','زامن الساعات وإلا رُفضت التذاكر','#ffd166','clock'],['SMTP / SNMP','بريد، ومراقبة أجهزة','#9fb3b1','mail']]);
 ANIM.sod=ACARDS([['Separation of duties','لا ينشئ ويوافق شخص واحد','#17b890','person'],['Job rotation','تنقل يكشف الاحتيال','#ffd166','gear']]);
 (function(){const C='cyber-basics~crypto',I='cyber-basics~iam';
  const X=(k,i,j,x)=>{const s=SHOWS[k];if(s&&s[i]&&s[i].sc[j])s[i].sc[j].x=x};

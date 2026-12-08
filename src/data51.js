@@ -13,9 +13,9 @@ ANIM.footp=ACARDS([['Footprinting','خريطة الهدف قبل الهجوم','
 ANIM.cveex=ACARDS([['CVE-2021-44228','رقم لثغرة واحدة','#ff8c42','doc'],['Log4Shell','خطورة 10 من 10','#e5485d','bolt']]);
 ANIM.atools=AROWS([['Wireshark','يلتقط الحزم بواجهة رسومية','#2f80ed','wave'],['Nessus','ماسح ثغرات','#17b890','target'],['John','يختبر قوة كلمات المرور','#ffd166','key'],['Hydra','يجرب كلمات المرور عبر الشبكة','#e5485d','lock']]);
 ANIM.roe=ACARDS([['Rules of Engagement','ما المسموح ومتى','#17b890','doc'],['Lateral movement','من جهاز إلى جهاز','#e5485d','wave'],['Fuzzing','مدخلات غريبة حتى ينهار','#ffd166','bug']]);
-ANIM.phish2=AROWS([['Spear phishing','باسمك ووظيفتك','#e5485d','target'],['Whaling','لكبار المدراء','#2f80ed','crown'],['Smishing عبر SMS','طردك محتجز؟','#ffd166','sms'],['Typosquatting و Pharming','micros0ft: صفر بدل o','#9b5de5','globe']]);
+ANIM.phish2=AROWS([['Spear phishing','باسمك ووظيفتك','#e5485d','target'],['Whaling','لكبار المدراء','#2f80ed','crown'],['Smishing: SMS','طردك محتجز؟','#ffd166','sms'],['Typosquatting / Pharming','micros0ft: صفر بدل o','#9b5de5','globe']]);
 ANIM.baits=ACARDS([['Baiting','طُعم: فلاشة رواتب','#ffd166','money'],['Pretexting','قصة مختلقة مقنعة','#2f80ed','phone'],['Urgency','الإلحاح: خلال 30 دقيقة!','#e5485d','clock'],['ARP Spoofing','هجوم على الشبكة لا الإنسان','#9fb3b1','wave']]);
-ANIM.malx=AROWS([['Spyware','يتجسس بصمت','#9b5de5','eye'],['Fileless malware','من الذاكرة بلا ملف','#e5485d','bolt'],['Logic bomb','ينتظر شرطاً ثم ينفجر','#ff8c42','clock'],['Boot sector و Macro','الإقلاع، وملفات Word','#ffd166','doc']]);
+ANIM.malx=AROWS([['Spyware','يتجسس بصمت','#9b5de5','eye'],['Fileless malware','من الذاكرة بلا ملف','#e5485d','bolt'],['Logic bomb','ينتظر شرطاً ثم ينفجر','#ff8c42','clock'],['Boot sector / Macro','الإقلاع، وملفات Word','#ffd166','doc']]);
 ANIM.c2=ACARDS([['C2','خادم القيادة والسيطرة','#e5485d','target'],['Beaconing','اتصال منتظم كل 60 ثانية','#ffd166','clock']]);
 ANIM.persist2=AROWS([['Web shell','صفحة خفية على خادم الويب','#e5485d','globe'],['Keylogger','يسجّل كل زر تضغطه','#ffd166','key'],['Sysinternals: Autoruns','كل ما يعمل مع الإقلاع','#17b890','check']]);
 (function(){const R='cyber-basics~roles',A='cyber-basics~assess',S='cyber-basics~se-malware';

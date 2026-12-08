@@ -1,0 +1,25 @@
+// ================= v3.9: وحدة Windows بالتفصيل والأسماء الحقيقية =================
+ANIM.winver=AROWS([['Windows 10','انتهى دعمه في أكتوبر 2025','#e5485d','stop'],['Windows 11','يحتاج TPM 2.0 و Secure Boot','#17b890','shield'],['Enterprise / Education','للشركات الكبيرة والجامعات','#2f80ed','crown']]);
+ANIM.accts=ACARDS([['Microsoft account','حساب مرتبط بالإنترنت','#2f80ed','cloud'],['Local account','حساب على الجهاز فقط','#9fb3b1','person'],['Windows Hello','PIN أو وجه أو بصمة','#17b890','fp']]);
+ANIM.defend=AROWS([['Microsoft Defender','مضاد الفيروسات المدمج','#17b890','shield'],['Windows Firewall','الجدار الناري المدمج','#2f80ed','lock'],['SmartScreen','يحذّرك من ملفات ومواقع مشبوهة','#ffd166','eye']]);
+ANIM.patchtue=ACARDS([['Patch Tuesday','ثاني ثلاثاء من كل شهر','#2f80ed','clock'],['Zero-day','ثغرة بلا ترقيع بعد','#e5485d','bug']]);
+ANIM.bitkey=ACARDS([['BitLocker','يشفّر القرص كله','#17b890','lock'],['Recovery key','48 رقماً: احفظه خارج الجهاز','#ffd166','key']]);
+ANIM.comptia6=ASTEPS(['Identify','Theory','Test','Plan','Verify','Document'],3);
+ANIM.stopcodes=AROWS([['MEMORY_MANAGEMENT','غالباً RAM معطوبة','#ffd166','doc'],['IRQL_NOT_LESS_OR_EQUAL','غالباً Driver سيئ','#e5485d','bug'],['mdsched','أداة فحص الذاكرة','#17b890','check']]);
+(function(){const K='cyber-basics~windows';const S=SHOWS[K];if(!S)return;
+ const at=(i,pos,t,an,x)=>{const c=S[i]&&S[i].sc;if(!c)return;const o={t,v:{an},x};pos==null||pos>=c.length?c.push(o):c.splice(pos<0?c.length+pos:pos,0,o)};
+ at(0,2,'الإصدارات الحقيقية','winver','انتهى دعم Windows 10 في أكتوبر 2025، أي لم يعد يحصل على تحديثات أمنية مجانية، فالجهاز الذي يبقى عليه يصبح أخطر مع الوقت. و Windows 11 يحتاج شريحة TPM 2.0 والإقلاع الآمن Secure Boot ليثبت، وهذا جزء من قوته الأمنية. وهناك نسخة Enterprise للشركات الكبيرة، و Education للجامعات، وفيها أدوات إدارة وحماية إضافية.');
+ at(1,null,'أنواع الحسابات وطرق الدخول','accts','عند تثبيت Windows تختار بين Microsoft account، وهو حساب مرتبط بالإنترنت يزامن إعداداتك ويساعدك على استرجاع كلمة المرور. أو Local account، وهو حساب على الجهاز فقط لا يعرفه أي خادم خارجي. وبدل كلمة المرور يمكنك استخدام Windows Hello: رمز PIN، أو الوجه، أو البصمة، والرمز PIN مرتبط بالجهاز نفسه، فلو سُرق لا يفتح حسابك من جهاز آخر.');
+ at(4,2,'الحماية المدمجة في Windows','defend','في Windows مضاد فيروسات مجاني مدمج اسمه Microsoft Defender، ويكفي أغلب المستخدمين إذا بقي محدّثاً. وفيه جدار ناري اسمه Windows Firewall، يمنع الاتصالات غير المسموحة الداخلة إلى جهازك. وميزة SmartScreen تحذّرك قبل تشغيل ملف نادر أو فتح موقع معروف بالاحتيال، فلا تتجاوز تحذيرها بسهولة.');
+ at(4,3,'متى تصل التحديثات؟','patchtue','تنشر Microsoft تحديثاتها الأمنية في ثاني ثلاثاء من كل شهر، واسم هذا اليوم Patch Tuesday، لذلك يجهّز فنيو الشركات أنفسهم له. أما الثغرة التي يستغلها المهاجمون قبل أن يصدر لها ترقيع فاسمها Zero-day، وهي الأخطر لأنه لا يوجد تحديث يغلقها بعد.');
+ at(4,null,'مفتاح الإنقاذ','bitkey','BitLocker يشفّر القرص كله، فإذا سُرق الجهاز لا يقرأ أحد ملفاته. لكن عند تغيير قطعة أو مشكلة في الإقلاع يطلب منك مفتاحاً من 48 رقماً اسمه Recovery key، فاحفظه خارج الجهاز، في حسابك أو على ورقة في مكان آمن، وإلا ضاعت ملفاتك معه.');
+ at(5,null,'الخطوات الست بأسمائها في CompTIA','comptia6','الخطوة الأولى Identify the problem: افهم المشكلة واسأل ماذا تغيّر. والثانية Establish a theory: خمّن السبب الأبسط. والثالثة Test the theory: جرّب تخمينك. والرابعة Plan and implement: خطّط للحل وطبّقه. والخامسة Verify: تأكد أن كل شيء يعمل. والسادسة Document: وثّق ما فعلت ليستفيد غيرك.');
+ at(6,2,'رموز حقيقية للشاشة الزرقاء','stopcodes','إذا ظهر الرمز MEMORY_MANAGEMENT فالسبب غالباً ذاكرة RAM معطوبة. وإذا ظهر IRQL_NOT_LESS_OR_EQUAL فالسبب غالباً Driver سيئ، خاصة بعد تحديث تعريف جديد. ولفحص الذاكرة في Windows اكتب الأمر mdsched، فيعيد التشغيل ويفحص RAM كاملة.');
+})();
+(function(){const A=(i,qs)=>{const k='cyber-basics~windows';PQ[k]=PQ[k]||[];PQ[k][i]=(PQ[k][i]||[]).concat(qs)};
+A(0,[qM('متى انتهى دعم Windows 10؟',['أكتوبر 2025','2030','لم ينتهِ'],'لا تحديثات أمنية مجانية بعده.'),qM('ماذا يحتاج Windows 11 ليثبت؟',['TPM 2.0 و Secure Boot','Molex','FAT32'],'جزء من قوته الأمنية.')]);
+A(1,[qM('حساب على الجهاز فقط لا يعرفه أي خادم خارجي:',['Local account','Microsoft account','Domain'],'Local account.'),qM('ما اسم الدخول بالـ PIN أو الوجه أو البصمة في Windows؟',['Windows Hello','UAC','SmartScreen'],'Windows Hello.')]);
+A(4,[qM('ما اسم مضاد الفيروسات المدمج في Windows؟',['Microsoft Defender','SmartScreen','BitLocker'],'Defender.'),qM('متى تنشر Microsoft تحديثاتها الأمنية؟',['ثاني ثلاثاء من كل شهر','كل يوم أحد','مرة في السنة'],'Patch Tuesday.'),qM('ثغرة يستغلها المهاجمون قبل صدور ترقيع لها:',['Zero-day','Patch Tuesday','BSOD'],'Zero-day.'),qM('كم رقماً في Recovery key الخاص بـ BitLocker؟',['48','6','4'],'احفظه خارج الجهاز.')]);
+A(5,[qO('رتّب خطوات CompTIA بأسمائها:',['Identify','Theory','Test','Plan','Verify','Document'],'ست خطوات.'),qM('ما الخطوة الأخيرة في منهجية CompTIA؟',['Document','Verify','Test'],'وثّق ما فعلت.')]);
+A(6,[qM('رمز الشاشة الزرقاء MEMORY_MANAGEMENT يشير غالباً إلى:',['RAM معطوبة','بطارية CMOS','كرت الشبكة'],'افحصها بـ mdsched.'),qM('أي أمر يفحص الذاكرة RAM في Windows؟',['mdsched','sfc /scannow','ipconfig'],'mdsched.')]);
+})();

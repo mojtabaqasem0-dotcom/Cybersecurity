@@ -2,9 +2,9 @@
 ANIM.zones2=ACARDS([['Defense in depth','طبقات حماية فوق بعضها','#17b890','shield'],['Air gap','مفصول تماماً عن أي شبكة','#9fb3b1','stop'],['VLAN خاصة','عزل الكاميرات الضعيفة','#ffd166','cam']]);
 ANIM.siem2=ACARDS([['SIEM','يجمع السجلات ويربطها','#2f80ed','eye'],['NAC','يفحص الجهاز قبل الدخول','#17b890','check']]);
 ANIM.secproto2=ACARDS([['DNSSEC','يوقّع ردود DNS','#17b890','sign'],['SNMPv3','بدل SNMPv1 و v2 الواضحين','#2f80ed','lock']]);
-ANIM.vpn2=AROWS([['Site-to-site','يربط فرعين دائماً','#2f80ed','globe'],['Full و Split tunnel','كل الحركة، أو حركة الشركة فقط','#ffd166','wave'],['IPsec: IKE و AH و ESP','مفاتيح، سلامة، تشفير','#17b890','lock']]);
+ANIM.vpn2=AROWS([['Site-to-site','يربط فرعين دائماً','#2f80ed','globe'],['Full / Split tunnel','كل الحركة، أو حركة الشركة فقط','#ffd166','wave'],['IPsec: IKE / AH / ESP','مفاتيح، سلامة، تشفير','#17b890','lock']]);
 ANIM.edr=ACARDS([['Antivirus','تواقيع معروفة فقط','#9fb3b1','bug'],['EDR','يراقب السلوك ويستجيب','#17b890','eye'],['Allow list','المسموح فقط: أكثر أماناً','#2f80ed','check']]);
-ANIM.mobile2=AROWS([['Jailbreaking','كسر حماية النظام','#e5485d','stop'],['Tethering','مشاركة إنترنت الهاتف','#2f80ed','wave'],['BYOD','هاتفك الشخصي للعمل','#ffd166','phone'],['COPE و CYOD','هاتف الشركة، أو من قائمتها','#17b890','gear']]);
+ANIM.mobile2=AROWS([['Jailbreaking','كسر حماية النظام','#e5485d','stop'],['Tethering','مشاركة إنترنت الهاتف','#2f80ed','wave'],['BYOD','هاتفك الشخصي للعمل','#ffd166','phone'],['COPE / CYOD','هاتف الشركة، أو من قائمتها','#17b890','gear']]);
 ANIM.logsigns=ACARDS([['حقن SQL في السجل','or 1=1','#e5485d','bug'],['Directory traversal','../../etc/passwd','#ffd166','doc']]);
 (function(){const N='cyber-basics~netsec',H='cyber-basics~host-app';
  const X=(k,i,j,x)=>{const s=SHOWS[k];if(s&&s[i]&&s[i].sc[j])s[i].sc[j].x=x};

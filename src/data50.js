@@ -6,8 +6,8 @@ ANIM.hyper=AROWS([['Hypervisor','يشغّل الأجهزة الافتراضية'
 ANIM.cloud3=AROWS([['IaaS','تستأجر أجهزة وتدير النظام','#2f80ed','gear'],['PaaS','منصة جاهزة لتطبيقك','#9b5de5','cloud'],['SaaS','برنامج جاهز مثل Gmail','#17b890','mail'],['On-premises','أجهزتك في مبناك','#ffd166','lock']]);
 ANIM.fusing=ACARDS([['Fusing','بكرة ساخنة تذيب المسحوق','#ff8c42','bolt'],['حبر يُمسح؟','مرحلة Fusing فشلت','#e5485d','stop']]);
 ANIM.physatk=ACARDS([['Tailgating','الدخول خلف شخص مصرّح','#e5485d','person'],['Shoulder surfing','النظر من فوق كتفك','#ffd166','eye'],['Win+L','اقفل جهازك حين تغادر','#17b890','lock']]);
-ANIM.malmore=AROWS([['Adware','إعلانات مزعجة','#ffd166','money'],['Rootkit','يختبئ في عمق النظام','#e5485d','bug'],['Spam و Phishing','رسائل مزعجة، ورسائل خادعة','#2f80ed','mail'],['DDoS و Spoofing','إغراق موقع، وانتحال هوية','#9b5de5','wave']]);
-ANIM.routerfx=ACARDS([['SSID','إخفاؤه لا يحمي','#9fb3b1','eye'],['DHCP و NAT','يوزع العناوين، ويخرج بعنوان واحد','#2f80ed','globe'],['WPS','عطّله: رمزه يُخمَّن','#e5485d','stop']]);
+ANIM.malmore=AROWS([['Adware','إعلانات مزعجة','#ffd166','money'],['Rootkit','يختبئ في عمق النظام','#e5485d','bug'],['Spam / Phishing','رسائل مزعجة، ورسائل خادعة','#2f80ed','mail'],['DDoS / Spoofing','إغراق موقع، وانتحال هوية','#9b5de5','wave']]);
+ANIM.routerfx=ACARDS([['SSID','إخفاؤه لا يحمي','#9fb3b1','eye'],['DHCP / NAT','يوزع العناوين، ويخرج بعنوان واحد','#2f80ed','globe'],['WPS','عطّله: رمزه يُخمَّن','#e5485d','stop']]);
 ANIM.lockout=ACARDS([['Account Lockout','قفل بعد محاولات فاشلة','#e5485d','lock'],['يوقف التخمين','المهاجم لا يجرب الآلاف','#17b890','shield']]);
 (function(){const N='cyber-basics~aplus-net',C='cyber-basics~aplus-sec';
  const X=(k,i,j,x)=>{const S=SHOWS[k];if(S&&S[i]&&S[i].sc[j])S[i].sc[j].x=x};const INS=(k,i,pos,t,an,x)=>{const S=SHOWS[k];if(S&&S[i])S[i].sc.splice(pos,0,{t,v:{an},x})};
