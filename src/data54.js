@@ -1,11 +1,11 @@
 // ================= v3.8: إصلاحات من ملاحظات المستخدم =================
 // 1) كل اسم إنكليزي مكتوب بحروف عربية يُعرض ويُلفظ بالإنكليزية، في الشرح وفي تسميات الرسوم أيضاً
-ENTR.push(['شيبست','Chipset'],['جوجل','Google'],['بلوتوث','Bluetooth'],['ماوس','Mouse'],['سكربت','Script'],['تيرابايت','Terabyte'],['جيجابايت','Gigabyte'],['ميغابايت','Megabyte'],['كيبورد','Keyboard'],['بايوس','BIOS'],['بيوس','BIOS']);
+ENTR.push(['بيت لوكر','BitLocker'],['شيبست','Chipset'],['جوجل','Google'],['بلوتوث','Bluetooth'],['ماوس','Mouse'],['سكربت','Script'],['تيرابايت','Terabyte'],['جيجابايت','Gigabyte'],['ميغابايت','Megabyte'],['كيبورد','Keyboard'],['بايوس','BIOS'],['بيوس','BIOS']);
 ENGL.push(['الطرفية','Terminal'],['الفلاشات','USB Flash Drives']);
 // المشاهد التي أضيفت أو عُدّلت بعد ملف المصطلحات تمر على التحويل من جديد
 for(const k in SHOWS)for(const i in SHOWS[k]){const ch=SHOWS[k][i];if(ch){ch._en=0;tvEnglishShow(ch)}}
 function tvEnTr(t){let s=t;ENTR.forEach(([a,e])=>{s=s.replace(new RegExp('(^|[^\\u0621-\\u064A])(وال|بال|لل|فال|ال|و|ب|ل|ف)?'+a+'(?![\\u0621-\\u064A])','g'),(m,p,pre)=>{let x='';if(pre){const c=pre.replace(/ال$/,'').replace(/^لل$/,'ل');if(c)x=c+' '}return p+x+e})});return s}
-{const _tvVisual=tvVisual;const RXL=new RegExp('>([^\\x3c>]*[\\u0621-\\u064A][^\\x3c>]*)\\x3c','g');const RXT=new RegExp('(\\x3c(?:text|tspan)\\b[^>]*>)([^\\x3c>]+)(?=\\x3c)','g');const LRM='\u200E';tvVisual=function(v,c){let h=_tvVisual(v,c);if(typeof h!=='string')return h;h=h.replace(RXL,(m,t)=>'>'+tvEnTr(t)+'\x3c');return h.replace(RXT,(m,a,t)=>/[\u0621-\u064A]/.test(t)||!/[A-Za-z0-9]/.test(t)?m:a.replace(/^(.(?:text|tspan))/,'$1 direction="ltr"')+t)}}
+{const _tvVisual=tvVisual;const RXL=new RegExp('>([^\\x3c>]*[\\u0621-\\u064A][^\\x3c>]*)\\x3c','g');const RXT=new RegExp('(\\x3c(?:text|tspan)\\b[^>]*>)([^\\x3c>]+)(?=\\x3c)','g');const LRM='\u200E';tvVisual=function(v,c){let h=_tvVisual(v,c);if(typeof h!=='string')return h;h=h.replace(RXL,(m,t)=>'>'+tvEnTr(t)+'\x3c');return h.replace(RXT,(m,a,t)=>/[\u0621-\u064A]/.test(t)?a+t.replace(/(\d[\d.,]*\s?[A-Za-z][A-Za-z\/]*(?:\s[A-Za-z][A-Za-z\/]*)*)/g,'\u2066$1\u2069'):!/[A-Za-z0-9]/.test(t)?m:a.replace(/^(.(?:text|tspan))/,'$1 direction="ltr"')+t)}}
 // 2) الخروج من التطبيق أو تبديل التبويب: يتوقف الشرح والصوت فوراً
 window.__appPause=function(){try{if(TV&&TV.playing){TV.playing=false;clearTimeout(TV.tm);tvHold();tvPI()}else if(TV)tvStopVoice()}catch(e){}try{window.__sayAu&&window.__sayAu.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)window.__appPause()});
