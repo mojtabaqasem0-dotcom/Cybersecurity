@@ -29,7 +29,7 @@ async function run(){if(st.running||!('caches' in window)||!navigator.serviceWor
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   const c=await caches.open(M);const keys=await c.keys();const have=new Map();keys.forEach(r=>{const u=new URL(r.url);have.set(u.pathname.replace(/^.*?\/((tts|img|fonts)\/)/,'$1'),u.searchParams.get('v'))});
   const L=list(),need=L.filter(([p,v])=>have.get(p)!==v);st.total=L.length;st.done=L.length-need.length;save();
-  let i=0,fails=0,last=Date.now();const one=async()=>{while(i<need.length&&navigator.onLine){const [p,v]=need[i++];try{const res=await fetch(p+'?v='+v,{cache:'no-store'});if(res.ok){await c.delete(p,{ignoreSearch:true});await c.put(p+'?v='+v,res);st.done++}else fails++}catch(e){fails++}
+  let i=0,fails=0,last=Date.now();const one=async()=>{while(i<need.length&&navigator.onLine){while(document.getElementById('tv'))await new Promise(r=>setTimeout(r,1500));const [p,v]=need[i++];try{const res=await fetch(p+'?v='+v,{cache:'no-store'});if(res.ok){await c.delete(p,{ignoreSearch:true});await c.put(p+'?v='+v,res);st.done++}else fails++}catch(e){fails++}
    if(Date.now()-last>1500){last=Date.now();save()}}};
   await Promise.all([one(),one(),one(),one()]);
   const was=st.ok;st.ok=st.done>=st.total;save();if(st.ok&&!was&&typeof toast==='function')toast('التطبيق جاهز الآن للعمل كاملاً بدون إنترنت، مع صوت حامد')}
@@ -38,4 +38,30 @@ window.__offlineRun=run;window.__offlineState=st;
 const go=()=>setTimeout(run,4000);
 if(document.readyState==='complete')go();else addEventListener('load',go);
 addEventListener('online',()=>setTimeout(run,2000));
+})();
+
+// v4.2: الكلام مع النص: الكلمات لا تبدأ بالظهور إلا عندما يبدأ صوت حامد فعلاً، وتمشي بطول المقطع الحقيقي.
+// وأثناء تشغيل الشرح يتوقف الحفظ في الخلفية حتى لا يبطئ الصوت، ويُجهَّز صوت الجملة التالية مسبقاً.
+(function(){
+if(typeof tvSpeak!=='function')return;
+let IDX=null;const hashOf=id=>{if(!IDX){IDX=new Map();try{TTSSET.forEach((x,i)=>IDX.set(x,TTSV.substr(i*4,4)))}catch(e){}}return IDX.get(id)};
+const pre=new Set();
+function prefetch(x){try{if(!x)return;const id=ttsId(x);if(!TTSHAS.has(id)||pre.has(id)||!('caches' in window))return;pre.add(id);const v=hashOf(id)||'1',p='tts/'+id+'.mp3';
+ caches.open('dir3-media').then(c=>c.match(p,{ignoreSearch:true}).then(m=>{if(m)return;return fetch(p+'?v='+v).then(r=>{if(r.ok)return c.put(p+'?v='+v,r)})})).catch(()=>{})}catch(e){}}
+function release(sp){if(sp)sp.classList.remove('wait')}
+const _speak=tvSpeak;
+tvSpeak=function(x,done){const sp=document.querySelector('#tv .tvsub .ts.now');const isSub=sp&&TV&&TV.ss&&TV.ss[TV.p]===x;
+ if(isSub)sp.classList.add('wait');
+ _speak(x,done);
+ try{if(TV&&TV.ss){prefetch(TV.ss[TV.p+1]);prefetch(TV.ss[TV.p+2])}}catch(e){}
+ if(!isSub)return;const uid=TV&&TV.uid,a=TVAU;
+ if(!a||TV.muted||!TTSHAS.has(ttsId(x))){release(sp);return}
+ const go=()=>{if(!TV||TV.uid!==uid)return;const d=a.duration&&isFinite(a.duration)?a.duration*1000/(a.playbackRate||1):0;
+  if(d){const is=sp.querySelectorAll('i');is.forEach((el,q)=>{el.style.animationDelay=Math.round(q*d*0.9/is.length)+'ms'})}release(sp)};
+ a.addEventListener('playing',go,{once:true});
+ // ضمان: إن تأخر الصوت كثيراً لا يبقى النص متوقفاً
+ setTimeout(()=>{if(TV&&TV.uid===uid)release(sp)},6000)};
+if(typeof tvSpeakAlt==='function'){const _alt=tvSpeakAlt;tvSpeakAlt=function(){release(document.querySelector('#tv .tvsub .ts.now'));return _alt.apply(this,arguments)}}
+// نقطة مراقبة للاختبار
+window.__tvSync=()=>({wait:!!document.querySelector('#tv .ts.now.wait')});
 })();
