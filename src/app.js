@@ -238,7 +238,7 @@ function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=
  <h2 class="subh">بطاقات المصطلحات</h2><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.</p>
  <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل</button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}</button>`).join('')}<button data-lv="gl" class="${fc.lv==='gl'?'on':''}">القاموس الشامل</button></div>
  <div class="flash ${fc.flip?'flip':''}" data-flip tabindex="0" role="button" aria-label="اقلب البطاقة"><small>${c.s} · ${fc.i+1}/${fc.deck.length}</small>${fc.flip?`<h2>${c.t}</h2><p>${c.d}</p>`:`<h2 class="big">${c.t}</h2><p class="hint">اضغط لرؤية الشرح</p>`}</div>
- <div class="row center"><button class="btn" data-fc="-1">${ti('arrowR',18)} السابقة</button><button class="btn" data-shuf>خلط</button><button class="btn pri" data-fc="1">التالية ${ti('arrowL',18)}</button></div>
+ <div class="row center fcnav"><button class="btn" data-fc="-1">${ti('arrowR',18)} السابقة</button><button class="btn" data-shuf>خلط</button><button class="btn pri" data-fc="1">التالية ${ti('arrowL',18)}</button></div>
  <div class="examcard">${ICON.heart}<div><h2>أسئلة أخطأت فيها</h2><p>${wn?`${wn} سؤالاً محفوظاً. أجب عليها صح لتُحذف.`:'لا توجد أخطاء محفوظة حالياً.'}</p></div>${wn?'<a class="btn pri" href="#wrong">تدرّب</a>':''}</div></section>`}
 
 // ================= الإنجازات والملف =================
@@ -256,8 +256,8 @@ function settings(){return `<h2>الإعدادات</h2><div class="card"><h3>ا�
  <h3>المظهر</h3><div class="seg">${[['auto','حسب الهاتف'],['light','فاتح'],['dark','داكن']].map(o=>`<button data-pref="th:${o[0]}" class="${prefGet('th','auto')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
  <h3>سرعة صوت الشرح المتحرك</h3><div class="seg">${[['0.8','بطيء'],['1','عادي'],['1.2','سريع']].map(o=>`<button data-pref="tvrate:${o[0]}" class="${(localStorage.getItem('tvrate')||'1')===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>
  <h3>اختبار تحديد المستوى</h3><p>أعد الاختبار إذا تطور مستواك.</p><a class="btn" href="#place">ابدأ الاختبار</a></div>
- <div class="card"><h3>عن التطبيق</h3>${(()=>{const N=window.Dir3Native,m=tvMode();const av=N?(typeof N.appVersion==='function'?N.appVersion():(typeof N.speakAr==='function'?'2.3 أو 2.4':'قديمة')):'';const apk='https://mojtabaqasem0-dotcom.github.io/Cybersecurity/Dir3-Cyber.apk';
- return `<p>إصدار المحتوى: <b>${APPVER}</b>${N?` · نسخة تطبيق أندرويد المثبتة: <b>${av}</b>`:''}</p><p>صوت الشرح العربي: <b>${m==='native'||m==='web'?'يعمل':m==='oldapk'?'غير مدعوم في نسختك':'غير متوفر في الجهاز (يعمل بالنص)'}</b></p>${m==='oldapk'||N&&typeof N.appVersion!=='function'?`<a class="btn pri" href="${apk}">نزّل أحدث نسخة أندرويد</a>`:''}<p class="hint">رابط التطبيق: <span dir="ltr">mojtabaqasem0-dotcom.github.io/Cybersecurity/</span></p>`})()}</div>
+ ${typeof offlineCard==='function'?offlineCard():''}<div class="card"><h3>عن التطبيق</h3>${(()=>{const N=window.Dir3Native,m=tvMode();const av=N?(typeof N.appVersion==='function'?N.appVersion():(typeof N.speakAr==='function'?'2.3 أو 2.4':'قديمة')):'';const apk='https://mojtabaqasem0-dotcom.github.io/Cybersecurity/Dir3-Cyber.apk';
+ return `<p>إصدار المحتوى: <b>${APPVER}</b>${N?` · نسخة تطبيق أندرويد المثبتة: <b>${av}</b>`:''}</p><p>صوت حامد المسجّل للشرح: <b>يعمل</b></p><p>صوت الهاتف الاحتياطي: <b>${m==='native'||m==='web'?'يعمل':m==='oldapk'?'غير مدعوم في نسختك':'غير موجود، ولا تحتاجه'}</b></p>${m==='oldapk'||N&&typeof N.appVersion!=='function'?`<a class="btn pri" href="${apk}">نزّل أحدث نسخة أندرويد</a>`:''}<p class="hint">رابط التطبيق: <span dir="ltr">mojtabaqasem0-dotcom.github.io/Cybersecurity/</span></p>`})()}</div>
  <div class="card"><h3>انقل تقدمك إلى جهاز آخر</h3><p>انسخ الرمز والصقه في التطبيق على جهازك الآخر.</p><textarea id="bk" dir="ltr" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(P))))}</textarea><div class="row"><button class="btn pri" data-copybk>نسخ الرمز</button></div>
  <textarea id="imp" dir="ltr" data-grow placeholder="الصق رمز التقدم هنا"></textarea><div class="row"><button class="btn" data-imp>استيراد</button></div></div>
  <div class="card"><h3>تثبيت التطبيق</h3><ul class="tips"><li><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> ثبّت ملف APK، أو من Chrome: القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية».</li></ul>${NB||!location.hostname.endsWith('github.io')?'':'<a class="btn pri" href="Dir3-Cyber.apk" target="_blank" rel="noopener">تحميل تطبيق الأندرويد APK</a>'}<ul class="tips" hidden><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان.</li></ul></div>
@@ -506,6 +506,9 @@ document.addEventListener('cpchange',()=>{if(RD&&/^#(mr|read)-/.test(location.ha
 document.addEventListener('tvclosed',()=>{if(RD&&/^#(mr|read)-/.test(location.hash)){const y=scrollY;app.innerHTML=readView();scrollTo(0,y)}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
 if(P.ver&&P.ver!==APPVER)setTimeout(()=>toast('تم تحديث التطبيق إلى الإصدار '+APPVER),600);if(P.ver!==APPVER){P.ver=APPVER;save()}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!MIG)route();
+// تجهيز أسئلة الحلقات المفتوحة في وقت الفراغ حتى يفتح زر «ابدأ» فوراً
+{const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),200));const todo=[];LEVELS.forEach(l=>l.lessons.forEach(s=>{if(lessonOpen(s)&&!lessonDone(s))todo.push(s)}));LEVELS.forEach(l=>l.lessons.forEach(s=>{if(!todo.includes(s))todo.push(s)}));
+ const step=d=>{while(todo.length&&d.timeRemaining()>4){const s=todo.shift();try{pool(s).length;(s.mods||[]).forEach(m=>{if(modOpen(m))modQs(m)})}catch(e){}}if(todo.length)ric(step,{timeout:4000})};setTimeout(()=>ric(step,{timeout:4000}),1500)}
 }

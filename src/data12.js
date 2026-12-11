@@ -44,7 +44,7 @@ lockpick:[WT+'a/a0/Lockpicking-Set.jpg/960px-Lockpicking-Set.jpg','Lockpicking-S
 dc:[WT+'1/17/Utah_Data_Center_Panorama_%28cropped%29.jpg/960px-Utah_Data_Center_Panorama_%28cropped%29.jpg','Utah_Data_Center_Panorama_(cropped).jpg'],
 cli:[WT+'2/29/Linux_command-line._Bash._GNOME_Terminal._screenshot.png/960px-Linux_command-line._Bash._GNOME_Terminal._screenshot.png','Linux_command-line._Bash._GNOME_Terminal._screenshot.png'],
 };
-function imgSrc(u){return (typeof IMGMAP!=='undefined'&&IMGMAP[u])?'img/'+IMGMAP[u]:u}
+function imgSrc(u){if(typeof IMGMAP==='undefined'||!u)return u;const n=IMGMAP[u]||IMGMAP[String(u).replace('//upload.wikimedia.org/','//thumb.wikimedia.org/')]||IMGMAP[String(u).replace('//thumb.wikimedia.org/','//upload.wikimedia.org/')];return n?'img/'+n:u}
 function fig(k,cap){const x=IMG[k];return `<figure class="fig"><img loading="lazy" referrerpolicy="no-referrer" src="${imgSrc(x[0])}" alt="${cap}" onerror="tvImgErr(this)"><figcaption>${cap} <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[1])}" target="_blank" rel="noopener">المصدر: ويكيميديا كومنز</a></figcaption></figure>`}
 const figs=(...a)=>`<div class="figs">${a.map(x=>fig(x[0],x[1])).join('')}</div>`;
 const flow=(a,hot)=>`<div class="flow">${a.map((x,i)=>`<span class="${i===hot?'hot':''}">${x}</span>`).join('<i>←</i>')}</div>`;

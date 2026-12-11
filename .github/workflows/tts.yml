@@ -26,5 +26,5 @@ jobs:
       - run: |
           git config user.name "dir3-bot"
           git config user.email "dir3-bot@users.noreply.github.com"
-          git add -A docs/tts docs/index.html docs/sw.js docs/version.json
+          git add -A docs/tts docs/fonts docs/index.html docs/sw.js docs/version.json
           git diff --cached --quiet || (git commit -m "narration audio" && git pull --rebase && git push)

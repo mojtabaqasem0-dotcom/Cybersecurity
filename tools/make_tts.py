@@ -6,6 +6,7 @@
 import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
 GEN='6'  # غيّره لإعادة توليد كل الملفات
+REDO=[('plus1',r'[A-Za-z0-9]\+(?![A-Za-z0-9])'),('comptia1',r'CompTIA|CySA')]  # (وسم، نمط): يعيد تسجيل الجمل المطابقة مرة واحدة
 AR_V='ar-SA-HamedNeural'; EN_V='en-US-AndrewNeural'; AR_RATE='+4%'; EN_RATE='+0%'
 LIVELY=os.environ.get('TTS_LIVELY','1')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
@@ -15,7 +16,7 @@ M=os.path.join(ROOT,'.models')
 LAT=re.compile(r'[A-Za-z][A-Za-z0-9+#./\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9+#./\-]*)*')
 LET={c:n for c,n in zip('abcdefghijklmnopqrstuvwxyz',['ay','bee','see','dee','ee','eff','jee','aych','eye','jay','kay','el','em','en','oh','pee','cue','are','ess','tee','you','vee','double you','ex','why','zee'])}
 WORDS={k.lower():v for k,v in {
- 'COOKIE':'cookie','C++':'see plus plus','Cat6a':'cat six a','Cat6':'cat six','Cat5e':'cat five e','PATH':'path','MAC':'mac','AAAA':'quad ay','APIPA':'ay pippa','C#':'see sharp','USER':'user','MEM':'mem','STREAM':'stream','SOCK':'sock','OR':'or','AND':'and','NOT':'not','GET':'get','POST':'post','PUT':'put','DELETE':'delete','INET':'eye net','INET6':'eye net six','DGRAM':'dee gram',
+ 'COOKIE':'cookie','CompTIA':'comp tia','CySA':'sigh sa','C++':'see plus plus','Cat6a':'cat six a','Cat6':'cat six','Cat5e':'cat five e','PATH':'path','MAC':'mac','AAAA':'quad ay','APIPA':'ay pippa','C#':'see sharp','USER':'user','MEM':'mem','STREAM':'stream','SOCK':'sock','OR':'or','AND':'and','NOT':'not','GET':'get','POST':'post','PUT':'put','DELETE':'delete','INET':'eye net','INET6':'eye net six','DGRAM':'dee gram',
  'mkdir':'make dir','rmdir':'remove dir','whatis':'what is','uniq':'unique','systemd':'system dee','crontab':'cron tab','netstat':'net stat','updatedb':'update dee bee','iname':'eye name','mtime':'em time',
  'SIGTERM':'sig term','SIGKILL':'sig kill','SIGHUP':'sig hup','SIGINT':'sig int','SIGSTOP':'sig stop','SIGTSTP':'sig tee stop','nohup':'no hup','autoremove':'auto remove','resolv':'resolve',
  'PermitRootLogin':'permit root login','PasswordAuthentication':'password authentication','AllowUsers':'allow users','fi':'eff eye','lastb':'last bee','rsyslog':'are sys log','syslog':'sys log',
@@ -52,7 +53,9 @@ def say_tok(tok):
     if k in WORDS:return WORDS[k]
     if t in ('C++','C#'):return WORDS[t.lower()]
     if '/' in t:return ' slash '.join(say_tok(p) for p in t.split('/') if p)
-    if '+' in t and len(t)>1:return ' plus '.join(say_tok(p) for p in t.split('+') if p) or 'plus'
+    if '+' in t and len(t)>1:
+        r=' plus '.join(say_tok(p) for p in t.split('+') if p)
+        return (r+' plus' if t.endswith('+') else r) if r else 'plus'
     if re.fullmatch(r'[\d.]+',t):return t.replace('.',' dot ')
     if len(t)==1:return LET.get(k,t)
     m=re.fullmatch(r'([A-Za-z]+?)(\d+)',t)
@@ -151,6 +154,15 @@ async def main():
     if not os.path.exists(vf) or open(vf).read().strip()!=GEN:
         for f in os.listdir(OUT):
             if f.endswith('.mp3'):os.remove(os.path.join(OUT,f))
+    # إعادة تسجيل جمل محددة بعد إصلاح نطق (دون إعادة كل الملفات)
+    rf=os.path.join(OUT,'REDO');done=set(open(rf).read().split()) if os.path.exists(rf) else set()
+    for tag,rx in REDO:
+        if tag in done:continue
+        n=0
+        for k,t in items.items():
+            if re.search(rx,t) and os.path.exists(os.path.join(OUT,k+'.mp3')):os.remove(os.path.join(OUT,k+'.mp3'));n+=1
+        print('redo',tag,n);done.add(tag)
+    open(rf,'w').write(' '.join(sorted(done)))
     sem=asyncio.Semaphore(int(os.environ.get('TTS_PAR','8')))
     await asyncio.gather(*(one(k,t,sem) for k,t in items.items()))
     open(vf,'w').write(GEN)
