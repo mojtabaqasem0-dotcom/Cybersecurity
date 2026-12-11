@@ -1,4 +1,4 @@
-"""عينة فحص للتسجيل النهائي: جمل حقيقية من الدروس بنفس كود make_tts (حمدان 7b، المصطلحات الإنكليزية بنطق إنكليزي)."""
+"""عينة فحص للتسجيل النهائي: جمل حقيقية من الدروس بنفس كود make_tts (حمدان 7b، المصطلحات الإنكليزية بنطق إنكليزي)."""  # v2
 import asyncio,os
 import importlib.util
 spec=importlib.util.spec_from_file_location('mk',os.path.join(os.path.dirname(__file__),'make_tts.py'));mk=importlib.util.module_from_spec(spec);spec.loader.exec_module(mk)

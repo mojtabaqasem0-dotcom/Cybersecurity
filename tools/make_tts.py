@@ -1,13 +1,14 @@
 """يولّد ملف MP3 لكل جملة شرح وكل مصطلح إنكليزي في tools/tts.json.
 - الصوت الأساسي: أصوات Microsoft Edge العصبية المجانية (حزمة edge-tts):
-  العربية بصوت رجل (ar-SA-HamedNeural)، والمصطلحات الإنكليزية بصوت رجل إنكليزي (en-US-AndrewNeural).
+  صوت واحد للعربي والإنكليزي: حمدان (ar-AE-HamdanNeural)، بأسلوب 7b الذي اختاره المستخدم:
+  تسجيل جملة جملة وجزءاً جزءاً (عند الفاصلة)، بنبرة للسؤال والتحذير والتعجب، ووقفات قصيرة.
 - احتياط عند الفشل: Piper بصوتي رجل (ar_JO-kareem و en_US-ryan).
 - صوت رجل واحد فقط في كل التطبيق."""
 import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
-GEN='6'  # غيّره لإعادة توليد كل الملفات
-REDO=[('plus1',r'[A-Za-z0-9]\+(?![A-Za-z0-9])'),('comptia1',r'CompTIA|CySA')]  # (وسم، نمط): يعيد تسجيل الجمل المطابقة مرة واحدة
-AR_V='ar-SA-HamedNeural'; EN_V='en-US-AndrewNeural'; AR_RATE='+4%'; EN_RATE='+0%'
+GEN='7'  # غيّره لإعادة توليد كل الملفات
+REDO=[]  # (وسم، نمط): يعيد تسجيل الجمل المطابقة مرة واحدة
+AR_V='ar-AE-HamdanNeural'; EN_V=AR_V; AR_RATE='+0%'; EN_RATE='+0%'
 LIVELY=os.environ.get('TTS_LIVELY','1')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +17,7 @@ M=os.path.join(ROOT,'.models')
 LAT=re.compile(r'[A-Za-z][A-Za-z0-9+#./\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9+#./\-]*)*')
 LET={c:n for c,n in zip('abcdefghijklmnopqrstuvwxyz',['ay','bee','see','dee','ee','eff','jee','aych','eye','jay','kay','el','em','en','oh','pee','cue','are','ess','tee','you','vee','double you','ex','why','zee'])}
 WORDS={k.lower():v for k,v in {
- 'COOKIE':'cookie','CompTIA':'comp tia','CySA':'sigh sa','C++':'see plus plus','Cat6a':'cat six a','Cat6':'cat six','Cat5e':'cat five e','PATH':'path','MAC':'mac','AAAA':'quad ay','APIPA':'ay pippa','C#':'see sharp','USER':'user','MEM':'mem','STREAM':'stream','SOCK':'sock','OR':'or','AND':'and','NOT':'not','GET':'get','POST':'post','PUT':'put','DELETE':'delete','INET':'eye net','INET6':'eye net six','DGRAM':'dee gram',
+ 'COOKIE':'cookie','CompTIA':'comp tee eye ay','CySA':'sigh sa','C++':'see plus plus','Cat6a':'cat six a','Cat6':'cat six','Cat5e':'cat five e','PATH':'path','MAC':'mac','AAAA':'quad ay','APIPA':'ay pippa','C#':'see sharp','USER':'user','MEM':'mem','STREAM':'stream','SOCK':'sock','OR':'or','AND':'and','NOT':'not','GET':'get','POST':'post','PUT':'put','DELETE':'delete','INET':'eye net','INET6':'eye net six','DGRAM':'dee gram',
  'mkdir':'make dir','rmdir':'remove dir','whatis':'what is','uniq':'unique','systemd':'system dee','crontab':'cron tab','netstat':'net stat','updatedb':'update dee bee','iname':'eye name','mtime':'em time',
  'SIGTERM':'sig term','SIGKILL':'sig kill','SIGHUP':'sig hup','SIGINT':'sig int','SIGSTOP':'sig stop','SIGTSTP':'sig tee stop','nohup':'no hup','autoremove':'auto remove','resolv':'resolve',
  'PermitRootLogin':'permit root login','PasswordAuthentication':'password authentication','AllowUsers':'allow users','fi':'eff eye','lastb':'last bee','rsyslog':'are sys log','syslog':'sys log',
@@ -73,13 +74,16 @@ def pcm(mp3bytes):
     a=np.frombuffer(r.stdout,dtype=np.int16).astype(np.float32)
     nz=np.where(np.abs(a)>300)[0]
     return a[max(0,nz[0]-int(.02*SR)):nz[-1]+int(.06*SR)] if len(nz) else a[:0]
-def prosody(sent,idx):
-    """نبرة الجملة: السؤال أعلى، والتعجب والتنبيه أقوى، والجمل العادية تتناوب قليلاً حتى لا يبدو الكلام آلياً."""
+def feel(sent,ci,n):
+    """أسلوب 7b: نبرة لكل جزء من الجملة. النبرة لا تتجاوز +2Hz."""
+    s=sent.strip();last=ci==n-1
     if not LIVELY:return dict(rate=AR_RATE,pitch='+0Hz',volume='+0%')
-    s=sent.strip()
-    if s.endswith(('؟','?')):return dict(rate='+1%',pitch='+2Hz',volume='+6%')
-    if s.endswith('!') or re.match(r'^(انتبه|مهم|تخيّل|تخيل|انظر|لاحظ|احذر|هل|إذن|لكن|والأخطر|والأهم)',s):return dict(rate='-2%',pitch='+1Hz',volume='+10%')
-    return dict(rate=['+6%','+1%','+10%','+4%'][idx%4],pitch='+0Hz',volume=['+0%','+4%','+0%','+2%'][idx%4])
+    if ci==0 and re.match(r'^(انتبه|احذر|تحذير|مهم)',s):return dict(rate='-8%',pitch='+2Hz',volume='+15%')
+    if last and s.endswith(('؟','?')):return dict(rate='-4%',pitch='+2Hz',volume='+10%')
+    if last and s.endswith('!'):return dict(rate='-6%',pitch='+2Hz',volume='+14%')
+    if ci==0:return dict(rate='+2%',pitch='+1Hz',volume='+6%')
+    return dict(rate='+9%',pitch='+0Hz',volume='+3%')
+def prosody(sent,idx):return feel(sent,0,1)
 async def edge(text,voice,rate,pitch='+0Hz',volume='+0%'):
     for t in range(5):
         try:
@@ -104,9 +108,11 @@ def piper(lang,text):
     with wave.open(buf,'rb') as r:sr=r.getframerate();a=np.frombuffer(r.readframes(r.getnframes()),dtype=np.int16).astype(np.float32)
     return np.interp(np.linspace(0,len(a)-1,int(len(a)*SR/sr)),np.arange(len(a)),a) if len(a) else a
 def split(text):
+    """قائمة جمل؛ كل جملة قائمة أجزاء (عند الفاصلة أو بعد علامة التعجب)؛ كل جزء قائمة مقاطع (لغة، نص، نبرة)."""
     out=[]
-    for si,sent in enumerate([x for x in re.split(r'(?<=[.!؟?])\s+',text) if x.strip()]):
-        for lang,t in split1(sent):out.append((lang,t,prosody(sent,si)))
+    for sent in [x for x in re.split(r'(?<=[.!؟?])\s+',text) if x.strip()]:
+        cl=[c for c in re.split(r'(?<=[،!؛])\s*',sent) if re.search(r'\w',c)]
+        out.append([[(lang,t,feel(sent,ci,len(cl))) for lang,t in split1(c)] for ci,c in enumerate(cl)])
     return out
 AR_FIX={'كرت':'كَرْت','بيت':'بَيْت','بيتك':'بَيْتِك','بيتي':'بَيْتِي','بيتها':'بَيْتِها','بيتنا':'بَيْتِنا','بيتكم':'بَيْتِكُم','البيت':'البَيْت'}
 AR_RX=re.compile(r'(?<![\u0621-\u064A])([وبفلك]?)('+'|'.join(sorted(AR_FIX,key=len,reverse=True))+r')(?![\u0621-\u064A])')
@@ -127,24 +133,30 @@ def save(dst,chunks):
     a=np.clip(np.concatenate(chunks),-32768,32767).astype(np.int16)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(SR),'-ac','1','-i','pipe:0','-b:a','48k',dst],input=a.tobytes(),check=True)
 stats={'edge':0,'piper':0}
+PAUSE_C=np.zeros(int(.2*SR),dtype=np.float32);PAUSE_S=np.zeros(int(.35*SR),dtype=np.float32)
+async def render(sents,eng):
+    chunks=[]
+    for si,cls in enumerate(sents):
+        if si:chunks.append(PAUSE_S)
+        for ci,segs in enumerate(cls):
+            if ci:chunks.append(PAUSE_C)
+            first=True
+            for lang,t,pr in segs:
+                a=await eng(lang,t,pr)
+                if len(a):chunks+=([] if first else [GAP])+[a];first=False
+    return chunks
 async def one(k,text,sem):
     dst=os.path.join(OUT,k+'.mp3')
     if os.path.exists(dst):return
-    segs=split(text)
-    if not segs:return
+    sents=split(text)
+    if not any(any(cls) for cls in sents):return
     async with sem:
-        chunks=[]
         try:
-            for lang,t,pr in segs:
-                a=await (edge(t,EN_V,EN_RATE) if lang=='en' else edge(t,AR_V,pr['rate'],pr['pitch'],pr['volume']))
-                if len(a):chunks+=([GAP] if chunks else [])+[a]
-            stats['edge']+=1
+            chunks=await render(sents,lambda lang,t,pr:edge(t,AR_V,pr['rate'],pr['pitch'],pr['volume']));stats['edge']+=1
         except Exception as e:
-            print('fallback',k,e,flush=True);chunks=[]
-            for lang,t,pr in segs:
-                a=piper(lang,t)
-                if len(a):chunks+=([GAP] if chunks else [])+[a]
-            stats['piper']+=1
+            print('fallback',k,e,flush=True)
+            async def pip(lang,t,pr):return piper(lang,t)
+            chunks=await render(sents,pip);stats['piper']+=1
         if chunks:save(dst,chunks)
         n=stats['edge']+stats['piper']
         if n%200==0:print(n,stats,flush=True)

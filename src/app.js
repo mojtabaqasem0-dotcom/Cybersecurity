@@ -443,7 +443,7 @@ window.addEventListener('hashchange',route);
 // ----- نطق المصطلحات -----
 let lastSay={t:'',at:0};
 function say(t){const slow=lastSay.t===t&&Date.now()-lastSay.at<5000;lastSay={t,at:slow?0:Date.now()};const r=slow?.6:.95;
- try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=6';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
+ try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=7';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
  try{if(NB&&NB.speak){if(NB.canSpeak&&!NB.canSpeak()){toast('فعّل محرك تحويل النص إلى كلام (Google) في إعدادات الهاتف');return}NB.speak(t,r);return}}catch(e){}
  if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}return}
  toast(NB?'حدّث تطبيق درع من رابط التحميل لتسمع النطق':'النطق غير مدعوم في هذا المتصفح')}
