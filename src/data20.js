@@ -19,7 +19,7 @@ function tvTx(el){if(el.nodeType===3)return el.textContent;if(el.nodeType!==1)re
  if(t==='BR')return ' ';const ch=[...el.childNodes];const first=ch.findIndex(n=>n.nodeType===1||n.textContent.trim());let s='';
  ch.forEach((n,j)=>{let x=tvTx(n);if(j===first&&n.nodeType===1&&/^(B|STRONG)$/.test(n.tagName)&&!TVINL.test(t)){const rest=ch.slice(j+1).map(m=>m.textContent).join('').trim();if(rest&&!/^[:،.\-–—]/.test(rest)&&!/[:،.]\s*$/.test(x))x+=': '}s+=x});
  if(TVINL.test(t))return s;const z=s.trim();return ' '+z+(/^(LI|P|H\d|DT|DD|FIGCAPTION)$/.test(t)&&z&&!/[.!؟?:]$/.test(z)?'.':'')+' '}
-function tvSents(x){const a=tvFix(x).split(/(?<=[.!؟?])\s+/).filter(Boolean),o=[];a.forEach(s=>{if(o.length&&s.split(' ').length<3)o[o.length-1]+=' '+s;else o.push(s)});return o.length?o:[x]}
+function tvSents(x){const a=tvFix(x).split(/(?<=[.!؟?])\s+/).filter(s=>s&&/[A-Za-z0-9\u0621-\u064A]/.test(s)),o=[];a.forEach(s=>{if(o.length&&s.split(' ').length<3)o[o.length-1]+=' '+s;else o.push(s)});return o.length?o:[x]}
 // بناء تلقائي لمشاهد أي صفحة من نصها وصورها ورسومها
 function tvAuto(p){const d=document.createElement('div');d.innerHTML=p.b||'';const sc=[];let vis=null,title=p.h;
  const T=el=>tvFix(tvTx(el));
