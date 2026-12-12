@@ -30,7 +30,7 @@ ${AG.bg()}
  <rect x="256" y="60" width="28" height="28" rx="3" fill="#c9a227" class="chip"/><rect x="261" y="65" width="18" height="18" rx="2" fill="#a88518"/>
  <g class="chip"><rect x="291" y="52" width="5" height="52" rx="1.5" fill="#2f80ed"/><rect x="299" y="52" width="5" height="52" rx="1.5" fill="#2f80ed"/></g>
  <rect x="238" y="118" width="62" height="8" rx="2" fill="#e5485d"/><rect x="238" y="132" width="62" height="6" rx="2" fill="#3b4447"/>
- <circle cx="327" cy="62" r="12" fill="#121a1c" stroke="#56646a" stroke-width="1.5"/><g class="spin" style="transform-origin:327px 62px">${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72} 327 62)" d="M327 62q3 -8 9 -9q-2 6 -9 9z" fill="#8aa1a6"/>`).join('')}</g>
+ <circle cx="327" cy="62" r="12" fill="#121a1c" stroke="#56646a" stroke-width="1.5"/><g>${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72} 327 62)" d="M327 62q3 -8 9 -9q-2 6 -9 9z" fill="#8aa1a6"/>`).join('')}</g>
  <rect x="320" y="150" width="14" height="40" rx="2" fill="#2a3336"/>
  <rect x="214" y="158" width="10" height="34" rx="2" fill="#c3ccd1" stroke="#8d989d"/>
 </g>
