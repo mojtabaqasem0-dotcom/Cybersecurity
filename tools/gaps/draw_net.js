@@ -1,0 +1,13 @@
+ANIM.fx_tcp=gxSeq(['laptop','جهازك'],['server','خادم الموقع'],[[1,'SYN','هل نبدأ؟'],[-1,'SYN-ACK','نعم، وأنت جاهز؟'],[1,'ACK','جاهز، لنبدأ']]);
+ANIM.fx_dhcp=gxSeq(['laptop','جهاز جديد'],['router','خادم DHCP'],[[1,'Discover','أين خادم العناوين؟'],[-1,'Offer','خذ 192.168.1.15'],[1,'Request','أريد هذا العنوان'],[-1,'Acknowledge','تم، هو لك']]);
+ANIM.fx_dns=gxSeq(['laptop','متصفحك'],['server','خادم DNS'],[[1,'google.com?','ما عنوان هذا الاسم؟'],[-1,'142.250.x.x','هذا هو العنوان']]);
+ANIM.fx_route=gxChain([['laptop','جهازك'],['router','الراوتر'],['cloud','مزود الإنترنت'],['server','الخادم']],'كل محطة تمرر الطرد إلى التالية');
+ANIM.fx_http=gxChain([['laptop','المتصفح'],['doc','طلب HTTP'],['server','الخادم'],['db','قاعدة البيانات']],'والرد يرجع بنفس الطريق');
+ANIM.fx_cookie=gxSeq(['laptop','متصفحك'],['server','الموقع'],[[1,'Login','اسم وكلمة مرور'],[-1,'Set-Cookie','خذ هذه البطاقة'],[1,'Cookie: session','هذه بطاقتي']]);
+ANIM.fx_burp=gxChain([['laptop','المتصفح'],['eye','Burp Proxy'],['server','الموقع']],'Burp يرى كل طلب ويستطيع تعديله');
+ANIM.fx_crypt=gxChain([['doc','نص واضح'],['lock','مفتاح وخوارزمية'],['doc','نص مشفر']],'بدون المفتاح لا يُقرأ');
+ANIM.fx_siem=gxChain([['doc','السجلات'],['server','SIEM'],['alert','تنبيه'],['user','محلل يحقق']],'من آلاف السطور إلى حادثة واحدة');
+ANIM.fx_scan=gxChain([['laptop','الفاحص'],['server','المنفذ'],['shield','النتيجة']],'رد يعني مفتوح، لا رد يعني مغلق أو محمي');
+ANIM.fx_vuln=gxChain([['eye','اسم الخدمة والإصدار'],['db','بحث في CVE'],['bug','ثغرة معروفة']],'لذلك التحديث أهم دفاع');
+ANIM.fx_kill=gxChain([['bug','الدخول'],['laptop','التنفيذ'],['server','البقاء'],['router','التنقل'],['cloud','التهريب']],'كل مرحلة فرصة للمدافع ليوقفه');
+ANIM.fx_arp=gxSeq(['laptop','جهازك'],['router','كل الشبكة'],[[1,'ARP Request','من صاحب 192.168.1.15؟'],[-1,'ARP Reply','أنا، وعنواني aa:bb...']]);

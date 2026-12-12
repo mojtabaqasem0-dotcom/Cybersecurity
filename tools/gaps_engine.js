@@ -11,7 +11,7 @@ function gxCard(term,ar){const e=s=>String(s).replace(/&/g,'&amp;').replace(/\x3
 (function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const L=GAPX[k],S=SHOWS[k];if(!L||!S)return;
  L.forEach(([p,m,ar,x])=>{const c=S[p];if(!c||!c.sc)return;c._gx=c._gx||{};if(c._gx[m])return;c._gx[m]=1;
   let j=c.sc.findIndex(s=>s&&!s.gx&&String(s.x||'').includes(m));if(j<0)j=0;
-  const term=m.replace(/\s*\/\w+$/,'');c.sc.splice(j,0,{t:term+' = '+ar,v:{s:gxCard(term,ar)},x:tvEnglish(x),gx:1})})}})();
+  const term=m.replace(/\s*\/\w+$/,'');const [ar2,an]=String(ar).split('#');c.sc.splice(j,0,{t:term+' = '+ar2,v:an&&ANIM[an]?{an}:{s:gxCard(term,ar2)},x:tvEnglish(x),gx:1})})}})();
 // شرح مفصل لكل عنصر في مشاهد القوائم: بعد مشهد القائمة يأتي مشهد مستقل لكل عنصر
 function gxItem(en,ar,col){return gxCard(en,ar).replace('مصطلح جديد','بالتفصيل')}
 (function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const S=SHOWS[k];if(!S||typeof ITEMX==='undefined')return;
@@ -26,3 +26,6 @@ function gxItem(en,ar,col){return gxCard(en,ar).replace('مصطلح جديد','�
  const go=()=>{try{clean(document.body)}catch(e){}};
  try{new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(RX.test(a.nodeValue)){RX.lastIndex=0;a.nodeValue=a.nodeValue.replace(RX,'')}RX.lastIndex=0}else if(a.nodeType===1)clean(a)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
  if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
+// استبدال شرح مختصر غامض (مثل SYN→SYN-ACK→ACK) بشرح كامل ورسم متحرك
+(function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const S=SHOWS[k];if(!S||typeof REPX==='undefined'||!REPX.length)return;
+ for(const i in S){const c=S[i];if(!c||!c.sc)continue;c.sc.forEach(s=>{if(!s||s._rp||!s.x)return;const r=REPX.find(([m])=>s.x.includes(m));if(r){s._rp=1;s.x=tvEnglish(r[2]);if(r[1]&&ANIM[r[1]])s.v={an:r[1]}}})}}})();
