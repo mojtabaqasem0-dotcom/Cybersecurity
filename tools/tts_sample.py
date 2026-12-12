@@ -1,7 +1,7 @@
 """عينة الطريقة الجديدة: الجملة العربية كاملة بصوت حمدان، والمصطلحات الإنجليزية بصوت إنجليزي أصلي في مكانها. وفحص 300 جملة حقيقية لعدّ حالات التراجع."""
 import asyncio,os,json,random
 import importlib.util
-spec=importlib.util.spec_from_file_location('mk',os.path.join(os.path.dirname(__file__),'make_tts.py'));mk=importlib.util.module_from_spec(spec);spec.loader.exec_module(mk)
+spec=importlib.util.spec_from_file_location('mk',os.path.join(os.path.dirname(__file__),'make_tts_next.py'));mk=importlib.util.module_from_spec(spec);spec.loader.exec_module(mk)
 S=['وشهادة CompTIA A+ هي أول خطوة في طريقك إلى الأمن السيبراني، وبعدها Security+.',
  'هل تعرف من يفكّر داخل حاسوبك؟ إنه المعالج، واسمه CPU.',
  'لكن حتى أسرع HDD أبطأ بكثير من SSD، لأن SSD لا ينتظر دوراناً أصلاً!',
