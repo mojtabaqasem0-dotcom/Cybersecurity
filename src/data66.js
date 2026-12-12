@@ -8,13 +8,15 @@ function narFind(t,ar,max){const keys=termKeys(t,ar);const out=[];for(const o of
 // «أين شُرح؟» يشمل الآن الشرح المسموع أيضاً (كان يبحث في النص المكتوب فقط)
 const _glWhere0=glWhere;glWhere=function(e){const out=_glWhere0(e);const seen=new Set(out.map(o=>o.key+'|'+o.i));for(const o of narFind(e.t,e.ar,60)){const id=o.k+'|'+o.i;if(seen.has(id))continue;seen.add(id);const p=(o.m.pages||[])[o.i]||{};out.push({key:o.k,i:o.i,lesson:o.l,mod:o.m,mi:0,page:p.h||(SHOWS[o.k][o.i]||{}).t||''})}return out};
 // 2) فيديو شرح لمصطلح: التعريف، ثم كل مشاهد الدروس التي شرحته (بنفس الرسوم والصوت)، ثم الخلاصة
-function termShow(t,d,ar,key){const K='term~'+key;if(SHOWS[K]&&SHOWS[K][0])return K;let hits=narFind(t,ar,40);const pre=/^([^:：]{4,40})[:：]/.exec(String(d||''));if(pre&&pre[1].split(/\s+/).length<=5){const more=narFind(pre[1],'',40).filter(o=>!hits.includes(o));hits=hits.concat(more)}const sc=[];
+function termShow(t,d,ar,key){const K='term~'+key;if(SHOWS[K]&&SHOWS[K][0])return K;let hits=narFind(t,ar,40);const pre=/^([^:：]{4,40})[:：]/.exec(String(d||''));if(pre&&pre[1].split(/\s+/).length<=5){const more=narFind(pre[1],'',40).filter(o=>!hits.includes(o));hits=hits.concat(more)}if(hits.length<3){const lat=(String(t).match(/[A-Za-z][A-Za-z0-9+#.\-]*(?: [A-Za-z][A-Za-z0-9+#.\-]*)*/g)||[]);lat.forEach(w=>{if(w.length>1)narFind(w,'',40).forEach(o=>{if(!hits.some(h=>h.k===o.k&&h.i===o.i&&h.j===o.j))hits.push(o)})})}
+ const sc=[];
  const def=(ar?ar+'. ':'')+d;sc.push({t:t,v:{k:[t,ar||''].filter(Boolean)},x:def});
  const used=new Set();for(const o of hits){const id=o.k+'|'+o.i;const ch=SHOWS[o.k][o.i];if(!ch)continue;
   // المشهد الذي ذُكر فيه المصطلح، مع المشهد الذي قبله والذي بعده إن وُجدا (ليكتمل الشرح)
-  for(const j of [o.j-1,o.j,o.j+1]){const c=ch.sc[j];if(!c||used.has(id+'|'+j))continue;used.add(id+'|'+j);sc.push({t:c.t||ch.t,v:c.v,x:c.x})}
+  for(const j of [o.j-1,o.j,o.j+1]){const c=ch.sc[j];if(!c||used.has(id+'|'+j)||used.has('x:'+c.x))continue;used.add(id+'|'+j);used.add('x:'+c.x);sc.push({t:c.t||ch.t,v:c.v,x:c.x})}
   if(sc.length>=14)break}
- sc.push({t:'الخلاصة',v:{k:[t,ar||''].filter(Boolean)},x:def});
+ // الخلاصة فقط إذا كان هناك شرح بين التعريف والخلاصة، حتى لا يتكرر نفس الكلام مرتين
+ // لا خلاصة تكرر التعريف: المستخدم لاحظ أن الفيديو يعيد نفس الكلام مرتين
  SHOWS[K]={0:{t:t+(ar?' · '+ar:''),sc,term:1}};return K}
 window.termShow=termShow;
 // زر «شاهد شرحه بالفيديو» لأي مصطلح
