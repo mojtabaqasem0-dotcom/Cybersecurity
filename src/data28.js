@@ -23,7 +23,9 @@ function glOpen(o){try{const s=glLesson(o.lesson);if(typeof lessonOpen==='functi
 function glVideos(e){const out=[];const ks=glKeys(e).filter(k=>/[A-Za-z]/.test(k)&&k.length>2).map(k=>k.toLowerCase());if(!ks.length||typeof YTT==='undefined')return out;
  for(const l in YTT)for(const v in YTT[l]){const t=YTT[l][v];const T=t.toLowerCase();if(ks.some(k=>{const i=T.indexOf(k);return i>=0&&!/[a-z0-9]/.test(T[i-1]||' ')&&!/[a-z0-9]/.test(T[i+k.length]||' ')}))out.push({l,v,t})}
  return out.slice(0,8)}
-function glListen(t){if(typeof tvEnglish==='function')t=tvEnglish(t);try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){const a=new Audio('tts/'+ttsId(t)+'.mp3?g=8');a.play();return}}catch(e){}
+function glListen(t){if(typeof tvEnglish==='function')t=tvEnglish(t);try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){if(window._glA)try{window._glA.pause()}catch(e){};const a=new Audio('tts/'+ttsId(t)+'.mp3?g=8');window._glA=a;const fb=()=>glFallback(t);a.onerror=fb;const pr=a.play();if(pr&&pr.catch)pr.catch(fb);return}}catch(e){}
+ glFallback(t)}
+function glFallback(t){try{if(window.Dir3Native&&Dir3Native.speakAr){Dir3Native.speakAr(t);return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar';speechSynthesis.speak(u)}catch(e){}}
 function glCard(e){return `<a class="glc" href="#t-${e.id}"><b dir="ltr">${e.t}</b>${e.ar?`<span>${e.ar}</span>`:''}<small>${e.d}</small></a>`}
 function glossPage(q,cat){const all=glxAll(),C=glCats();cat=cat||sessionStorage.getItem('glcat')||'';q=q||'';
@@ -38,7 +40,7 @@ function glGrid(list){return list.length?list.map(glCard).join(''):'<p class="hi
 function termPage(id){const e=glFind(id);if(!e)return glossPage();const W=glWhere(e),V=glVideos(e),C=glCats()[e.cat]||[];const rel=C.filter(x=>x!==e).slice(0,40);const ri=rel.length?[...rel].sort((a,b)=>((glId(a.t+e.t).charCodeAt(0))-(glId(b.t+e.t).charCodeAt(0)))).slice(0,6):[];
  const seen=JSON.parse(localStorage.getItem('glseen')||'{}');if(!seen[e.id]){seen[e.id]=1;localStorage.setItem('glseen',JSON.stringify(seen))}
  return `<section class="band term-page"><a class="back" href="#gloss">${ti('arrowR',16)} القاموس</a>
- <div class="termhead"><span class="termico">${ti(GCAT_ICON[e.cat]||'book',30,2)}</span><div><h1 dir="ltr" class="nosay">${e.t}</h1>${e.ar?`<p class="termar">${e.ar}</p>`:''}<small class="chip">${e.cat}</small></div></div>
+ <div class="termhead"><span class="termico">${ti(GCAT_ICON[e.cat]||'book',30,2)}</span><div><h1 dir="ltr" class="nosay">${e.t}</h1>${e.ar?`<p class="termar">${e.ar}</p>`:''}<a class="chip catlink" href="#gloss" data-glgo="${e.cat}">${e.cat} · كل مصطلحاتها ${ti('arrowL',14)}</a></div></div>
  <div class="row"><button class="btn say nosay" data-say="${e.t.replace(/"/g,'&quot;')}">${ti('vol',18)} انطق المصطلح</button><button class="btn" data-gllisten="${e.id}">${ti('playf',18)} استمع للتعريف</button></div>
  ${typeof termVidBtn==='function'?termVidBtn(e.t,e.d,e.ar):''}
  <div class="termdef"><h2>ما معناه؟</h2><p>${e.d}</p></div>
@@ -55,7 +57,7 @@ function glQs(ci){const cats=Object.keys(glCats());const cat=cats[ci];const C=gl
  return out}
 function glQ(ci,i){const a=glQs(+ci);const x=a.find(o=>o.key==='G:'+ci+':'+i);return x?x.q:null}
 
-document.addEventListener('click',ev=>{const t=ev.target.closest('[data-glpg],[data-gllisten],[data-glcat]');if(!t)return;
+document.addEventListener('click',ev=>{const g=ev.target.closest('[data-glgo]');if(g){sessionStorage.setItem('glcat',g.dataset.glgo);return}const t=ev.target.closest('[data-glpg],[data-gllisten],[data-glcat]');if(!t)return;
  if(t.dataset.glpg){const [k,i]=t.dataset.glpg.split('|');const [lid,mid]=k.split('~');try{const m=(MODS[lid]||[]).find(x=>x.id===mid);if(m)tvEnsure(k,m.pages,m.t)}catch(e){}return}
  if(t.dataset.gllisten){const e=glFind(t.dataset.gllisten);if(e)glListen((e.ar?e.ar+'. ':'')+e.d);return}
  if(t.dataset.glcat!=null){sessionStorage.setItem('glcat',t.dataset.glcat);const q=(document.getElementById('gq')||{}).value||'';const a=document.getElementById('app');if(a){a.innerHTML=glossPage(q,t.dataset.glcat)}}},true);
