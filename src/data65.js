@@ -16,16 +16,17 @@ window.__bidiPlus=walk;
 // v4.1: التطبيق يعمل بدون إنترنت من الأساس: يحفظ تلقائياً كل صوت حامد والصور والخطوط في الهاتف، بلا زر
 (function(){
 const M='dir3-media',KEY='dir3_offline';
+const INAPP=(()=>{try{return !!(window.Dir3Native&&Dir3Native.mediaGen&&Dir3Native.mediaGen())}catch(e){return false}})();
 const st={done:0,total:0,running:false,ok:false};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'),{running:false})}catch(e){}
 function list(){const a=[];try{TTSSET.forEach((id,i)=>a.push(['tts/'+id+'.mp3',TTSV.substr(i*4,4)]))}catch(e){}
  try{const seen=new Set();for(const u in IMGMAP){const n=IMGMAP[u];if(!seen.has(n)){seen.add(n);a.push(['img/'+n,'1'])}}}catch(e){}
  try{FONTFILES.forEach(f=>{if(/woff2$/.test(f))a.push(['fonts/'+f,'1'])})}catch(e){}return a}
 function paint(){const el=document.getElementById('offst');if(el)el.outerHTML=offlineCard()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({done:st.done,total:st.total,ok:st.ok}))}catch(e){}paint()}
-window.offlineCard=function(){const t=st.total||list().length,d=Math.min(st.done,t),pc=t?Math.floor(d/t*100):0;
+window.offlineCard=function(){if(INAPP)return `<div class="card" id="offst"><h3>العمل بدون إنترنت (Offline)</h3><p class="lead" style="margin:0">كل الصور وكل صوت الشرح موجودة داخل التطبيق نفسه. لا تحتاج إنترنت لسماع الشرح أو رؤية الصور.</p></div>`;const t=st.total||list().length,d=Math.min(st.done,t),pc=t?Math.floor(d/t*100):0;
  const msg=st.ok&&d>=t?'كل الدروس والرسوم والصور وصوت حامد محفوظة في جهازك. التطبيق يعمل كاملاً بدون إنترنت.':(location.protocol!=='https:'&&location.protocol!=='http:'?'الدروس والرسوم تعمل بدون إنترنت. صوت حامد يُحفظ عند فتح التطبيق مع الإنترنت.':'يحفظ التطبيق تلقائياً صوت حامد والصور في جهازك ليعمل بدون إنترنت. لا تحتاج أن تضغط شيئاً.');
  return `<div class="card" id="offst"><h3>العمل بدون إنترنت (Offline)</h3><p class="lead" style="margin:0 0 8px">${msg}</p><div class="bar"><i style="width:${pc}%"></i></div><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">${d} من ${t} ملفاً محفوظاً (${pc}%)</p></div>`};
-async function run(){if(st.running||!('caches' in window)||!navigator.serviceWorker||!navigator.onLine)return;st.running=true;
+async function run(){if(INAPP)return;if(st.running||!('caches' in window)||!navigator.serviceWorker||!navigator.onLine)return;st.running=true;
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   const c=await caches.open(M);const keys=await c.keys();const have=new Map();keys.forEach(r=>{const u=new URL(r.url);have.set(u.pathname.replace(/^.*?\/((tts|img|fonts)\/)/,'$1'),u.searchParams.get('v'))});
   const L=list(),need=L.filter(([p,v])=>have.get(p)!==v);st.total=L.length;st.done=L.length-need.length;save();
@@ -46,7 +47,7 @@ addEventListener('online',()=>setTimeout(run,2000));
 if(typeof tvSpeak!=='function')return;
 let IDX=null;const hashOf=id=>{if(!IDX){IDX=new Map();try{TTSSET.forEach((x,i)=>IDX.set(x,TTSV.substr(i*4,4)))}catch(e){}}return IDX.get(id)};
 const pre=new Set();
-function prefetch(x){try{if(!x)return;const id=ttsId(x);if(!TTSHAS.has(id)||pre.has(id)||!('caches' in window))return;pre.add(id);const v=hashOf(id)||'1',p='tts/'+id+'.mp3';
+function prefetch(x){try{if(!x||(window.Dir3Native&&Dir3Native.mediaGen&&Dir3Native.mediaGen()))return;const id=ttsId(x);if(!TTSHAS.has(id)||pre.has(id)||!('caches' in window))return;pre.add(id);const v=hashOf(id)||'1',p='tts/'+id+'.mp3';
  caches.open('dir3-media').then(c=>c.match(p,{ignoreSearch:true}).then(m=>{if(m)return;return fetch(p+'?v='+v).then(r=>{if(r.ok)return c.put(p+'?v='+v,r)})})).catch(()=>{})}catch(e){}}
 function release(sp){if(sp)sp.classList.remove('wait')}
 const _speak=tvSpeak;

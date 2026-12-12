@@ -6,9 +6,9 @@
 - صوت رجل واحد فقط في كل التطبيق."""
 import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
-GEN='7'  # غيّره لإعادة توليد كل الملفات
+GEN='8'  # غيّره لإعادة توليد كل الملفات
 REDO=[]  # (وسم، نمط): يعيد تسجيل الجمل المطابقة مرة واحدة
-AR_V='ar-AE-HamdanNeural'; EN_V=AR_V; AR_RATE='+0%'; EN_RATE='+0%'
+AR_V='ar-AE-HamdanNeural'; EN_V=os.environ.get('TTS_EN','en-GB-RyanNeural'); AR_RATE='+0%'; EN_RATE='+0%'
 LIVELY=os.environ.get('TTS_LIVELY','1')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -145,18 +145,99 @@ async def render(sents,eng):
                 a=await eng(lang,t,pr)
                 if len(a):chunks+=([] if first else [GAP])+[a];first=False
     return chunks
+def pcm_raw(mp3bytes):
+    r=subprocess.run(['ffmpeg','-loglevel','error','-i','pipe:0','-f','s16le','-ac','1','-ar',str(SR),'pipe:1'],input=mp3bytes,capture_output=True,check=True)
+    return np.frombuffer(r.stdout,dtype=np.int16).astype(np.float32)
+def trim(a):
+    nz=np.where(np.abs(a)>300)[0]
+    return a[max(0,nz[0]-int(.02*SR)):nz[-1]+int(.06*SR)] if len(nz) else a[:0]
+async def edge_wb(text,voice,rate,pitch,volume):
+    """صوت الجملة كاملة مع توقيت كل كلمة (WordBoundary)."""
+    for t in range(5):
+        try:
+            b=b'';wb=[]
+            async for ch in edge_tts.Communicate(text,voice,rate=rate,pitch=pitch,volume=volume,boundary='WordBoundary').stream():
+                if ch['type']=='audio':b+=ch['data']
+                elif ch['type']=='WordBoundary':wb.append((int(ch['offset']*SR/1e7),int(ch['duration']*SR/1e7),ch['text']))
+            if b:return pcm_raw(b),wb
+        except Exception as e:err=e
+        await asyncio.sleep(1.5*(t+1))
+    raise RuntimeError('edge failed')
+def feel_s(sent,idx):
+    """نبرة الجملة كاملة (أسلوب 7b): تحذير، سؤال، تعجب؛ النبرة لا تتجاوز +2Hz."""
+    s=sent.strip()
+    if not LIVELY:return dict(rate=AR_RATE,pitch='+0Hz',volume='+0%')
+    if re.match(r'^(انتبه|احذر|تحذير|مهم)',s):return dict(rate='-5%',pitch='+2Hz',volume='+14%')
+    if s.endswith(('؟','?')):return dict(rate='-2%',pitch='+2Hz',volume='+9%')
+    if s.endswith('!'):return dict(rate='-3%',pitch='+1Hz',volume='+12%')
+    return dict(rate=['+3%','+0%','+6%','+2%'][idx%4],pitch=['+1Hz','+0Hz','+0Hz','+1Hz'][idx%4],volume=['+5%','+3%','+6%','+2%'][idx%4])
+LATW=re.compile(r'[A-Za-z]')
+def fade(a,n=int(.006*SR)):
+    a=a.copy()
+    if len(a)>2*n:a[:n]*=np.linspace(0,1,n);a[-n:]*=np.linspace(1,0,n)
+    return a
+async def sentence(sent,idx,eng_ar,eng_en):
+    """الجملة العربية تُسجَّل كاملة (فيبقى المعنى والتشكيل صحيحين)، ثم يُستبدل كل مصطلح إنجليزي بصوت إنجليزي أصلي في مكانه."""
+    pr=feel_s(sent,idx);segs=split1(sent)
+    if not segs:return None
+    ens=[t for lang,t in segs if lang=='en']
+    # مصطلحات إنجليزية متتالية بلا عربي بينها (تفصلها علامات فقط) = مجموعة واحدة
+    clus=[]
+    for i,(lang,t) in enumerate(segs):
+        if lang!='en':continue
+        if i>0 and segs[i-1][0]=='en':clus[-1].append(t)
+        else:clus.append([t])
+    if not any(lang=='ar' for lang,_ in segs):
+        parts=[await eng_en(t,pr) for t in ens];out=[]
+        for a in parts:out+=([GAP] if out else [])+[a]
+        return np.concatenate(out) if out else None
+    if not ens:return trim(await eng_ar(arfix(sent),pr))
+    raw,wb=await edge_wb(arfix(sent),AR_V,pr['rate'],pr['pitch'],pr['volume'])
+    groups=[];prev=False
+    for off,dur,w in wb:
+        lat=bool(LATW.search(w));cont=prev and re.fullmatch(r'[\d.+#/\-]+',w) is not None
+        if lat or cont:
+            if prev:groups[-1][1]=off+dur
+            else:groups.append([off,off+dur])
+            prev=True
+        else:prev=False
+    if len(groups)!=len(clus):
+        print('splice-fallback',len(groups),len(clus),sent[:50],flush=True)
+        out=[]
+        for lang,t in segs:
+            a=await (eng_en(t,pr) if lang=='en' else eng_ar(t,pr))
+            if len(a):out+=([GAP] if out else [])+[a]
+        return np.concatenate(out) if out else None
+    out=[];pos=0;sil=np.zeros(int(.05*SR),dtype=np.float32)
+    for (st,en),cl in zip(groups,clus):
+        ea=[]
+        for t in cl:ea+=([GAP] if ea else [])+[await eng_en(t,pr)]
+        out+=[fade(raw[pos:st]),sil,np.concatenate(ea),sil];pos=min(len(raw),en)
+    out.append(fade(raw[pos:]))
+    return trim(np.concatenate(out))
+async def render_item(text,eng_ar,eng_en):
+    chunks=[]
+    for si,sent in enumerate([x for x in re.split(r'(?<=[.!؟?])\s+',text) if x.strip()]):
+        a=await sentence(sent,si,eng_ar,eng_en)
+        if a is not None and len(a):chunks+=([PAUSE_S] if chunks else [])+[a]
+    return chunks
 async def one(k,text,sem):
     dst=os.path.join(OUT,k+'.mp3')
     if os.path.exists(dst):return
-    sents=split(text)
-    if not any(any(cls) for cls in sents):return
+    if not split1(text):return
     async with sem:
         try:
-            chunks=await render(sents,lambda lang,t,pr:edge(t,AR_V,pr['rate'],pr['pitch'],pr['volume']));stats['edge']+=1
+            chunks=await render_item(text,lambda t,pr:edge(t,AR_V,pr['rate'],pr['pitch'],pr['volume']),lambda t,pr:edge(t,EN_V,EN_RATE,'+0Hz',pr['volume']));stats['edge']+=1
         except Exception as e:
             print('fallback',k,e,flush=True)
-            async def pip(lang,t,pr):return piper(lang,t)
-            chunks=await render(sents,pip);stats['piper']+=1
+            async def pa(t,pr):return piper('ar',t)
+            async def pe(t,pr):return piper('en',t)
+            async def par(t,pr):return piper('ar',t)
+            chunks=[]
+            for lang,t in split1(text):
+                a=piper(lang,t)
+                if len(a):chunks+=([GAP] if chunks else [])+[a]
+            stats['piper']+=1
         if chunks:save(dst,chunks)
         n=stats['edge']+stats['piper']
         if n%200==0:print(n,stats,flush=True)

@@ -238,8 +238,9 @@ function review(){if(!fc.deck.length)buildDeck();const c=fc.deck[fc.i];const wn=
  <h2 class="subh">بطاقات المصطلحات</h2><p class="lead">اقرأ المصطلح، حاول أن تشرحه بصوتك، ثم اقلب البطاقة.</p>
  <div class="seg scroll"><button data-lv="all" class="${fc.lv==='all'?'on':''}">الكل</button>${LEVELS.filter(l=>l.lessons.some(s=>s.concepts)).map(l=>`<button data-lv="${l.id}" class="${fc.lv===l.id?'on':''}">${l.title}</button>`).join('')}<button data-lv="gl" class="${fc.lv==='gl'?'on':''}">القاموس الشامل</button></div>
  <div class="flash ${fc.flip?'flip':''}" data-flip tabindex="0" role="button" aria-label="اقلب البطاقة"><small>${c.s} · ${fc.i+1}/${fc.deck.length}</small>${fc.flip?`<h2>${c.t}</h2><p>${c.d}</p>`:`<h2 class="big">${c.t}</h2><p class="hint">اضغط لرؤية الشرح</p>`}</div>
+ ${typeof termVidBtn==='function'?`<div class="row center">${termVidBtn(c.t,c.d,'')}</div>`:''}
  <div class="row center fcnav"><button class="btn" data-fc="-1">${ti('arrowR',18)} السابقة</button><button class="btn" data-shuf>خلط</button><button class="btn pri" data-fc="1">التالية ${ti('arrowL',18)}</button></div>
- <div class="examcard">${ICON.heart}<div><h2>أسئلة أخطأت فيها</h2><p>${wn?`${wn} سؤالاً محفوظاً. أجب عليها صح لتُحذف.`:'لا توجد أخطاء محفوظة حالياً.'}</p></div>${wn?'<a class="btn pri" href="#wrong">تدرّب</a>':''}</div></section>`}
+ <div class="examcard">${ICON.heart}<div><h2>أسئلة أخطأت فيها</h2><p>${wn?`${wn} سؤالاً محفوظاً. أجب عليها صح لتُحذف.`:'لا توجد أخطاء محفوظة حالياً.'}</p></div>${wn?'<a class="btn pri" href="#wrong">تدرّب</a>':''}</div>${typeof reviewCurriculum==='function'?reviewCurriculum(k=>{const m=MODMAP[k];return !!(m&&modOpen(m))}):''}</section>`}
 
 // ================= الإنجازات والملف =================
 function profile(){const r=rank(P.xp);const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return [d.toLocaleDateString('ar',{weekday:'short'}),P.days[dkey(d)]||0]});const mx=Math.max(P.goal,...days.map(d=>d[1]));
@@ -443,7 +444,7 @@ window.addEventListener('hashchange',route);
 // ----- نطق المصطلحات -----
 let lastSay={t:'',at:0};
 function say(t){const slow=lastSay.t===t&&Date.now()-lastSay.at<5000;lastSay={t,at:slow?0:Date.now()};const r=slow?.6:.95;
- try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=7';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
+ try{const id=ttsId(t.trim());if(typeof TTSHAS!=='undefined'&&TTSHAS.has(id)){const a=window.__sayAu=window.__sayAu||new Audio();a.pause();a.src='tts/'+id+'.mp3?g=8';a.playbackRate=slow?.7:1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}}catch(e){}
  try{if(NB&&NB.speak){if(NB.canSpeak&&!NB.canSpeak()){toast('فعّل محرك تحويل النص إلى كلام (Google) في إعدادات الهاتف');return}NB.speak(t,r);return}}catch(e){}
  if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}return}
  toast(NB?'حدّث تطبيق درع من رابط التحميل لتسمع النطق':'النطق غير مدعوم في هذا المتصفح')}
@@ -506,7 +507,10 @@ document.addEventListener('cpchange',()=>{if(RD&&/^#(mr|read)-/.test(location.ha
 document.addEventListener('tvclosed',()=>{if(RD&&/^#(mr|read)-/.test(location.hash)){const y=scrollY;app.innerHTML=readView();scrollTo(0,y)}});
 const MIG=location.hash==='#migrate'&&NB;if(MIG){save();NB.goLive()}
 if(P.ver&&P.ver!==APPVER)setTimeout(()=>toast('تم تحديث التطبيق إلى الإصدار '+APPVER),600);if(P.ver!==APPVER){P.ver=APPVER;save()}
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// داخل تطبيق الأندرويد الذي يضم الصور والصوت: لا حاجة لعامل الخدمة، فكل الوسائط تُقرأ من داخل التطبيق
+const APKMEDIA=(()=>{try{return !!(window.Dir3Native&&Dir3Native.mediaGen&&Dir3Native.mediaGen())}catch(e){return false}})();
+if(APKMEDIA){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));caches&&caches.delete('dir3-media')}catch(e){}}
+else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!MIG)route();
 // تجهيز أسئلة الحلقات المفتوحة في وقت الفراغ حتى يفتح زر «ابدأ» فوراً
 {const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),200));const todo=[];LEVELS.forEach(l=>l.lessons.forEach(s=>{if(lessonOpen(s)&&!lessonDone(s))todo.push(s)}));LEVELS.forEach(l=>l.lessons.forEach(s=>{if(!todo.includes(s))todo.push(s)}));

@@ -23,7 +23,7 @@ function glOpen(o){try{const s=glLesson(o.lesson);if(typeof lessonOpen==='functi
 function glVideos(e){const out=[];const ks=glKeys(e).filter(k=>/[A-Za-z]/.test(k)&&k.length>2).map(k=>k.toLowerCase());if(!ks.length||typeof YTT==='undefined')return out;
  for(const l in YTT)for(const v in YTT[l]){const t=YTT[l][v];const T=t.toLowerCase();if(ks.some(k=>{const i=T.indexOf(k);return i>=0&&!/[a-z0-9]/.test(T[i-1]||' ')&&!/[a-z0-9]/.test(T[i+k.length]||' ')}))out.push({l,v,t})}
  return out.slice(0,8)}
-function glListen(t){try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){const a=new Audio('tts/'+ttsId(t)+'.mp3?g=7');a.play();return}}catch(e){}
+function glListen(t){try{if(typeof TTSHAS!=='undefined'&&TTSHAS.has(ttsId(t))){const a=new Audio('tts/'+ttsId(t)+'.mp3?g=8');a.play();return}}catch(e){}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar';speechSynthesis.speak(u)}catch(e){}}
 function glCard(e){return `<a class="glc" href="#t-${e.id}"><b dir="ltr">${e.t}</b>${e.ar?`<span>${e.ar}</span>`:''}<small>${e.d}</small></a>`}
 function glossPage(q,cat){const all=glxAll(),C=glCats();cat=cat||sessionStorage.getItem('glcat')||'';q=q||'';
@@ -40,6 +40,7 @@ function termPage(id){const e=glFind(id);if(!e)return glossPage();const W=glWher
  return `<section class="band term-page"><a class="back" href="#gloss">${ti('arrowR',16)} القاموس</a>
  <div class="termhead"><span class="termico">${ti(GCAT_ICON[e.cat]||'book',30,2)}</span><div><h1 dir="ltr" class="nosay">${e.t}</h1>${e.ar?`<p class="termar">${e.ar}</p>`:''}<small class="chip">${e.cat}</small></div></div>
  <div class="row"><button class="btn say nosay" data-say="${e.t.replace(/"/g,'&quot;')}">${ti('vol',18)} انطق المصطلح</button><button class="btn" data-gllisten="${e.id}">${ti('playf',18)} استمع للتعريف</button></div>
+ ${typeof termVidBtn==='function'?termVidBtn(e.t,e.d,e.ar):''}
  <div class="termdef"><h2>ما معناه؟</h2><p>${e.d}</p></div>
  <h2 class="subh">أين شُرح في الدروس؟</h2>${W.length?`<div class="termwhere">${W.slice(0,12).map(o=>{const ok=glOpen(o);const L=glLesson(o.lesson);return `<div class="tw ${ok?'':'lock'}"><div><b>${o.page}</b><small>${L?L.title+' · ':''}${o.mod.t}</small></div>${ok?`<button class="btn sm pri" data-tv="${o.key}|${o.i}" data-glpg="${o.key}|${o.i}">${ti('playf',16)} شاهد الشرح</button><a class="btn sm" href="#mr-${o.key}">${ti('book',16)} اقرأ</a>`:`<span class="hint">${ti('lock',16)} يُفتح عندما تصل إلى هذه الوحدة</span>`}</div>`}).join('')}</div>`:`<p class="hint">هذا المصطلح لم يُشرح بعد في وحدة من الوحدات. تعريفه أعلاه، وستجده عند الوصول إلى المستويات المتقدمة.</p>`}
  ${V.length?`<h2 class="subh">حلقات فيديو تذكره</h2><div class="termwhere">${V.map(v=>`<div class="tw"><div><b dir="ltr">${v.t}</b></div><a class="btn sm" href="https://www.youtube.com/watch?v=${v.v}&list=${v.l}" target="_blank" rel="noopener">${ti('film',16)} شاهد</a></div>`).join('')}</div>`:''}

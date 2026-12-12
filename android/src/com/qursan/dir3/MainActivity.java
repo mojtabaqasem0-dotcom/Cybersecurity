@@ -14,6 +14,8 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebResourceResponse;
+import java.io.InputStream;
 
 /**
  * Loads the live site so lesson and app updates reach users without a new APK.
@@ -29,6 +31,28 @@ public class MainActivity extends Activity {
     private boolean fellBack = false;
     private TextToSpeech tts;
     private boolean ttsOk = false;
+    private String mediaGen = "";
+
+    /** الصور والصوت والخطوط تُقرأ من داخل التطبيق دائماً، فلا تحتاج إنترنت. */
+    private WebResourceResponse fromAssets(String url) {
+        if (!url.startsWith(LIVE)) return null;
+        String rest = url.substring(LIVE.length());
+        int q = rest.indexOf('?');
+        String path = q >= 0 ? rest.substring(0, q) : rest;
+        String query = q >= 0 ? rest.substring(q + 1) : "";
+        String mime;
+        if (path.startsWith("tts/") && path.endsWith(".mp3")) {
+            // صوت أُعيد تسجيله بعد هذا الإصدار من التطبيق: يُؤخذ من الموقع
+            if (query.contains("g=") && !query.contains("g=" + mediaGen)) return null;
+            mime = "audio/mpeg";
+        } else if (path.startsWith("img/")) mime = path.endsWith(".png") ? "image/png" : path.endsWith(".jpg") ? "image/jpeg" : "image/webp";
+        else if (path.startsWith("fonts/")) mime = path.endsWith(".css") ? "text/css" : "font/woff2";
+        else return null;
+        try {
+            InputStream in = getAssets().open(path);
+            return new WebResourceResponse(mime, null, in);
+        } catch (Exception e) { return null; }
+    }
 
     public class Bridge {
         @JavascriptInterface public String get() { return prefs.getString("progress", ""); }
@@ -53,7 +77,9 @@ public class MainActivity extends Activity {
             m.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, id == null ? "x" : id);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, m);
         }
-        @JavascriptInterface public String appVersion() { return "2.5"; }
+        @JavascriptInterface public String appVersion() { return "4.4"; }
+        /** رقم جيل الصوت المضمّن داخل التطبيق ("" إن لم يوجد). الصفحة تعرف به أن الصور والصوت لا تحتاج إنترنت. */
+        @JavascriptInterface public String mediaGen() { return mediaGen; }
         @JavascriptInterface public void stopSpeak() { if (tts != null) tts.stop(); }
         @JavascriptInterface public void goLive() {
             prefs.edit().putBoolean("migrated", true).apply();
@@ -88,6 +114,11 @@ public class MainActivity extends Activity {
                 }
             }
         });
+        try {
+            InputStream g = getAssets().open("tts/GEN");
+            byte[] b = new byte[16]; int n = g.read(b); g.close();
+            if (n > 0) mediaGen = new String(b, 0, n, "UTF-8").trim();
+        } catch (Exception e) { mediaGen = ""; }
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0xee, 0xf5, 0xf3));
         WebSettings s = web.getSettings();
@@ -104,6 +135,11 @@ public class MainActivity extends Activity {
                 if (ours(url)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
                 return true;
+            }
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, String url) {
+                WebResourceResponse r = fromAssets(url);
+                return r != null ? r : super.shouldInterceptRequest(v, url);
             }
             @Override
             public void onReceivedError(WebView v, int code, String desc, String failingUrl) {
