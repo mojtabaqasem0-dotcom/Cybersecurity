@@ -1,0 +1,14 @@
+function gxCard(term,ar){const e=s=>String(s).replace(/&/g,'&amp;').replace(/\x3c/g,'&lt;');const fs=term.length>16?26:term.length>10?32:40;
+ return `<svg viewBox="0 0 360 240" class="ansvg">${AN_DEF}${AG.bg()}
+ <g transform="translate(180 34)"><rect x="-52" y="-14" width="104" height="28" rx="14" fill="#ffd166"/><text x="0" y="5" text-anchor="middle" style="fill:#3a2a00;font-size:13px;font-weight:800">مصطلح جديد</text></g>
+ <rect x="36" y="62" width="288" height="128" rx="16" fill="#123f3b" stroke="#17b890" stroke-width="2" filter="url(#anSh)"/>
+ <rect x="36" y="62" width="288" height="8" rx="4" fill="#17b890"/>
+ <text x="180" y="${118+fs/4}" text-anchor="middle" direction="ltr" style="fill:#fff;font-size:${fs}px;font-weight:800">${e(term)}</text>
+ <line x1="110" y1="140" x2="250" y2="140" stroke="#2c6e66" stroke-width="2"/>
+ <text x="180" y="170" text-anchor="middle" style="fill:#9ff0d8;font-size:${ar.length>24?14:ar.length>16?17:20}px;font-weight:700">${e(ar)}</text>
+ <g transform="translate(64 214)" opacity=".8"><rect x="-14" y="-10" width="28" height="20" rx="3" fill="none" stroke="#9ff0d8" stroke-width="2"/><path d="M0 -10v20" stroke="#9ff0d8" stroke-width="2"/></g>
+ <text x="190" y="219" text-anchor="middle" style="fill:#cfe;font-size:12px">نفهمه أولاً ثم نكمل</text></svg>`}
+(function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const L=GAPX[k],S=SHOWS[k];if(!L||!S)return;
+ L.forEach(([p,m,ar,x])=>{const c=S[p];if(!c||!c.sc)return;c._gx=c._gx||{};if(c._gx[m])return;c._gx[m]=1;
+  let j=c.sc.findIndex(s=>s&&!s.gx&&String(s.x||'').includes(m));if(j<0)j=0;
+  const term=m.replace(/\s*\/\w+$/,'');c.sc.splice(j,0,{t:term+' = '+ar,v:{s:gxCard(term,ar)},x,gx:1})})}})();
