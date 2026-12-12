@@ -11,4 +11,12 @@ function gxCard(term,ar){const e=s=>String(s).replace(/&/g,'&amp;').replace(/\x3
 (function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const L=GAPX[k],S=SHOWS[k];if(!L||!S)return;
  L.forEach(([p,m,ar,x])=>{const c=S[p];if(!c||!c.sc)return;c._gx=c._gx||{};if(c._gx[m])return;c._gx[m]=1;
   let j=c.sc.findIndex(s=>s&&!s.gx&&String(s.x||'').includes(m));if(j<0)j=0;
-  const term=m.replace(/\s*\/\w+$/,'');c.sc.splice(j,0,{t:term+' = '+ar,v:{s:gxCard(term,ar)},x,gx:1})})}})();
+  const term=m.replace(/\s*\/\w+$/,'');c.sc.splice(j,0,{t:term+' = '+ar,v:{s:gxCard(term,ar)},x:tvEnglish(x),gx:1})})}})();
+// شرح مفصل لكل عنصر في مشاهد القوائم: بعد مشهد القائمة يأتي مشهد مستقل لكل عنصر
+function gxItem(en,ar,col){return gxCard(en,ar).replace('مصطلح جديد','بالتفصيل')}
+(function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const S=SHOWS[k];if(!S||typeof ITEMX==='undefined')return;
+ for(const i in S){const c=S[i];if(!c||!c.sc||c._ix)continue;c._ix=1;
+  for(let j=c.sc.length-1;j>=0;j--){const s=c.sc[j],an=s&&s.v&&s.v.an;const L=an&&ITEMX[an];if(!L||s.ix)continue;
+   const add=L.map(([n,en,ar,x])=>({t:en+' = '+ar,v:ANIM[an+'_'+n]?{an:an+'_'+n}:{s:gxItem(en,ar)},x:tvEnglish(x),ix:1}));c.sc.splice(j+1,0,...add)}}}})();
+// آخر خطوة: كل مشهد (حتى المضاف لاحقاً في ملفات التعميق) يمر على تحويل المصطلحات إلى الإنكليزية مرة واحدة
+(function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const S=SHOWS[k];if(!S)return;for(const i in S){const c=S[i];if(c&&c.sc)c.sc.forEach(s=>{if(s&&s.x&&!s._en2){s._en2=1;s.x=tvEnglish(s.x)}})}}})();

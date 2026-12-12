@@ -10,7 +10,7 @@ const _glWhere0=glWhere;glWhere=function(e){const out=_glWhere0(e);const seen=ne
 // 2) فيديو شرح لمصطلح: التعريف، ثم كل مشاهد الدروس التي شرحته (بنفس الرسوم والصوت)، ثم الخلاصة
 function termShow(t,d,ar,key){const K='term~'+key;if(SHOWS[K]&&SHOWS[K][0])return K;let hits=narFind(t,ar,40);const pre=/^([^:：]{4,40})[:：]/.exec(String(d||''));if(pre&&pre[1].split(/\s+/).length<=5){const more=narFind(pre[1],'',40).filter(o=>!hits.includes(o));hits=hits.concat(more)}if(hits.length<3){const lat=(String(t).match(/[A-Za-z][A-Za-z0-9+#.\-]*(?: [A-Za-z][A-Za-z0-9+#.\-]*)*/g)||[]);lat.forEach(w=>{if(w.length>1)narFind(w,'',40).forEach(o=>{if(!hits.some(h=>h.k===o.k&&h.i===o.i&&h.j===o.j))hits.push(o)})})}
  const sc=[];
- const def=(ar?ar+'. ':'')+d;sc.push({t:t,v:{k:[t,ar||''].filter(Boolean)},x:def});
+ const def=tvEnglish((ar?ar+'. ':'')+d);sc.push({t:t,v:{k:[t,ar||''].filter(Boolean)},x:def});
  const used=new Set();for(const o of hits){const id=o.k+'|'+o.i;const ch=SHOWS[o.k][o.i];if(!ch)continue;
   // المشهد الذي ذُكر فيه المصطلح، مع المشهد الذي قبله والذي بعده إن وُجدا (ليكتمل الشرح)
   for(const j of [o.j-1,o.j,o.j+1]){const c=ch.sc[j];if(!c||used.has(id+'|'+j)||used.has('x:'+c.x))continue;used.add(id+'|'+j);used.add('x:'+c.x);sc.push({t:c.t||ch.t,v:c.v,x:c.x})}
