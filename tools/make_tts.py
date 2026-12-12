@@ -45,6 +45,8 @@ WORDS={k.lower():v for k,v in {
  'Raspberry':'raspberry','Pi':'pie','Tux':'tux','Esc':'escape','Ctrl':'control','sV':'ess vee','sC':'ess see','p-':'pee dash','rf':'are eff',
  'tulpn':'tee you el pee en','aux':'ay you ex','hostname':'host name','sshd_config':'ess ess aych dee config','authorized':'authorized','reqeusts':'reck users',
 }.items()}
+# اختصارات تُلفظ ككلمة لا كحروف (المستخدم: PIN تُقال «بِن» لا P-I-N)
+WORDS.update({k.lower():v for k,v in {'PIN':'pin','SIM':'sim','LAN':'lan','WAN':'wan','VLAN':'vee lan','WLAN':'double-u lan','CAPTCHA':'captcha','SCADA':'scada','NIST':'nist','OWASP':'oh wasp','GUI':'gooey','JSON':'jay son','ASCII':'askee','MITRE':'miter','ISO':'eye so','CORS':'cors','CSRF':'sea surf','WAF':'waff','NAC':'nack','PAM':'pam','SAML':'sam el','IMAP':'eye map','POP3':'pop three','TOTP':'tee oh tee pee','HOTP':'aitch oh tee pee','DoS':'doss','DDoS':'dee doss','SOAR':'soar','SAST':'sast','DAST':'dast','ARP':'arp','ROM':'rom','SOC':'sock','NOC':'knock','CISO':'see so','CERT':'cert','OAuth':'oh auth','SQL':'sequel','NoSQL':'no sequel','MySQL':'my sequel','YAML':'yamel','RAM':'ram','NAT':'nat','RAID':'raid','SIEM':'seem','BIOS':'bye oss','WEP':'wep','WPA':'double-u pee ay','ATM':'ay tee em','SPAM':'spam','LOLBAS':'lol bass','LOLBins':'lol bins','GPO':'gee pee oh','SMB':'ess em bee','SAM':'sam','LSASS':'el sass','NTLM':'en tee el em','DACL':'dackle','MAC':'mack','ACL':'ay see el','IAM':'eye ay em','DMZ':'dee em zed','UEFI':'you ee eff eye','NVMe':'en vee em ee','ECC':'ee see see','TPM':'tee pee em','UAC':'you ay see','DLL':'dee el el','EXE':'ee ex ee','ISP':'eye ess pee','URL':'you are el','HTML':'aitch tee em el','PHP':'pee aitch pee','API':'ay pee eye','CVE':'see vee ee','CVSS':'see vee ess ess','PII':'pee eye eye','PCI':'pee see eye','KPI':'kay pee eye'}.items()})
 def letters(t):return ' '.join(LET.get(ch.lower(),ch) for ch in t if ch.isalnum())
 def say_tok(tok):
     t=tok.strip('.,:;!?()"\'')
@@ -259,6 +261,9 @@ async def main():
     sem=asyncio.Semaphore(int(os.environ.get('TTS_PAR','8')))
     await asyncio.gather(*(one(k,t,sem) for k,t in items.items()))
     open(vf,'w').write(GEN)
-    keep=set(items);[os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] not in keep]
+    # نُبقي تسجيلات النسخة السابقة دورة واحدة، حتى لا تفقد صفحة قديمة مخزنة صوتها فتلجأ لصوت الهاتف
+    pf=os.path.join(OUT,'PREV.json');prev=set(json.load(open(pf))) if os.path.exists(pf) else set()
+    keep=set(items)|prev;[os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.endswith('.mp3') and f[:-4] not in keep]
+    json.dump(sorted(items),open(pf,'w'))
     print('done',stats,'total',len([f for f in os.listdir(OUT) if f.endswith('.mp3')]))
 if __name__=="__main__":asyncio.run(main())
