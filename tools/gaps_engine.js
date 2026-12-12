@@ -20,3 +20,9 @@ function gxItem(en,ar,col){return gxCard(en,ar).replace('مصطلح جديد','�
    const add=L.map(([n,en,ar,x])=>({t:en+' = '+ar,v:ANIM[an+'_'+n]?{an:an+'_'+n}:{s:gxItem(en,ar)},x:tvEnglish(x),ix:1}));c.sc.splice(j+1,0,...add)}}}})();
 // آخر خطوة: كل مشهد (حتى المضاف لاحقاً في ملفات التعميق) يمر على تحويل المصطلحات إلى الإنكليزية مرة واحدة
 (function(){const _te=tvEnsure;tvEnsure=function(k,pages,title){_te(k,pages,title);const S=SHOWS[k];if(!S)return;for(const i in S){const c=S[i];if(c&&c.sc)c.sc.forEach(s=>{if(s&&s.x&&!s._en2){s._en2=1;s.x=tvEnglish(s.x)}})}}})();
+// لا رموز تعبيرية في أي نص ظاهر (طلب المستخدم): تُحذف من كل نص يظهر في التطبيق
+(function(){const RX=typeof EMORX!=='undefined'?EMORX:/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
+ const clean=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue;if(v&&RX.test(v)){RX.lastIndex=0;n.nodeValue=v.replace(RX,'').replace(/^\s+(?=\S)/,'')}RX.lastIndex=0}};
+ const go=()=>{try{clean(document.body)}catch(e){}};
+ try{new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(RX.test(a.nodeValue)){RX.lastIndex=0;a.nodeValue=a.nodeValue.replace(RX,'')}RX.lastIndex=0}else if(a.nodeType===1)clean(a)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();

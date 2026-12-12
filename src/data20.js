@@ -6,11 +6,16 @@ const tvNat=()=>window.Dir3Native;
 const TVT={};
 function tvHas(k,i){return !!(SHOWS[k]&&SHOWS[k][i])}
 // تنظيف النص: مسافة بين العربي واللاتيني، وحذف المسافات الزائدة
-function tvFix(t){return (t||'').replace(/🔊/g,'').replace(/\s*المصدر: ويكيميديا كومنز\.?/g,'').replace(/ /g,' ').replace(/([؀-ۿ])([A-Za-z0-9])/g,'$1 $2').replace(/([A-Za-z0-9)])([؀-ۿ])/g,'$1 $2').replace(/\s+([.،:؛!؟,])/g,'$1').replace(/([.،:؛!؟])(?=[^\s.،:؛!؟)\d])/g,'$1 ').replace(/\s+/g,' ').trim()}
+const EMORX=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu;
+function tvFix(t){return (t||'').replace(EMORX,'').replace(/\s*المصدر: ويكيميديا كومنز\.?/g,'').replace(/ /g,' ').replace(/([؀-ۿ])([A-Za-z0-9])/g,'$1 $2').replace(/([A-Za-z0-9)])([؀-ۿ])/g,'$1 $2').replace(/\s+([.،:؛!؟,])/g,'$1').replace(/([.،:؛!؟])(?=[^\s.،:؛!؟)\d])/g,'$1 ').replace(/\s+/g,' ').trim()}
 // استخراج نص عنصر بدون التصاق الكلمات: الجداول تُقرأ «العمود الأول: الباقي»، والعناصر الكتلية تُفصل بمسافة
 const TVINL=/^(B|STRONG|EM|I|SPAN|A|CODE|SMALL|KBD|SUB|SUP|MARK|ABBR|U|S|Q)$/;
 function tvTx(el){if(el.nodeType===3)return el.textContent;if(el.nodeType!==1)return '';const t=el.tagName.toUpperCase();if(/^(SCRIPT|STYLE|BUTTON|SVG)$/.test(t))return '';
- if(t==='TABLE')return ' '+[...el.rows].map(r=>{const c=[...r.cells].map(x=>tvFix(tvTx(x))).filter(Boolean);return c.length>1?c[0]+': '+c.slice(1).join('، '):(c[0]||'')}).filter(Boolean).map(x=>/[.!؟?]$/.test(x)?x:x+'.').join(' ')+' ';
+ if(t==='TABLE'){const R=[...el.rows].map(r=>[...r.cells].map(x=>tvFix(tvTx(x)).replace(/[.]+$/,'')));const H=R[0]||[];const hasH=el.rows[0]&&[...el.rows[0].cells].some(x=>x.tagName==='TH')&&H.length>2;
+  // جدول مقارنة: نذكر اسم كل عمود مع قيمته، مثل: السرعة: في TCP أبطأ، بينما في UDP أسرع
+  if(hasH&&!H.slice(1).filter(Boolean).every(c=>/[A-Za-z]/.test(c))){const out=[];R.slice(1).forEach(c=>{if(!c[0])return;const parts=c.slice(1).map((v,i)=>v?(H[i+1]?H[i+1]+': '+v:v):'').filter(Boolean);out.push(c[0]+'. '+parts.join('. ')+'.')});return ' '+out.join(' ')+' '}
+  if(hasH){const cols=H.slice(1).filter(Boolean);const out=['نقارن بين '+(cols.length>2?cols.slice(0,-1).join('، ')+' و '+cols[cols.length-1]:cols.join(' و '))+'.'];R.slice(1).forEach(c=>{if(!c[0])return;const parts=c.slice(1).map((v,i)=>v&&H[i+1]?'في '+H[i+1]+' '+v:'').filter(Boolean);if(parts.length)out.push(c[0]+': '+(parts.length===2?parts[0]+'، بينما '+parts[1]:parts.join('، و'))+'.')});return ' '+out.join(' ')+' '}
+  return ' '+R.map(c=>{c=c.filter(Boolean);return c.length>1?c[0]+': '+c.slice(1).join('، '):(c[0]||'')}).filter(Boolean).map(x=>/[.!؟?]$/.test(x)?x:x+'.').join(' ')+' '}
  if(t==='BR')return ' ';const ch=[...el.childNodes];const first=ch.findIndex(n=>n.nodeType===1||n.textContent.trim());let s='';
  ch.forEach((n,j)=>{let x=tvTx(n);if(j===first&&n.nodeType===1&&/^(B|STRONG)$/.test(n.tagName)&&!TVINL.test(t)){const rest=ch.slice(j+1).map(m=>m.textContent).join('').trim();if(rest&&!/^[:،.\-–—]/.test(rest)&&!/[:،.]\s*$/.test(x))x+=': '}s+=x});
  if(TVINL.test(t))return s;const z=s.trim();return ' '+z+(/^(LI|P|H\d|DT|DD|FIGCAPTION)$/.test(t)&&z&&!/[.!؟?:]$/.test(z)?'.':'')+' '}
