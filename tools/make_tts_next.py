@@ -8,7 +8,7 @@ import json, os, re, subprocess, asyncio, io, wave
 import numpy as np
 GEN='8'  # غيّره لإعادة توليد كل الملفات
 REDO=[]  # (وسم، نمط): يعيد تسجيل الجمل المطابقة مرة واحدة
-AR_V='ar-AE-HamdanNeural'; EN_V=os.environ.get('TTS_EN','en-US-AndrewNeural'); AR_RATE='+0%'; EN_RATE='+0%'
+AR_V='ar-AE-HamdanNeural'; EN_V=os.environ.get('TTS_EN','en-GB-RyanNeural'); AR_RATE='+0%'; EN_RATE='+0%'
 LIVELY=os.environ.get('TTS_LIVELY','1')=='1'  # تنويع النبرة جملةً جملة
 SR=24000
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -181,6 +181,12 @@ async def sentence(sent,idx,eng_ar,eng_en):
     pr=feel_s(sent,idx);segs=split1(sent)
     if not segs:return None
     ens=[t for lang,t in segs if lang=='en']
+    # مصطلحات إنجليزية متتالية بلا عربي بينها (تفصلها علامات فقط) = مجموعة واحدة
+    clus=[]
+    for i,(lang,t) in enumerate(segs):
+        if lang!='en':continue
+        if i>0 and segs[i-1][0]=='en':clus[-1].append(t)
+        else:clus.append([t])
     if not any(lang=='ar' for lang,_ in segs):
         parts=[await eng_en(t,pr) for t in ens];out=[]
         for a in parts:out+=([GAP] if out else [])+[a]
@@ -195,16 +201,18 @@ async def sentence(sent,idx,eng_ar,eng_en):
             else:groups.append([off,off+dur])
             prev=True
         else:prev=False
-    if len(groups)!=len(ens):
-        print('splice-fallback',len(groups),len(ens),sent[:50],flush=True)
+    if len(groups)!=len(clus):
+        print('splice-fallback',len(groups),len(clus),sent[:50],flush=True)
         out=[]
         for lang,t in segs:
             a=await (eng_en(t,pr) if lang=='en' else eng_ar(t,pr))
             if len(a):out+=([GAP] if out else [])+[a]
         return np.concatenate(out) if out else None
     out=[];pos=0;sil=np.zeros(int(.05*SR),dtype=np.float32)
-    for (st,en),t in zip(groups,ens):
-        out+=[fade(raw[pos:st]),sil,await eng_en(t,pr),sil];pos=min(len(raw),en)
+    for (st,en),cl in zip(groups,clus):
+        ea=[]
+        for t in cl:ea+=([GAP] if ea else [])+[await eng_en(t,pr)]
+        out+=[fade(raw[pos:st]),sil,np.concatenate(ea),sil];pos=min(len(raw),en)
     out.append(fade(raw[pos:]))
     return trim(np.concatenate(out))
 async def render_item(text,eng_ar,eng_en):

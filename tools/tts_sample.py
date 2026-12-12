@@ -13,7 +13,7 @@ EN=lambda t,pr:mk.edge(t,mk.EN_V,'+0%','+0Hz',pr['volume'])
 async def main():
     d=os.path.join(mk.ROOT,'samples','splice');os.makedirs(d,exist_ok=True);ch=[]
     for s in S:ch+=await mk.render_item(s,AR,EN)+[mk.PAUSE_S,mk.PAUSE_S]
-    mk.save(os.path.join(d,'splice-Andrew.mp3'),ch);print('ok sample',flush=True)
+    mk.save(os.path.join(d,'splice-Ryan.mp3'),ch);print('ok sample',flush=True)
     items=[t for t in json.load(open(os.path.join(mk.ROOT,'tools','tts.json'),encoding='utf-8')).values() if any(c.isascii() and c.isalpha() for c in t) and any('ء'<=c<='ي' for c in t)]
     random.seed(1);pick=random.sample(items,min(150,len(items)))
     sem=asyncio.Semaphore(8)
