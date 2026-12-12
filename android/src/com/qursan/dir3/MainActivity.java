@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
             m.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, id == null ? "x" : id);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, m);
         }
-        @JavascriptInterface public String appVersion() { return "4.4"; }
+        @JavascriptInterface public String appVersion() { return "4.4.1"; }
         /** رقم جيل الصوت المضمّن داخل التطبيق ("" إن لم يوجد). الصفحة تعرف به أن الصور والصوت لا تحتاج إنترنت. */
         @JavascriptInterface public String mediaGen() { return mediaGen; }
         @JavascriptInterface public void stopSpeak() { if (tts != null) tts.stop(); }
